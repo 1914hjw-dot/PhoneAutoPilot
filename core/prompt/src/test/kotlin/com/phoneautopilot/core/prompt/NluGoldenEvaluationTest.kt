@@ -113,7 +113,7 @@ class NluGoldenEvaluationTest {
                 """"dependsOn":["c1"]}]}"""
         }
         if (text.contains("일정") && text.contains("취소")) {
-            val kw = text.replace(Regex("""(오늘|내일|모레|일정|취소해줘|취소)"""), "").trim()
+            val kw = text.replace(Regex("""(오늘|내일|모레|일정|취소해줘|취소해|취소)"""), "").trim()
             if (kw.isNotBlank()) {
                 return """{"type":"calls","calls":[{"id":"c1","tool":"calendar.delete_event","args":{"target":{"keyword":"$kw"}}}]}"""
             }

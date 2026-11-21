@@ -13,4 +13,6 @@ dependencies {
     implementation(project(":core:voice"))
     implementation(project(":core:datastore"))
     testImplementation(project(":core:testing"))
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
 }

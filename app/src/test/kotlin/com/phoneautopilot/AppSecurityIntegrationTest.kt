@@ -1,6 +1,7 @@
 package com.phoneautopilot
 
 import android.Manifest
+import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -24,6 +25,7 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
@@ -95,5 +97,22 @@ class AppSecurityIntegrationTest {
 
         vm.completeOnboarding()
         assertThat(settingsRepo.current().onboardingCompleted).isTrue()
+    }
+
+    @Test
+    fun `wake word foreground service stops safely on ACTION_STOP or without mic permission`() {
+        val controller = Robolectric.buildService(WakeWordForegroundService::class.java)
+        val service = controller.create().get()
+
+        val stopResult = service.onStartCommand(
+            Intent().setAction(WakeWordForegroundService.ACTION_STOP),
+            0,
+            1,
+        )
+        assertThat(stopResult).isEqualTo(Service.START_NOT_STICKY)
+
+        val noMicResult = service.onStartCommand(Intent(), 0, 2)
+        assertThat(noMicResult).isEqualTo(Service.START_NOT_STICKY)
+        controller.destroy()
     }
 }

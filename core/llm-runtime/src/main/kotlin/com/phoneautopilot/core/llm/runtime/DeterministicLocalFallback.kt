@@ -103,7 +103,7 @@ object DeterministicLocalFallback {
     private fun tryCalendarDelete(text: String): LlmDecision? {
         val hasDeleteVerb = text.contains("삭제") || text.contains("취소") || text.contains("지워")
         if (!text.contains("일정") || !hasDeleteVerb) return null
-        val kw = text.replace(Regex("""(오늘|내일|모레|일정|삭제해줘|취소해줘|지워줘|삭제|취소|지워)"""), "").trim()
+        val kw = text.replace(Regex("""(오늘|내일|모레|일정|삭제해줘|취소해줘|지워줘|삭제해|취소해|지워|삭제|취소)"""), "").trim()
         return if (kw.isBlank()) {
             LlmDecision.Clarify("어떤 일정을 취소할까요?")
         } else {

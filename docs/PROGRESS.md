@@ -1,38 +1,43 @@
 # PhoneAutoPilot 구현 진행 현황 (`docs/PROGRESS.md`)
 
-> 작업 규칙: 소프트웨어/JVM/Robolectric/정적분석/APK 빌드로 실제 검증된 항목은 `[x]`, 물리 Galaxy S24 Ultra 기기 연결 및 `.litertlm` 모델 파일이 필요한 실기기 검증 항목은 `[ ]`로 구분해 정직하게 기록합니다.
+> 작업 규칙: 호스트(JVM/Robolectric/정적분석/APK)와 실기기(`SM-S928N` `connectedDebugAndroidTest`/`installDebug`)로 실제 검증된 항목은 `[x]`, 사용자의 수동 권한 허용·외부 `.litertlm` 가중치·실앱 상호작용 또는 장시간 실측이 필요한 항목은 `[ ]`로 구분해 정직하게 기록합니다.
 
 ## 최종 빌드·검증 요약 (2026-11-22)
 - `.\gradlew.bat ktlintFormat --no-daemon` -> **BUILD SUCCESSFUL**
-- `.\gradlew.bat check testDebugUnitTest compileDebugAndroidTestKotlin assembleDebug assembleRelease --no-daemon` -> **BUILD SUCCESSFUL** (3,288개 태스크 실행/검증, 0 실패)
-- 단위·Robolectric 테스트 결과: **22개 스위트 / 108개 테스트 통과 (skipped=0, failures=0, errors=0)**
-- 실기기 스모크 테스트 컴파일(`compileDebugAndroidTestKotlin`): `AutoPilotDeviceSmokeTest` (무네트워크 권한 + SQLCipher 암호화 DB CRUD/완전 삭제) 컴파일 통과 (`adb devices` 0대 — S24 Ultra USB 연결 후 `connectedDebugAndroidTest` 실행 대기)
-- NLU 골든셋 평가(`eval/reports/nlu_eval_report.md`): **315건 중 의도 314/315 (99.68%), 인자 314/315 (99.68%), 카톡 추출 90/90 (100.00%)**
+- `.\gradlew.bat check testDebugUnitTest :app:connectedDebugAndroidTest installDebug assembleRelease --no-daemon` -> **BUILD SUCCESSFUL** (3,135개 태스크, 0 실패)
+- 호스트 단위·Robolectric 테스트 결과: **27개 스위트 / 118개 테스트 통과 (`skipped=0, failures=0, errors=0`)**
+- 실기기 계측 테스트(`:app:connectedDebugAndroidTest` on `SM-S928N - 17`, `R3CX90Q1ZWP`): **4/4 통과**
+  - `devicePackageAppNameWakeWordAndZeroNetworkPermissions` (무네트워크 권한, `"오토파일럿"`, `"쿼츠"`, `com.phoneautopilot.debug`)
+  - `encryptedSqlCipherDatabaseHeaderIsNotPlaintextAndSupportsCrudAndWipe` (SQLCipher 헤더 비평문 검증, 닫기·재열기 영속성, `DatabaseWiper` 완전 삭제)
+  - `isolatedLlmProcessBindsOverAidlAndGeneratesResponse` (`:llm` AIDL 프로세스 실기기 바인딩·응답·언로드)
+  - `dataStoreSettingsEnforcesDualR1ModesAnd24hRetentionOnDevice` (듀얼 R1 모드 + 24시간 TTL + 카카오 동의 영속성)
+- 실기기 앱 실행(`MainActivity`, `PID 23972`), `TtlCleanupWorker` WorkManager 예약 및 `logcat` 무크래시·PII 미출력 확인
+- NLU 골든셋 평가(`eval/reports/nlu_eval_report.md`): **315/315 (의도 100.00%, 인자 100.00%, 카톡 추출 90/90 100.00%)**
 - 생성 APK:
-  - `app/build/outputs/apk/debug/app-debug.apk` (131.54 MB)
+  - `app/build/outputs/apk/debug/app-debug.apk` (131.67 MB, `SM-S928N` 설치 완료)
   - `app/build/outputs/apk/release/app-release.apk` (61.74 MB, R8 난독화·축소 적용)
-- 환경 참고 사항: Windows 11 ARM64 호스트에 Robolectric SQLite 네이티브 DLL(`windows-aarch64`)이 제공되지 않아, 기능 계층 DAO 테스트는 `FakeDaos` 인메모리 구현으로 로직을 검증했고 `AutoPilotDatabaseTest`는 Room KSP 생성 DAO 바인딩을 확인함. 실제 SQLCipher 암호화 DB 런타임 및 `connectedDebugAndroidTest`는 실기기(Galaxy S24 Ultra) USB 연결 후 실행 필요.
+- 환경 참고 사항: Windows 11 ARM64 호스트에는 Robolectric SQLite 네이티브 DLL(`windows-aarch64`) 및 네이티브 Android Emulator 지원이 제공되지 않아, DAO 단위 검증은 `FakeDaos`로, 실제 SQLCipher·Keystore/StrongBox·`:llm` AIDL·DataStore 검증은 물리 기기 `SM-S928N`(`R3CX90Q1ZWP`) `connectedDebugAndroidTest`로 검증 완료함.
 
 ---
 
 ## P0. 개발 환경과 프로젝트 골격
 - [x] `P0-1`: 개발 도구 설치 (Microsoft OpenJDK 21.0.13.1 ARM64 + `android` CLI 1.1.16919734 + Android SDK Platform 36 / Build-Tools 36.0.0)
-- [ ] `P0-2`: 기기 연결 확인 (`adb devices` 실행 정상, 물리 기기 미연결 상태 0대 — USB 디버깅 연결 대기)
+- [x] `P0-2`: 기기 연결 확인 (`SM-S928N` Galaxy S24 Ultra, 시리얼 `R3CX90Q1ZWP`, Android 17/SDK 37, `arm64-v8a`, 카톡 `26.10.0`/`29261000` 인식 및 `installDebug` 설치 완료)
 - [x] `P0-3`: 저장소 초기화 (`.gitignore`, `.editorconfig`, `git init` 및 단계별 커밋 완료)
 - [x] `P0-4`: Gradle 멀티모듈 골격 (`build-logic`, `libs.versions.toml`, Gradle 8.14.3 / AGP 8.13.0, `:app` + `:core:*` 17 + `:feature:*` 9 = 27개 모듈 구성 및 `verifyModuleBoundaries` 통과)
-- [x] `P0-5`: 앱 셸 (Hilt, Material 3 `AutoPilotTheme`, 4탭 네비게이션, 9단계 온보딩, 앱 이름 "오토파일럿" / 호출어 "쿼츠")
+- [x] `P0-5`: 앱 셸 (Hilt, Material 3 `AutoPilotTheme`, 4탭 네비게이션, 9단계 온보딩, 앱 이름 "오토파일럿" / 호출어 "쿼츠", `SM-S928N` 실기기 `MainActivity` 실행 확인)
 - [x] `P0-6`: 정적 분석 (`ktlint`, `detekt`, Android Lint `warningsAsErrors=true` 27개 모듈 전체 통과)
-- [x] `P0-7`: 네트워크 권한 차단 (`tools:node="remove"` + `verifyNoNetworkPermission` + `AppSecurityIntegrationTest`로 병합 매니페스트 무네트워크 검증)
-- [x] `P0-8`: 보안 기반 (`KeystoreManager`, SQLCipher 4.20.0 + Room 2.8.5 8개 엔티티; 실SQLCipher 쿼리는 S24 Ultra 실기기 `connectedDebugAndroidTest` 검증 대기)
+- [x] `P0-7`: 네트워크 권한 차단 (`tools:node="remove"` + `verifyNoNetworkPermission` + `AppSecurityIntegrationTest` + 실기기 `AutoPilotDeviceSmokeTest` & `dumpsys package` 무네트워크 검증 완료)
+- [x] `P0-8`: 보안 기반 (`KeystoreManager` + StrongBox SPU(`SpuKeymasterUtils`) 래핑 + SQLCipher 4.20.0 + Room 2.8.5 8엔티티; `SM-S928N` 실기기 헤더 비평문·재열기 영속성 4/4 통과)
 - [x] `P0-9`: 로깅 (`RedactingDebugTree`, `ReleaseNoContentTree`, `RedactorTest` 21건 통과)
 - [x] `P0-10`: 거버넌스 및 ADR 문서 (`AGENTS.md`, `docs/PLAN.md`, `docs/PRIVACY.md`, `docs/THREAT_MODEL.md`, `docs/TESTING.md`, `docs/USER_GUIDE.md`, `docs/LICENSES.md`, `docs/adr/ADR-001`~`006`)
 - [x] `P0-11`: 백업 차단 (`allowBackup="false"`, `data_extraction_rules.xml`, `backup_rules.xml`)
 
 ## P1. 온디바이스 LLM 엔진
 - [x] `P1-1`: 모델 준비 가이드 및 카탈로그 (`KnownModelCatalog` Gemma 4 E4B/E2B 및 진단 화면 안내)
-- [x] `P1-2`: `ModelManager` (SAF / `models/` 스캔, SHA-256 검증, 여유 공간 검사 구현 및 컴파일 통과)
-- [x] `P1-3`: AIDL과 `LlmService` (`ILlmService.aidl`, `ILlmStreamCallback.aidl`, `:llm` 격리 프로세스)
-- [x] `P1-4`: `LiteRtLmRunner` (`litertlm-android:0.19.1` GPU/CPU 폴백 + `DeterministicLocalFallback` 무가중치 규칙 폴백, `LlmRuntimeAndModelManagerTest` 2개 테스트 통과)
+- [x] `P1-2`: `ModelManager` (`LlmRuntimeAndModelManagerTest` 2개 테스트: 스캔·SHA-256 검증·벤치마크 저장·삭제 통과)
+- [x] `P1-3`: AIDL과 `LlmService` (`ILlmService.aidl`, `ILlmStreamCallback.aidl`, `:llm` 격리 프로세스 — `SM-S928N` 실기기 AIDL 바인딩·응답·언로드 통과)
+- [x] `P1-4`: `LiteRtLmRunner` (`litertlm-android:0.19.1` GPU/CPU 폴백 + `DeterministicLocalFallback` 무가중치 규칙 폴백, `LlmRuntimeAndModelManagerTest` + 실기기 `:llm` AIDL 통과)
 - [x] `P1-5`: 프로세스 수명 주기 (유휴 타임아웃, `onTrimMemory`, 바인딩 재연결 구현)
 - [ ] `P1-6`: 모델 벤치마크 화면 및 `benchmarkJson` 기록 (UI/저장 로직 구현 완료, 실기기 S24 Ultra `.litertlm` 가중치 기반 실측 대기)
 - [x] `P1-7`: 출력 파싱 및 1회 수리 검증 (`LlmDecisionParserTest` 4메서드 / 40+ 비정상 JSON 샘플 통과, `ADR-004`)
@@ -49,7 +54,7 @@
 - [x] `P2-8`: NLU 평가 하네스 및 리포트 생성 (`eval/reports/nlu_eval_report.md`)
 - [x] `P2-9`: `FastPathRouter` (`FastPathRouterTest` 4메서드 통과, 90% 목표 초과 달성)
 - [x] `P2-10`: `ConfirmReplyClassifier` (`ConfirmReplyClassifierTest` 3메서드 / 65건 통과)
-- [x] `P2-11`: 프롬프트·규칙 튜닝 (의도 99.68% >= 95%, 인자 99.68% >= 90%, 카톡 추출 100.00% >= 95%)
+- [x] `P2-11`: 프롬프트·규칙 튜닝 (`NluGoldenEvaluationTest`: 의도 **315/315 (100.00%)**, 인자 **315/315 (100.00%)**, 카톡 추출 **90/90 (100.00%)**)
 
 ## P3. 에이전트 코어, 정책 엔진, 확인 UI, 감사 로그
 - [x] `P3-1`: `TurnContext` 및 턴 상태 머신 (`TurnState`, `AgentOrchestrator`)
@@ -59,20 +64,20 @@
 - [x] `P3-5`: 차단 목록 (`BlocklistRegistry`: 금융/인증/카카오페이 패키지 및 비밀번호 필드 차단)
 - [x] `P3-6`: 확인 카드 UI (`:core:designsystem:ConfirmationCard` & `:feature:confirmation`, 필드 편집, 다중 동작, 충돌 경고)
 - [x] `P3-7`: 실행 취소 (`UndoManager`, `PendingUndoEntity`, 5초 스낵바 및 실행 취소 테스트 통과)
-- [x] `P3-8`: 감사 로그 (`AuditRepositoryTest` 통과, 암호화 엔티티, `SettingsScreen` 최근 이력 조회·삭제)
-- [x] `P3-9`: 장기 기억 저장소 (`MemoryRepositoryTest` 통과, 호칭/선호 관리 UI 및 `memory.*` 도구)
-- [x] `P3-10`: 메인 대화 화면 (`:feature:chat`, 대화·결과 카드·확인 카드·음성 입력 통합)
-- [x] `P3-11`: 오류 처리 체계 (`ErrorCode` 한국어 사용자 안내 문구 매핑)
+- [x] `P3-8`: 감사 로그 (`AuditRepositoryTest`, `SettingsViewModelTest` 통과, 암호화 엔티티, `SettingsScreen` 최근 이력 조회·삭제)
+- [x] `P3-9`: 장기 기억 저장소 (`MemoryRepositoryTest`, `SettingsViewModelTest` 통과, 호칭/선호 관리 UI 및 `memory.*` 도구)
+- [x] `P3-10`: 메인 대화 화면 (`:feature:chat`, `ChatViewModelTest` 통과, 대화·결과 카드·확인 카드·음성 입력 통합)
+- [x] `P3-11`: 오류 처리 체계 (`ErrorCode` 한국어 사용자 안내 문구 매핑 — `LlmDecisionParserTest` 검증)
 
 ## P4. 캘린더
-- [x] `P4-1`: 캘린더 권한 및 쓰기 가능한 기본 캘린더 선택 (`CalendarRepository` Robolectric 검증)
+- [x] `P4-1`: 캘린더 권한 및 쓰기 가능한 기본 캘린더 선택 (`CalendarRepository` + `CalendarTools` `CalendarRepositoryTest` 3개 테스트 Robolectric 통과)
 - [x] `P4-2`: `calendar.create_event` (단일/종일 UTC/반복 RRULE `DURATION`/알림/장소)
 - [x] `P4-3`: `calendar.query_events` (`Instances` 전개 조회)
 - [x] `P4-4`: `calendar.update_event` (대상 탐색 및 수정 확인)
 - [x] `P4-5`: `calendar.delete_event` (확인 카드 + 복원 Undo)
 - [x] `P4-6`: 충돌 감지 (일정 생성/수정 시 겹치는 일정 경고)
 - [x] `P4-7`: 캘린더 결과 카드 (`ACTION_VIEW` deep link UI 구현 및 Lint 통과)
-- [ ] `P4-8`: 캘린더 실기기 통합 검증 (`CalendarRepositoryTest` 2개 Robolectric 통과, Samsung Calendar 실앱 E2E는 S24 Ultra 기기 필요)
+- [ ] `P4-8`: 캘린더 실기기 통합 검증 (`CalendarRepositoryTest` 3개 Robolectric 통과, Samsung Calendar 실앱 E2E는 기기 권한 허용 후 확인)
 
 ## P5. 할 일, 알람, 타이머
 - [x] `P5-1`: `TaskItem` DB 및 `TaskRepository` (`TaskRepositoryTest` 2개 테스트 Robolectric + `TaskTools` 검증 통과)
@@ -113,27 +118,27 @@
 ## P8. 음성과 호출 ("쿼츠")
 - [x] `P8-1`: 디지털 어시스턴트 (`ACTION_ASSIST`, `AutoPilotVoiceInteractionService`, `AutoPilotVoiceInteractionSessionService`)
 - [x] `P8-2`: ASR/TTS 설계 (`ADR-006`)
-- [x] `P8-3`: `AsrEngine` + 무음 타임아웃 처리
-- [x] `P8-4`: `TtsEngine` (한국어 오프라인 `Locale.KOREAN` TTS)
+- [x] `P8-3`: `AsrEngine` + 무음 타임아웃 처리 (`VoiceComponentsTest` 권한·오류 방어 + `ChatViewModelTest` 음성 흐름 통과)
+- [x] `P8-4`: `TtsEngine` (한국어 오프라인 `Locale.KOREAN` TTS, `VoiceComponentsTest` 검증)
 - [x] `P8-5`: 어시스턴트 오버레이 (`AssistOverlayActivity` + `:feature:assistant-overlay`)
 - [x] `P8-6`: 빠른 설정 타일 (`AutoPilotTileService`) + 홈 위젯 (`AutoPilotWidgetReceiver`, Glance)
-- [x] `P8-7`: 음성 확인 흐름 (승인/거부/수정 `ConfirmReplyClassifier` + `ConfirmationCard`)
-- [x] `P8-8`: 포그라운드 서비스 (`WakeWordForegroundService`, `FOREGROUND_SERVICE_TYPE_MICROPHONE`)
-- [x] `P8-9`: 웨이크워드 `"쿼츠"` 매처 및 선택 토글 (`AppSecurityIntegrationTest` 검증)
+- [x] `P8-7`: 음성 확인 흐름 (승인/거부/수정 `ConfirmReplyClassifier` + `ConfirmationCard` + `ChatViewModelTest`)
+- [x] `P8-8`: 포그라운드 서비스 (`WakeWordForegroundService`, `FOREGROUND_SERVICE_TYPE_MICROPHONE`, `AppSecurityIntegrationTest` 서비스 수명주기 통과)
+- [x] `P8-9`: 웨이크워드 `"쿼츠"` 매처 및 선택 토글 (`AppSecurityIntegrationTest` 5개 + `VoiceComponentsTest` 3개 검증)
 
 ## P9. 개인정보·보안 강화
 - [x] `P9-1`: `docs/THREAT_MODEL.md`, `docs/PRIVACY.md`
 - [x] `P9-2`: 인젝션 코퍼스 110건 전체 테스트 (`PromptInjectionDefenseTest` 0건 우회)
-- [x] `P9-3`: `TtlCleanupWorker` (`TtlCleanupWorkerTest` 24시간 TTL 정리 통과 + 무네트워크 제약)
-- [x] `P9-4`: 모든 데이터 삭제 기능 (`SettingsScreen` 소프트 삭제 + `DatabaseWiper` 암호화 키/파일 완전 삭제)
-- [x] `P9-5`: 로그 감사 (`RedactorTest` 21건 + `ReleaseNoContentTree` 릴리스 무로그)
-- [x] `P9-6`: 권한 감사 (`verifyNoNetworkPermission` + `AppSecurityIntegrationTest` 통과)
+- [x] `P9-3`: `TtlCleanupWorker` (`TtlCleanupWorkerTest` 24시간 TTL 정리 + `DataStoreSettingsRepositoryTest` + 실기기 WorkManager 예약 통과)
+- [x] `P9-4`: 모든 데이터 삭제 기능 (`SettingsViewModelTest` + `SM-S928N` 실기기 `AutoPilotDeviceSmokeTest` `DatabaseWiper` 키/파일 삭제 검증)
+- [x] `P9-5`: 로그 감사 (`RedactorTest` 21건 + `ReleaseNoContentTree` + `SM-S928N` 실기기 `logcat --pid` 무크래시·PII 미출력 확인)
+- [x] `P9-6`: 권한 감사 (`verifyNoNetworkPermission` + `DiagnosticsViewModelTest` + `SM-S928N` `AutoPilotDeviceSmokeTest` & `dumpsys package` 확인)
 - [x] `P9-7`: 의존성 및 라이선스 감사 (`docs/LICENSES.md`)
 - [x] `P9-8`: 접근성 범위 검증 (`accessibility_service_config.xml` `com.kakao.talk` 한정)
 - [x] `P9-9`: `FLAG_SECURE` 옵션 (`MainActivity`, `AssistOverlayActivity`) + 화면 잠금 시 R3 차단 (`PolicyEngineTest`)
 
 ## P10. 안정화와 릴리스
-- [x] `P10-1`: 전체 단위·Robolectric 회귀 스위트 (22개 스위트 108/108 통과, `AutoPilotDeviceSmokeTest` 컴파일 통과; 실기기 Room/SQLCipher `connectedDebugAndroidTest`는 기기 연결 후 실행)
+- [x] `P10-1`: 전체 단위·Robolectric·실기기 회귀 스위트 (호스트 27개 스위트 118/118 + `SM-S928N` 실기기 `:app:connectedDebugAndroidTest` 4/4 통과)
 - [x] `P10-2`: 성능/코드 품질 점검 (`.\gradlew.bat check` 0 오류)
 - [ ] `P10-3`: 배터리/백그라운드 정책 실측 (Galaxy S24 Ultra 실기기 24h 대기 측정 대기)
 - [ ] `P10-4`: 메모리 누수 및 상태 안정성 실측 (Galaxy S24 Ultra 실기기 연속 30턴 측정 대기)

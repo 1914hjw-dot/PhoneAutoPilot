@@ -13,4 +13,6 @@ dependencies {
     implementation(project(":core:database"))
     implementation(project(":core:datastore"))
     testImplementation(project(":core:testing"))
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
 }
