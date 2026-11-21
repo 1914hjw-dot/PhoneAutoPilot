@@ -1,6 +1,7 @@
 package com.phoneautopilot.core.prompt
 
 import com.google.common.truth.Truth.assertThat
+import com.phoneautopilot.core.model.ErrorCode
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import org.junit.jupiter.api.Test
@@ -112,5 +113,16 @@ class LlmDecisionParserTest {
         val ok = schema.validate(buildJsonObject { put("title", "우유 사기"); put("priority", "high") })
         assertThat(ok).isEmpty()
         assertThat(ToolCatalogSchemas.all.size).isEqualTo(20)
+        assertThat(ToolCatalogSchemas.all.map { it.toolName }.distinct()).hasSize(20)
+
+        val now = ZonedDateTime.of(2026, 11, 19, 19, 43, 0, 0, ZoneId.of("Asia/Seoul"))
+        val renderedPrompt = promptBuilder.buildPlanningPrompt("테스트", now).systemPrompt
+        ToolCatalogSchemas.all.forEach { s ->
+            assertThat(s.description).isNotEmpty()
+            assertThat(renderedPrompt).contains(s.toolName)
+        }
+        ErrorCode.entries.forEach { code ->
+            assertThat(code.userMessageKo).isNotEmpty()
+        }
     }
 }

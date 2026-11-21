@@ -14,4 +14,5 @@ dependencies {
     implementation(project(":core:nlu"))
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.timber)
+    testImplementation(project(":core:testing"))
 }

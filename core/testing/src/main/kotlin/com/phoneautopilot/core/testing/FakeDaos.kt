@@ -4,6 +4,8 @@ import com.phoneautopilot.core.database.dao.AuditEntryDao
 import com.phoneautopilot.core.database.dao.ConversationTurnDao
 import com.phoneautopilot.core.database.dao.KakaoMessageDao
 import com.phoneautopilot.core.database.dao.KakaoSelectorStatDao
+import com.phoneautopilot.core.database.dao.MemoryFactDao
+import com.phoneautopilot.core.database.dao.ModelInfoDao
 import com.phoneautopilot.core.database.dao.PendingUndoDao
 import com.phoneautopilot.core.database.dao.RoomSummaryRow
 import com.phoneautopilot.core.database.dao.TaskItemDao
@@ -11,6 +13,8 @@ import com.phoneautopilot.core.database.entity.AuditEntryEntity
 import com.phoneautopilot.core.database.entity.ConversationTurnEntity
 import com.phoneautopilot.core.database.entity.KakaoMessageEntity
 import com.phoneautopilot.core.database.entity.KakaoSelectorStatEntity
+import com.phoneautopilot.core.database.entity.MemoryFactEntity
+import com.phoneautopilot.core.database.entity.ModelInfoEntity
 import com.phoneautopilot.core.database.entity.PendingUndoEntity
 import com.phoneautopilot.core.database.entity.TaskItemEntity
 import kotlinx.coroutines.flow.Flow
@@ -200,4 +204,68 @@ class InMemoryKakaoSelectorStatDao : KakaoSelectorStatDao {
         stats
             .filter { it.kakaoVersionCode == versionCode && it.target == target }
             .sortedByDescending { it.successCount }
+}
+
+class InMemoryMemoryFactDao : MemoryFactDao {
+    private var nextId = 1L
+    private val facts = MutableStateFlow<List<MemoryFactEntity>>(emptyList())
+
+    override suspend fun upsert(fact: MemoryFactEntity): Long {
+        val existing = facts.value.firstOrNull { it.kind == fact.kind && it.key == fact.key }
+        val assigned = if (fact.id != 0L) fact.id else existing?.id ?: nextId++
+        facts.value = facts.value.filterNot { it.id == assigned } + fact.copy(id = assigned)
+        return assigned
+    }
+
+    override fun observeAll(): Flow<List<MemoryFactEntity>> =
+        facts.map { list ->
+            list.sortedWith(
+                compareByDescending<MemoryFactEntity> { it.useCount }.thenByDescending { it.lastUsedAtEpochMs },
+            )
+        }
+
+    override suspend fun getAll(): List<MemoryFactEntity> =
+        facts.value.sortedWith(compareByDescending<MemoryFactEntity> { it.useCount }.thenByDescending { it.lastUsedAtEpochMs })
+
+    override suspend fun findByKey(kind: String, key: String): MemoryFactEntity? =
+        facts.value.firstOrNull { it.kind == kind && it.key == key }
+
+    override suspend fun incrementUsage(id: Long, nowEpochMs: Long) {
+        facts.value = facts.value.map {
+            if (it.id == id) it.copy(useCount = it.useCount + 1, lastUsedAtEpochMs = nowEpochMs) else it
+        }
+    }
+
+    override suspend fun deleteByKey(key: String): Int {
+        val before = facts.value.size
+        facts.value = facts.value.filterNot { it.key == key }
+        return before - facts.value.size
+    }
+
+    override suspend fun deleteById(id: Long) {
+        facts.value = facts.value.filterNot { it.id == id }
+    }
+
+    override suspend fun clearAll() {
+        facts.value = emptyList()
+    }
+}
+
+class InMemoryModelInfoDao : ModelInfoDao {
+    private val models = MutableStateFlow<List<ModelInfoEntity>>(emptyList())
+
+    override suspend fun upsert(model: ModelInfoEntity) {
+        models.value = models.value.filterNot { it.id == model.id } + model
+    }
+
+    override fun observeAll(): Flow<List<ModelInfoEntity>> =
+        models.map { list -> list.sortedByDescending { it.importedAtEpochMs } }
+
+    override suspend fun getById(id: String): ModelInfoEntity? = models.value.firstOrNull { it.id == id }
+
+    override suspend fun getLatest(): ModelInfoEntity? = models.value.maxByOrNull { it.importedAtEpochMs }
+
+    override suspend fun deleteById(id: String) {
+        models.value = models.value.filterNot { it.id == id }
+    }
 }

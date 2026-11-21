@@ -31,8 +31,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import java.time.Clock
 import java.time.Instant
@@ -118,7 +118,7 @@ class RecordingFakeTool(
         if (shouldClarify && ctx.clarifierChoice == null) {
             return ResolveOutcome.Clarify("어느 대상을 선택할까요?", listOf("후보1", "후보2"))
         }
-        val map = args.mapValues { (_, v) -> v.jsonPrimitive.content }
+        val map = args.mapValues { (_, v) -> (v as? JsonPrimitive)?.content ?: v.toString() }
         return ResolveOutcome.Ready(
             ActionProposal(
                 call = ToolCall(id = "c1", tool = name, args = args),
@@ -130,9 +130,15 @@ class RecordingFakeTool(
                 ),
                 risk = baseRisk,
                 humanSummary = "$name 실행(${map.values.joinToString(",")})",
-                undo = if (baseRisk == RiskLevel.R1_LOCAL_CREATE) UndoSpec(name, map, "$name 취소") else null,
+                undo = if (shouldAttachUndo()) UndoSpec(name, map, "$name 취소") else null,
             ),
         )
+    }
+
+    private fun shouldAttachUndo(): Boolean {
+        if (baseRisk == RiskLevel.R1_LOCAL_CREATE) return true
+        val isDeletion = name.contains("delete") || name.contains("forget")
+        return baseRisk == RiskLevel.R2_LOCAL_MODIFY && !isDeletion
     }
 
     override suspend fun execute(proposal: ActionProposal, ctx: TurnContext): ToolResult {

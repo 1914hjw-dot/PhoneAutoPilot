@@ -9,4 +9,4 @@
 - **결정적 한국어 NLU & 에이전트 코어**: `KoreanTimeParser`(460/460 통과), `KoreanNameMatcher`(자모/초성/호칭/별칭), `FastPathRouter`, `ConfirmReplyClassifier`, `AgentOrchestrator`(`dependsOn` 치환, 다단계/오염 상태 머신), `PolicyEngine`(`R1` 즉시 실행+5초 취소 / 매번 확인 듀얼 모드, `BlocklistRegistry`), `UndoManager`.
 - **로컬 기능 & 카카오톡 자동화**: 기기 캘린더(생성/조회/수정/삭제/충돌감지/RRULE), 로컬 할 일(알림/부팅 복구/캘린더 미러링), 알람·타이머·앱 열기, 카카오톡 알림 파서/즉시 답장(`RemoteInput`) + 접근성 상태 머신(`K4~K11` 셀프 체크 및 안전 넘기기 Handoff).
 - **음성 호출("쿼츠") & UX**: 9단계 온보딩 위저드, 4탭 메인 UI, 플로팅 어시스턴트 오버레이, `VoiceInteractionService`(측면 버튼), Quick Settings 타일, Glance 홈 위젯, 선택형 `"쿼츠"` 웨이크워드 서비스.
-- **검증 완료**: `ktlintFormat`, `check`, `testDebugUnitTest`(18개 스위트 86/86 통과), NLU 골든셋 315건(의도/인자 99.68%, 카톡 100%), 프롬프트 인젝션 코퍼스 110건(우회 0건), Debug/Release(R8) APK 빌드 완료. (실기기 USB 테스트는 S24 Ultra 연결 후 실행 가능)
+- **검증 완료**: `ktlintFormat`, `check`, `testDebugUnitTest`(22개 스위트 108/108 통과), `compileDebugAndroidTestKotlin`(`AutoPilotDeviceSmokeTest` 컴파일 통과), NLU 골든셋 315건(의도/인자 99.68%, 카톡 100%), 프롬프트 인젝션 코퍼스 110건(우회 0건), Debug/Release(R8) APK 빌드 완료. (실기기 USB 테스트는 S24 Ultra 연결 후 실행 가능)

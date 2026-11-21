@@ -4,13 +4,14 @@
 
 ## 최종 빌드·검증 요약 (2026-11-22)
 - `.\gradlew.bat ktlintFormat --no-daemon` -> **BUILD SUCCESSFUL**
-- `.\gradlew.bat check testDebugUnitTest assembleDebug assembleRelease --no-daemon` -> **BUILD SUCCESSFUL** (3,060개 태스크 0 실패)
-- 단위·Robolectric 테스트 결과: **18개 스위트 / 86개 테스트 통과 (skipped=0, failures=0, errors=0)**
+- `.\gradlew.bat check testDebugUnitTest compileDebugAndroidTestKotlin assembleDebug assembleRelease --no-daemon` -> **BUILD SUCCESSFUL** (3,288개 태스크 실행/검증, 0 실패)
+- 단위·Robolectric 테스트 결과: **22개 스위트 / 108개 테스트 통과 (skipped=0, failures=0, errors=0)**
+- 실기기 스모크 테스트 컴파일(`compileDebugAndroidTestKotlin`): `AutoPilotDeviceSmokeTest` (무네트워크 권한 + SQLCipher 암호화 DB CRUD/완전 삭제) 컴파일 통과 (`adb devices` 0대 — S24 Ultra USB 연결 후 `connectedDebugAndroidTest` 실행 대기)
 - NLU 골든셋 평가(`eval/reports/nlu_eval_report.md`): **315건 중 의도 314/315 (99.68%), 인자 314/315 (99.68%), 카톡 추출 90/90 (100.00%)**
 - 생성 APK:
   - `app/build/outputs/apk/debug/app-debug.apk` (131.54 MB)
   - `app/build/outputs/apk/release/app-release.apk` (61.74 MB, R8 난독화·축소 적용)
-- 환경 참고 사항: Windows 11 ARM64 호스트에 Robolectric SQLite 네이티브 DLL(`windows-aarch64`)이 제공되지 않아, 기능 계층 DAO 테스트는 `FakeDaos` 인메모리 구현으로 로직을 검증했고 `AutoPilotDatabaseTest`는 Room KSP 생성 DAO 바인딩을 확인함. 실제 SQLCipher 암호화 DB 및 `connectedDebugAndroidTest`는 실기기(Galaxy S24 Ultra) USB 연결 후 실행 필요.
+- 환경 참고 사항: Windows 11 ARM64 호스트에 Robolectric SQLite 네이티브 DLL(`windows-aarch64`)이 제공되지 않아, 기능 계층 DAO 테스트는 `FakeDaos` 인메모리 구현으로 로직을 검증했고 `AutoPilotDatabaseTest`는 Room KSP 생성 DAO 바인딩을 확인함. 실제 SQLCipher 암호화 DB 런타임 및 `connectedDebugAndroidTest`는 실기기(Galaxy S24 Ultra) USB 연결 후 실행 필요.
 
 ---
 
@@ -31,7 +32,7 @@
 - [x] `P1-1`: 모델 준비 가이드 및 카탈로그 (`KnownModelCatalog` Gemma 4 E4B/E2B 및 진단 화면 안내)
 - [x] `P1-2`: `ModelManager` (SAF / `models/` 스캔, SHA-256 검증, 여유 공간 검사 구현 및 컴파일 통과)
 - [x] `P1-3`: AIDL과 `LlmService` (`ILlmService.aidl`, `ILlmStreamCallback.aidl`, `:llm` 격리 프로세스)
-- [x] `P1-4`: `LiteRtLmRunner` (`litertlm-android:0.19.1` GPU/CPU 폴백 + `DeterministicLocalFallback` 무가중치 규칙 폴백)
+- [x] `P1-4`: `LiteRtLmRunner` (`litertlm-android:0.19.1` GPU/CPU 폴백 + `DeterministicLocalFallback` 무가중치 규칙 폴백, `LlmRuntimeAndModelManagerTest` 2개 테스트 통과)
 - [x] `P1-5`: 프로세스 수명 주기 (유휴 타임아웃, `onTrimMemory`, 바인딩 재연결 구현)
 - [ ] `P1-6`: 모델 벤치마크 화면 및 `benchmarkJson` 기록 (UI/저장 로직 구현 완료, 실기기 S24 Ultra `.litertlm` 가중치 기반 실측 대기)
 - [x] `P1-7`: 출력 파싱 및 1회 수리 검증 (`LlmDecisionParserTest` 4메서드 / 40+ 비정상 JSON 샘플 통과, `ADR-004`)
@@ -52,14 +53,14 @@
 
 ## P3. 에이전트 코어, 정책 엔진, 확인 UI, 감사 로그
 - [x] `P3-1`: `TurnContext` 및 턴 상태 머신 (`TurnState`, `AgentOrchestrator`)
-- [x] `P3-2`: `AgentOrchestrator` (`dependsOn` 치환, 다단계·오염 전환 처리 — `AgentOrchestratorTest` 13개 통합 테스트 통과)
+- [x] `P3-2`: `AgentOrchestrator` (`dependsOn` 치환, 다단계·오염 전환 처리 — `AgentOrchestratorTest` 25개 통합 테스트 통과)
 - [x] `P3-3`: Hilt multibinding `ToolRegistry` (20종 도구 바인딩 컴파일·Hilt 그래프 검증 완료)
 - [x] `P3-4`: `PolicyEngine` (`R1` 즉시+5초 취소 / 매번 확인 듀얼 모드 포함 `PolicyEngineTest` 11메서드 60+단언 통과)
 - [x] `P3-5`: 차단 목록 (`BlocklistRegistry`: 금융/인증/카카오페이 패키지 및 비밀번호 필드 차단)
 - [x] `P3-6`: 확인 카드 UI (`:core:designsystem:ConfirmationCard` & `:feature:confirmation`, 필드 편집, 다중 동작, 충돌 경고)
 - [x] `P3-7`: 실행 취소 (`UndoManager`, `PendingUndoEntity`, 5초 스낵바 및 실행 취소 테스트 통과)
-- [x] `P3-8`: 감사 로그 (`AuditRepository`, 암호화 엔티티, `SettingsScreen` 최근 이력 조회·삭제)
-- [x] `P3-9`: 장기 기억 저장소 (`MemoryRepository`, 호칭/선호 관리 UI 및 `memory.*` 도구)
+- [x] `P3-8`: 감사 로그 (`AuditRepositoryTest` 통과, 암호화 엔티티, `SettingsScreen` 최근 이력 조회·삭제)
+- [x] `P3-9`: 장기 기억 저장소 (`MemoryRepositoryTest` 통과, 호칭/선호 관리 UI 및 `memory.*` 도구)
 - [x] `P3-10`: 메인 대화 화면 (`:feature:chat`, 대화·결과 카드·확인 카드·음성 입력 통합)
 - [x] `P3-11`: 오류 처리 체계 (`ErrorCode` 한국어 사용자 안내 문구 매핑)
 
@@ -74,7 +75,7 @@
 - [ ] `P4-8`: 캘린더 실기기 통합 검증 (`CalendarRepositoryTest` 2개 Robolectric 통과, Samsung Calendar 실앱 E2E는 S24 Ultra 기기 필요)
 
 ## P5. 할 일, 알람, 타이머
-- [x] `P5-1`: `TaskItem` DB 및 `TaskRepository` (`TaskRepositoryTest` Robolectric + `InMemoryTaskItemDao` 통과)
+- [x] `P5-1`: `TaskItem` DB 및 `TaskRepository` (`TaskRepositoryTest` 2개 테스트 Robolectric + `TaskTools` 검증 통과)
 - [x] `P5-2`: `task.*` 도구 5종 (`create`, `query`, `complete`, `update`, `delete`)
 - [x] `P5-3`: 리마인더 정확한 알람 + 알림 액션(완료, 10분 뒤 다시 — `TaskAlarmScheduler`, `TaskReminderReceiver`)
 - [x] `P5-4`: `BootCompletedReceiver` 재예약 (부팅·시간대·업데이트 시 알람 재등록)
@@ -85,7 +86,7 @@
 
 ## P6. 카카오톡 1단계: 알림 기반 (K1, K2, K3)
 - [x] `P6-1`: 알림 접근 권한 온보딩 (Step 6 위험 고지·동의 타임스탬프 및 알림 접근 설정 이동)
-- [x] `P6-2`: `KakaoNotificationListener` + `KakaoNotificationParser` (`KakaoNotificationParserTest` 통과)
+- [x] `P6-2`: `KakaoNotificationListener` + `KakaoNotificationParser` (`KakaoNotificationParserTest` 3개 테스트: 30종 알림 + `KakaoReadUnreadTool`/`KakaoSendMessageTool` 검증 통과)
 - [x] `P6-3`: `KakaoMessage` 저장·TTL·중복 제거(`dedupHash`)
 - [x] `P6-4`: `RemoteInputCache` 및 직접 답장 실행기
 - [x] `P6-5`: `kakao.read_unread` + 도구 없는 요약 전용 호출 + 오염 추적
@@ -95,7 +96,7 @@
 ## P7. 카카오톡 2단계: 접근성 자동화 (K4~K11)
 - [ ] `P7-1`: 실앱 UI 트리 덤프 (`eval/kakao_fixtures/base/*.json` 샘플 2건 작성; 실제 S24 Ultra 카카오톡 다버전 `uiautomator dump` 채집 대기)
 - [x] `P7-2`: `core:a11y` 드라이버 (`LiveA11yDriver`, `UiAutomationDriver`)
-- [x] `P7-3`: 셀렉터 엔진 + `assets/kakao_selectors.json` + `KakaoSelectorResolver`
+- [x] `P7-3`: 셀렉터 엔진 + `assets/kakao_selectors.json` + `KakaoSelectorResolver` (`SelectorMatcherTest` 2개 테스트 통과)
 - [x] `P7-4`: 자동화 오버레이 (`TYPE_ACCESSIBILITY_OVERLAY` 상단 중단 배너 + 입력창 정리)
 - [x] `P7-5`: `KakaoSendStateMachine` (`KakaoSendStateMachineTest` 4메서드 통과)
 - [x] `P7-6`: 팝업 처리기 (업데이트/광고/이벤트 닫기)
@@ -132,7 +133,7 @@
 - [x] `P9-9`: `FLAG_SECURE` 옵션 (`MainActivity`, `AssistOverlayActivity`) + 화면 잠금 시 R3 차단 (`PolicyEngineTest`)
 
 ## P10. 안정화와 릴리스
-- [x] `P10-1`: 전체 단위·Robolectric 회귀 스위트 (18개 스위트 86/86 통과; 실기기 Room/SQLCipher `connectedDebugAndroidTest`는 기기 연결 후 실행)
+- [x] `P10-1`: 전체 단위·Robolectric 회귀 스위트 (22개 스위트 108/108 통과, `AutoPilotDeviceSmokeTest` 컴파일 통과; 실기기 Room/SQLCipher `connectedDebugAndroidTest`는 기기 연결 후 실행)
 - [x] `P10-2`: 성능/코드 품질 점검 (`.\gradlew.bat check` 0 오류)
 - [ ] `P10-3`: 배터리/백그라운드 정책 실측 (Galaxy S24 Ultra 실기기 24h 대기 측정 대기)
 - [ ] `P10-4`: 메모리 누수 및 상태 안정성 실측 (Galaxy S24 Ultra 실기기 연속 30턴 측정 대기)

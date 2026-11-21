@@ -17,4 +17,8 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.timber)
+    testImplementation(project(":core:testing"))
+    testImplementation(project(":core:prompt"))
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
 }

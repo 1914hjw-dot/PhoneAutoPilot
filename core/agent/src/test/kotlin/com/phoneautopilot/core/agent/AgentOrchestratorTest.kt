@@ -12,10 +12,19 @@ import com.phoneautopilot.core.database.entity.MemoryFactEntity
 import com.phoneautopilot.core.database.entity.PendingUndoEntity
 import com.phoneautopilot.core.datastore.UserSettings
 import com.phoneautopilot.core.memory.MemoryRepository
+import com.phoneautopilot.core.model.ActionProposal
+import com.phoneautopilot.core.model.AuditDecision
 import com.phoneautopilot.core.model.DataOrigin
+import com.phoneautopilot.core.model.ErrorCode
+import com.phoneautopilot.core.model.HandoffKind
 import com.phoneautopilot.core.model.LlmDecision
 import com.phoneautopilot.core.model.R1PolicyMode
+import com.phoneautopilot.core.model.ResolveOutcome
+import com.phoneautopilot.core.model.ResolvedArgs
 import com.phoneautopilot.core.model.RiskLevel
+import com.phoneautopilot.core.model.ToolArgsSchema
+import com.phoneautopilot.core.model.ToolCall
+import com.phoneautopilot.core.model.ToolResult
 import com.phoneautopilot.core.model.TurnState
 import com.phoneautopilot.core.nlu.ConfirmReplyClassifier
 import com.phoneautopilot.core.nlu.FastPathRouter
@@ -33,6 +42,7 @@ import com.phoneautopilot.core.testing.RecordingFakeTool
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.JsonObject
 import org.junit.jupiter.api.Test
 
 class AgentOrchestratorTest {
@@ -105,16 +115,25 @@ class AgentOrchestratorTest {
         val clock: FakeClock,
         val auditDao: InMemoryAuditDao,
         val turnDao: InMemoryTurnDao,
+        val memoryDao: InMemoryMemoryDao,
         val tools: Map<String, RecordingFakeTool>,
     )
 
     private fun createHarness(
         r1Mode: R1PolicyMode = R1PolicyMode.ALLOW_WITH_5S_UNDO,
+        r2ModifyAutoWithUndo: Boolean = false,
         clarifyKakao: Boolean = false,
         kakaoOrigin: DataOrigin = DataOrigin.USER_UTTERANCE,
+        useRealMemoryTools: Boolean = false,
+        customTools: Map<String, Tool> = emptyMap(),
     ): Harness {
         val clock = FakeClock()
-        val settings = FakeSettingsRepository(UserSettings(r1PolicyMode = r1Mode))
+        val settings = FakeSettingsRepository(
+            UserSettings(
+                r1PolicyMode = r1Mode,
+                r2ModifyAutoWithUndo = r2ModifyAutoWithUndo,
+            ),
+        )
         val llm = FakeLlmEngine()
         val deviceState = FakeDeviceStateProvider()
         val turnDao = InMemoryTurnDao()
@@ -140,9 +159,18 @@ class AgentOrchestratorTest {
             )
             schema.toolName to tool
         }
-        val registry = ToolRegistry(tools.values.toSet())
         val auditRepo = AuditRepository(auditDao, clock)
         val memoryRepo = MemoryRepository(memoryDao, KoreanNameMatcher(), clock)
+        val memoryOverrides = if (useRealMemoryTools) {
+            mapOf(
+                "memory.remember" to MemoryRememberTool(memoryRepo),
+                "memory.forget" to MemoryForgetTool(memoryRepo),
+            )
+        } else {
+            emptyMap()
+        }
+        val effectiveTools = tools.mapValues { (name, fake) -> customTools[name] ?: memoryOverrides[name] ?: fake }
+        val registry = ToolRegistry(effectiveTools.values.toSet())
         val undoManager = UndoManager(undoDao, registry, clock)
         val orchestrator = AgentOrchestrator(
             fastPathRouter = FastPathRouter(),
@@ -160,7 +188,7 @@ class AgentOrchestratorTest {
             conversationTurnDao = turnDao,
             clock = clock,
         )
-        return Harness(orchestrator, settings, llm, deviceState, clock, auditDao, turnDao, tools)
+        return Harness(orchestrator, settings, llm, deviceState, clock, auditDao, turnDao, memoryDao, tools)
     }
 
     @Test fun `R1 ALLOW_WITH_5S_UNDO executes immediately and allows undo within 5 seconds`() = runBlocking {
@@ -312,5 +340,227 @@ class AgentOrchestratorTest {
         val respondState = h.orchestrator.submitUtterance("안녕")
         assertThat(respondState.turnState).isEqualTo(TurnState.IDLE)
         assertThat(respondState.lastAssistantText).contains("안녕하세요")
+    }
+
+    @Test fun `cancelPending clears awaiting confirmation and skips execution`() = runBlocking {
+        val h = createHarness()
+        val paused = h.orchestrator.submitUtterance("엄마한테 '안녕' 카톡 보내줘")
+        assertThat(paused.turnState).isEqualTo(TurnState.AWAITING_CONFIRMATION)
+
+        val cancelled = h.orchestrator.cancelPending()
+        assertThat(cancelled.turnState).isEqualTo(TurnState.IDLE)
+        assertThat(cancelled.pendingConfirmation).isNull()
+        assertThat(h.tools["kakao.send_message"]!!.executedProposals).isEmpty()
+    }
+
+    @Test fun `R2 calendar update pauses for confirmation by default`() = runBlocking {
+        val h = createHarness(r2ModifyAutoWithUndo = false)
+        h.llm.responder = {
+            """{"type":"calls","calls":[{"id":"c1","tool":"calendar.update_event",""" +
+                """"args":{"target":{"keyword":"치과"},"changes":{"title":"안과"}}}]}"""
+        }
+        val state = h.orchestrator.submitUtterance("치과 일정 안과로 바꿔줘")
+        assertThat(state.turnState).isEqualTo(TurnState.AWAITING_CONFIRMATION)
+        assertThat(h.tools["calendar.update_event"]!!.executedProposals).isEmpty()
+    }
+
+    @Test fun `R2 calendar update auto-executes with 5s undo when enabled`() = runBlocking {
+        val h = createHarness(r2ModifyAutoWithUndo = true)
+        h.llm.responder = {
+            """{"type":"calls","calls":[{"id":"c1","tool":"calendar.update_event",""" +
+                """"args":{"target":{"keyword":"치과"},"changes":{"title":"안과"}}}]}"""
+        }
+        val state = h.orchestrator.submitUtterance("치과 일정 안과로 바꿔줘")
+        assertThat(state.turnState).isEqualTo(TurnState.IDLE)
+        assertThat(state.activeUndoBanner).isNotNull()
+        assertThat(h.tools["calendar.update_event"]!!.executedProposals).hasSize(1)
+    }
+
+    @Test fun `R2 calendar delete always requires confirmation even when R2 auto-undo enabled`() = runBlocking {
+        val h = createHarness(r2ModifyAutoWithUndo = true)
+        h.llm.responder = {
+            """{"type":"calls","calls":[{"id":"c1","tool":"calendar.delete_event","args":{"target":{"keyword":"치과"}}}]}"""
+        }
+        val state = h.orchestrator.submitUtterance("치과 일정 삭제해줘")
+        assertThat(state.turnState).isEqualTo(TurnState.AWAITING_CONFIRMATION)
+        assertThat(h.tools["calendar.delete_event"]!!.executedProposals).isEmpty()
+    }
+
+    @Test fun `R3 per-turn rate limit denies fourth external send in single turn`() = runBlocking {
+        val h = createHarness()
+        h.llm.responder = {
+            """{"type":"calls","calls":[
+                {"id":"c1","tool":"kakao.send_message","args":{"recipient":"친구1","message":"1"}},
+                {"id":"c2","tool":"kakao.send_message","args":{"recipient":"친구2","message":"2"}},
+                {"id":"c3","tool":"kakao.send_message","args":{"recipient":"친구3","message":"3"}},
+                {"id":"c4","tool":"kakao.send_message","args":{"recipient":"친구4","message":"4"}}
+            ]}"""
+        }
+        var state = h.orchestrator.submitUtterance("친구 네 명한테 카톡 보내줘")
+        repeat(3) {
+            assertThat(state.turnState).isEqualTo(TurnState.AWAITING_CONFIRMATION)
+            state = h.orchestrator.confirmPending()
+        }
+        assertThat(state.turnState).isEqualTo(TurnState.IDLE)
+        assertThat(state.lastAssistantText).contains("안전 제한")
+        assertThat(h.tools["kakao.send_message"]!!.executedProposals).hasSize(3)
+    }
+
+    @Test fun `R3 per-minute rate limit denies send after five recent successes`() = runBlocking {
+        val h = createHarness()
+        repeat(5) { idx ->
+            h.auditDao.insert(
+                AuditEntryEntity(
+                    turnId = "prev-$idx",
+                    tsEpochMs = h.clock.nowMillis() - 5_000L,
+                    tool = "kakao.send_message",
+                    risk = RiskLevel.R3_EXTERNAL_SEND.name,
+                    summary = "send",
+                    argsJson = "{}",
+                    decision = "EXECUTED",
+                    result = "SUCCESS",
+                    errorCode = null,
+                ),
+            )
+        }
+        val state = h.orchestrator.submitUtterance("엄마한테 '안녕' 카톡 보내줘")
+        assertThat(state.turnState).isEqualTo(TurnState.IDLE)
+        assertThat(state.lastAssistantText).contains("안전 제한")
+        assertThat(h.tools["kakao.send_message"]!!.executedProposals).isEmpty()
+        assertThat(h.auditDao.entries.last().decision).isEqualTo(AuditDecision.DENIED.name)
+    }
+
+    @Test fun `denies blocked financial package proposal and audits denial`() = runBlocking {
+        val schema = ToolCatalogSchemas.schemaFor("app.open")!!
+        val h = createHarness(
+            customTools = mapOf(
+                "app.open" to stubTool(
+                    schema = schema,
+                    risk = RiskLevel.R0_READ,
+                    targetPackage = "com.kakaobank.channel",
+                ),
+            ),
+        )
+        h.llm.responder = { """{"type":"calls","calls":[{"id":"c1","tool":"app.open","args":{"app_name":"카카오뱅크"}}]}""" }
+        val state = h.orchestrator.submitUtterance("카카오뱅크 열어줘")
+        assertThat(state.turnState).isEqualTo(TurnState.IDLE)
+        assertThat(state.lastAssistantText).contains("금융")
+        assertThat(h.auditDao.entries.last().decision).isEqualTo(AuditDecision.DENIED.name)
+    }
+
+    @Test fun `denies password field target proposal and audits denial`() = runBlocking {
+        val schema = ToolCatalogSchemas.schemaFor("kakao.send_message")!!
+        val h = createHarness(
+            customTools = mapOf(
+                "kakao.send_message" to stubTool(
+                    schema = schema,
+                    risk = RiskLevel.R3_EXTERNAL_SEND,
+                    targetPackage = "com.kakao.talk",
+                    targetFieldIsPassword = true,
+                ),
+            ),
+        )
+        val state = h.orchestrator.submitUtterance("엄마한테 '비밀' 카톡 보내줘")
+        assertThat(state.turnState).isEqualTo(TurnState.IDLE)
+        assertThat(state.lastAssistantText).contains("비밀번호")
+        assertThat(h.auditDao.entries.last().decision).isEqualTo(AuditDecision.DENIED.name)
+    }
+
+    @Test fun `unknown tool name stops turn and informs user safely`() = runBlocking {
+        val h = createHarness()
+        h.llm.responder = { """{"type":"calls","calls":[{"id":"c1","tool":"system.wipe","args":{}}]}""" }
+        val state = h.orchestrator.submitUtterance("이상한 기능 실행")
+        assertThat(h.llm.requests).hasSize(2)
+        assertThat(state.turnState).isEqualTo(TurnState.IDLE)
+        assertThat(state.lastAssistantText).contains("이해하지 못했어요")
+    }
+
+    @Test fun `tool failure and NeedsUserAction handoff record audits cleanly`() = runBlocking {
+        val alarmFailure = ToolResult.Failure(ErrorCode.PERMISSION_DENIED, "알람 권한이 필요해요.")
+        val kakaoHandoff = ToolResult.NeedsUserAction(HandoffKind.KAKAO_APP_LOCK, "카카오톡 잠금을 먼저 해제해 주세요.")
+        val h = createHarness(
+            customTools = mapOf(
+                "alarm.set" to stubTool(
+                    schema = ToolCatalogSchemas.schemaFor("alarm.set")!!,
+                    risk = RiskLevel.R1_LOCAL_CREATE,
+                    executeResult = alarmFailure,
+                ),
+                "kakao.send_message" to stubTool(
+                    schema = ToolCatalogSchemas.schemaFor("kakao.send_message")!!,
+                    risk = RiskLevel.R3_EXTERNAL_SEND,
+                    targetPackage = "com.kakao.talk",
+                    executeResult = kakaoHandoff,
+                ),
+            ),
+        )
+        val failState = h.orchestrator.submitUtterance("오전 7시 알람 맞춰줘")
+        assertThat(failState.turnState).isEqualTo(TurnState.IDLE)
+        assertThat(failState.lastAssistantText).contains("알람 권한")
+        assertThat(h.auditDao.entries.last().errorCode).isEqualTo(ErrorCode.PERMISSION_DENIED.name)
+
+        h.orchestrator.submitUtterance("엄마한테 '안녕' 카톡 보내줘")
+        val handoffState = h.orchestrator.confirmPending()
+        assertThat(handoffState.turnState).isEqualTo(TurnState.IDLE)
+        assertThat(handoffState.lastAssistantText).contains("카카오톡 잠금")
+    }
+
+    @Test fun `memory remember and forget tools persist alias and support undo`() = runBlocking {
+        val h = createHarness(r1Mode = R1PolicyMode.ALLOW_WITH_5S_UNDO, useRealMemoryTools = true)
+        h.llm.responder = {
+            """{"type":"calls","calls":[{"id":"c1","tool":"memory.remember","args":{"key":"아빠","value":"아빠(회사)"}}]}"""
+        }
+        h.orchestrator.submitUtterance("아빠는 아빠(회사)로 기억해")
+        assertThat(h.memoryDao.findByKey("ALIAS", "아빠")?.value).isEqualTo("아빠(회사)")
+
+        assertThat(h.orchestrator.triggerUndo()).contains("취소")
+        assertThat(h.memoryDao.findByKey("ALIAS", "아빠")).isNull()
+
+        h.orchestrator.submitUtterance("아빠는 아빠(회사)로 기억해")
+        h.llm.responder = { """{"type":"calls","calls":[{"id":"c2","tool":"memory.forget","args":{"key":"아빠"}}]}""" }
+        val paused = h.orchestrator.submitUtterance("아빠 기억 지워줘")
+        assertThat(paused.turnState).isEqualTo(TurnState.AWAITING_CONFIRMATION)
+        h.orchestrator.confirmPending()
+        assertThat(h.memoryDao.findByKey("ALIAS", "아빠")).isNull()
+    }
+
+    @Test fun `voice follow-up modification triggers re-planning with revised utterance`() = runBlocking {
+        val h = createHarness()
+        val paused = h.orchestrator.submitUtterance("엄마한테 '안녕' 카톡 보내줘")
+        assertThat(paused.turnState).isEqualTo(TurnState.AWAITING_CONFIRMATION)
+
+        h.llm.responder = {
+            """{"type":"calls","calls":[{"id":"c1","tool":"kakao.send_message","args":{"recipient":"아빠","message":"안녕"}}]}"""
+        }
+        val revised = h.orchestrator.submitFollowUpReply("엄마 말고 아빠로 바꿔줘")
+        assertThat(revised.turnState).isEqualTo(TurnState.AWAITING_CONFIRMATION)
+        val pendingRecipient = revised.pendingConfirmation!!.proposals.single().resolvedArgs.values["recipient"]
+        assertThat(pendingRecipient).isEqualTo("아빠")
+    }
+
+    private fun stubTool(
+        schema: ToolArgsSchema,
+        risk: RiskLevel,
+        targetPackage: String? = null,
+        targetFieldIsPassword: Boolean = false,
+        executeResult: ToolResult = ToolResult.Success(kotlinx.serialization.json.buildJsonObject { }, "ok"),
+    ): Tool = object : Tool {
+        override val name: String = schema.toolName
+        override val description: String = schema.description
+        override val argsSchema: ToolArgsSchema = schema
+        override val baseRisk: RiskLevel = risk
+
+        override suspend fun resolve(args: JsonObject, ctx: TurnContext): ResolveOutcome =
+            ResolveOutcome.Ready(
+                ActionProposal(
+                    call = ToolCall("c1", name, args),
+                    resolvedArgs = ResolvedArgs(values = emptyMap()),
+                    risk = baseRisk,
+                    humanSummary = name,
+                    targetPackage = targetPackage,
+                    targetFieldIsPassword = targetFieldIsPassword,
+                ),
+            )
+
+        override suspend fun execute(proposal: ActionProposal, ctx: TurnContext): ToolResult = executeResult
     }
 }

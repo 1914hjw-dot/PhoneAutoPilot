@@ -14,4 +14,5 @@ dependencies {
     implementation(project(":core:security"))
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.timber)
+    testImplementation(project(":core:testing"))
 }
