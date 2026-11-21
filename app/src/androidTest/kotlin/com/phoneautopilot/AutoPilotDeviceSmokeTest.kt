@@ -51,6 +51,7 @@ import com.phoneautopilot.feature.tasks.reminder.TaskAlarmScheduler
 import kotlinx.coroutines.runBlocking
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.xmlpull.v1.XmlPullParser
 
 @RunWith(AndroidJUnit4::class)
 class AutoPilotDeviceSmokeTest {
@@ -216,6 +217,20 @@ class AutoPilotDeviceSmokeTest {
             settings.resetAll()
             db.close()
         }
+    }
+
+    @Test
+    fun accessibilityServiceConfigRestrictsPackageScopeToKakaoTalk() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val parser = context.resources.getXml(com.phoneautopilot.core.a11y.R.xml.accessibility_service_config)
+        var packageNames: String? = null
+        while (parser.eventType != XmlPullParser.END_DOCUMENT) {
+            if (parser.eventType == XmlPullParser.START_TAG && parser.name == "accessibility-service") {
+                packageNames = parser.getAttributeValue("http://schemas.android.com/apk/res/android", "packageNames")
+            }
+            parser.next()
+        }
+        assertThat(packageNames).isEqualTo("com.kakao.talk")
     }
 
     private fun buildDeviceOrchestrator(

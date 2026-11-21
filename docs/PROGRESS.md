@@ -6,18 +6,19 @@
 - `.\gradlew.bat ktlintFormat --no-daemon` -> **BUILD SUCCESSFUL**
 - `.\gradlew.bat check testDebugUnitTest :app:connectedDebugAndroidTest installDebug assembleRelease --no-daemon` -> **BUILD SUCCESSFUL** (3,135개 태스크, 0 실패)
 - 호스트 단위·Robolectric 테스트 결과: **27개 스위트 / 118개 테스트 통과 (`skipped=0, failures=0, errors=0`)**
-- 실기기 계측 테스트(`:app:connectedDebugAndroidTest` on `SM-S928N - 17`, `R3CX90Q1ZWP`): **6/6 통과**
+- 실기기 계측 테스트(`:app:connectedDebugAndroidTest` on `SM-S928N - 17`, `R3CX90Q1ZWP`): **7/7 통과**
   - `devicePackageAppNameWakeWordAndZeroNetworkPermissions` (무네트워크 권한, `"오토파일럿"`, `"쿼츠"`, `com.phoneautopilot.debug`)
   - `encryptedSqlCipherDatabaseHeaderIsNotPlaintextAndSupportsCrudAndWipe` (SQLCipher 헤더 비평문 검증, 닫기·재열기 영속성, `DatabaseWiper` 완전 삭제)
   - `isolatedLlmProcessBindsOverAidlAndGeneratesResponse` (`:llm` AIDL 프로세스 실기기 바인딩·응답·언로드)
   - `dataStoreSettingsEnforcesDualR1ModesAnd24hRetentionOnDevice` (듀얼 R1 모드 + 24시간 TTL + 카카오 동의 영속성)
   - `agentOrchestratorAndSqlCipherTasksVerifyDualR1UndoAndConfirmOnDevice` (실기기 `:llm` + `AgentOrchestrator` + `TaskTools` + SQLCipher DB 즉시 실행·5초 취소/매번 확인 듀얼 모드)
   - `retention24hCleanupAndKakaoPackageResolutionOnDevice` (실기기 SQLCipher DB 24시간 TTL 정리 + One UI `com.kakao.talk` 패키지 확인)
+  - `accessibilityServiceConfigRestrictsPackageScopeToKakaoTalk` (실기기 `accessibility_service_config.xml` `packageNames="com.kakao.talk"` 단독 한정 검증)
 - 실기기 앱 실행(`MainActivity`, `PID 23972`), `TtlCleanupWorker` WorkManager 예약 및 `logcat` 무크래시·PII 미출력 확인
 - NLU 골든셋 평가(`eval/reports/nlu_eval_report.md`): **315/315 (의도 100.00%, 인자 100.00%, 카톡 추출 90/90 100.00%)**
 - 생성 APK:
   - `app/build/outputs/apk/debug/app-debug.apk` (131.67 MB, `SM-S928N` 설치 완료)
-  - `app/build/outputs/apk/release/app-release.apk` (61.74 MB, R8 난독화·축소 적용)
+  - `app/build/outputs/apk/release/app-release.apk` (61.74 MB, R8 난독화·축소 적용, `aapt2` `com.phoneautopilot`/"오토파일럿"/무네트워크 확인 완료)
 - 환경 참고 사항: Windows 11 ARM64 호스트에는 Robolectric SQLite 네이티브 DLL(`windows-aarch64`) 및 네이티브 Android Emulator 지원이 제공되지 않아, DAO 단위 검증은 `FakeDaos`로, 실제 SQLCipher·Keystore/StrongBox·`:llm` AIDL·DataStore 검증은 물리 기기 `SM-S928N`(`R3CX90Q1ZWP`) `connectedDebugAndroidTest`로 검증 완료함.
 
 ---
@@ -30,7 +31,7 @@
 - [x] `P0-5`: 앱 셸 (Hilt, Material 3 `AutoPilotTheme`, 4탭 네비게이션, 9단계 온보딩, 앱 이름 "오토파일럿" / 호출어 "쿼츠", `SM-S928N` 실기기 `MainActivity` 실행 확인)
 - [x] `P0-6`: 정적 분석 (`ktlint`, `detekt`, Android Lint `warningsAsErrors=true` 27개 모듈 전체 통과)
 - [x] `P0-7`: 네트워크 권한 차단 (`tools:node="remove"` + `verifyNoNetworkPermission` + `AppSecurityIntegrationTest` + 실기기 `AutoPilotDeviceSmokeTest` & `dumpsys package` 무네트워크 검증 완료)
-- [x] `P0-8`: 보안 기반 (`KeystoreManager` + StrongBox SPU(`SpuKeymasterUtils`) 래핑 + SQLCipher 4.20.0 + Room 2.8.5 8엔티티; `SM-S928N` 실기기 헤더 비평문·재열기 영속성 6/6 통과)
+- [x] `P0-8`: 보안 기반 (`KeystoreManager` + StrongBox SPU(`SpuKeymasterUtils`) 래핑 + SQLCipher 4.20.0 + Room 2.8.5 8엔티티; `SM-S928N` 실기기 헤더 비평문·재열기 영속성 7/7 통과)
 - [x] `P0-9`: 로깅 (`RedactingDebugTree`, `ReleaseNoContentTree`, `RedactorTest` 21건 통과)
 - [x] `P0-10`: 거버넌스 및 ADR 문서 (`AGENTS.md`, `docs/PLAN.md`, `docs/PRIVACY.md`, `docs/THREAT_MODEL.md`, `docs/TESTING.md`, `docs/USER_GUIDE.md`, `docs/LICENSES.md`, `docs/adr/ADR-001`~`006`)
 - [x] `P0-11`: 백업 차단 (`allowBackup="false"`, `data_extraction_rules.xml`, `backup_rules.xml`)
@@ -136,11 +137,11 @@
 - [x] `P9-5`: 로그 감사 (`RedactorTest` 21건 + `ReleaseNoContentTree` + `SM-S928N` 실기기 `logcat --pid` 무크래시·PII 미출력 확인)
 - [x] `P9-6`: 권한 감사 (`verifyNoNetworkPermission` + `DiagnosticsViewModelTest` + `SM-S928N` `AutoPilotDeviceSmokeTest` & `dumpsys package` 확인)
 - [x] `P9-7`: 의존성 및 라이선스 감사 (`docs/LICENSES.md`)
-- [x] `P9-8`: 접근성 범위 검증 (`accessibility_service_config.xml` `com.kakao.talk` 한정)
+- [x] `P9-8`: 접근성 범위 검증 (`SM-S928N` 실기기 `accessibility_service_config.xml` `com.kakao.talk` 한정 검증 통과)
 - [x] `P9-9`: `FLAG_SECURE` 옵션 (`MainActivity`, `AssistOverlayActivity`) + 화면 잠금 시 R3 차단 (`PolicyEngineTest`)
 
 ## P10. 안정화와 릴리스
-- [x] `P10-1`: 전체 단위·Robolectric·실기기 회귀 스위트 (호스트 27개 스위트 118/118 + `SM-S928N` 실기기 `:app:connectedDebugAndroidTest` 6/6 통과)
+- [x] `P10-1`: 전체 단위·Robolectric·실기기 회귀 스위트 (호스트 27개 스위트 118/118 + `SM-S928N` 실기기 `:app:connectedDebugAndroidTest` 7/7 통과)
 - [x] `P10-2`: 성능/코드 품질 점검 (`.\gradlew.bat check` 0 오류)
 - [ ] `P10-3`: 배터리/백그라운드 정책 실측 (Galaxy S24 Ultra 실기기 24h 대기 측정 대기)
 - [ ] `P10-4`: 메모리 누수 및 상태 안정성 실측 (Galaxy S24 Ultra 실기기 연속 30턴 측정 대기)
