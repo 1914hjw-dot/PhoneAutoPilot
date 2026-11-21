@@ -1,0 +1,61 @@
+build:
+  maxIssues: 0
+
+config:
+  validation: true
+  warningsAsErrors: false
+
+complexity:
+  active: true
+  TooManyFunctions:
+    active: false
+  LongParameterList:
+    active: false
+  LongMethod:
+    active: true
+    threshold: 80
+  CyclomaticComplexMethod:
+    active: true
+    threshold: 25
+  NestedBlockDepth:
+    active: true
+    threshold: 5
+
+style:
+  active: true
+  MagicNumber:
+    active: false
+  MaxLineLength:
+    active: true
+    maxLineLength: 140
+    excludeCommentStatements: true
+  ReturnCount:
+    active: false
+  UnusedPrivateMember:
+    active: true
+  ForbiddenImport:
+    active: true
+    imports:
+      - value: 'java.net.*'
+        reason: '오프라인 앱이므로 네트워크 패키지 사용 금지'
+      - value: 'javax.net.*'
+        reason: '오프라인 앱이므로 네트워크 패키지 사용 금지'
+      - value: 'okhttp3.*'
+        reason: '네트워크 라이브러리 사용 금지'
+      - value: 'retrofit2.*'
+        reason: '네트워크 라이브러리 사용 금지'
+      - value: 'kotlinx.coroutines.GlobalScope'
+        reason: 'GlobalScope 사용 금지 (AGENTS 규칙 4)'
+
+exceptions:
+  active: true
+  TooGenericExceptionCaught:
+    active: false
+  SwallowedException:
+    active: false
+
+naming:
+  active: true
+  FunctionNaming:
+    active: true
+    ignoreAnnotated: ['Composable']

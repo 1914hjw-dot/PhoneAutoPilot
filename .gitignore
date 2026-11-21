@@ -1,0 +1,39 @@
+# Gradle / Android
+.gradle/
+build/
+**/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Keystores & secrets
+*.jks
+*.keystore
+keystore.properties
+
+# Local On-Device Models & Binaries (never commit huge weights)
+*.litertlm
+*.gguf
+*.tflite
+*.onnx
+*.bin
+models/
+.tools/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Debug dumps (keep eval/kakao_fixtures/ intentionally committed)
+debug_dumps/
+eval/reports/*.tmp
