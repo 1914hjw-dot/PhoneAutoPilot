@@ -1,0 +1,13 @@
+{
+  "packageName": "com.kakao.talk",
+  "timestampEpochMs": 1795000001000,
+  "root": {
+    "id": "n0",
+    "packageName": "com.kakao.talk",
+    "children": [
+      {"id": "n1", "viewId": "com.kakao.talk:id/search_text", "className": "android.widget.EditText", "text": "민수", "editable": true, "bounds": {"left": 100, "top": 120, "right": 980, "bottom": 220}},
+      {"id": "n2", "viewId": "com.kakao.talk:id/name", "text": "김민수", "clickable": true, "bounds": {"left": 40, "top": 300, "right": 1040, "bottom": 420}},
+      {"id": "n3", "viewId": "com.kakao.talk:id/name", "text": "박민수", "clickable": true, "bounds": {"left": 40, "top": 430, "right": 1040, "bottom": 550}}
+    ]
+  }
+}

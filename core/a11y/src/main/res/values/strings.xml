@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_service_description">오토파일럿이 카카오톡 메시지 전송 및 화면 조회를 안전하게 수행할 수 있도록 화면 요소 접근을 허용합니다.</string>
+    <string name="a11y_overlay_abort_banner">%1$s · 탭하여 즉시 중단</string>
+</resources>

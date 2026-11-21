@@ -1,0 +1,60 @@
+{
+  "minVersionCode": 0,
+  "targets": {
+    "tab_friends": [
+      {"by": "contentDesc", "value": "친구"},
+      {"by": "contentDescContains", "value": "친구 탭"},
+      {"by": "text", "value": "친구"}
+    ],
+    "tab_chats": [
+      {"by": "contentDesc", "value": "채팅"},
+      {"by": "contentDescContains", "value": "채팅 탭"},
+      {"by": "text", "value": "채팅"}
+    ],
+    "search_icon": [
+      {"by": "viewId", "value": "com.kakao.talk:id/search_btn"},
+      {"by": "contentDesc", "value": "검색"},
+      {"by": "contentDescContains", "value": "검색"}
+    ],
+    "search_input": [
+      {"by": "viewId", "value": "com.kakao.talk:id/search_text"},
+      {"by": "className+editable", "value": "android.widget.EditText"},
+      {"by": "hint", "value": "검색"}
+    ],
+    "search_result_item": [
+      {"by": "viewId", "value": "com.kakao.talk:id/name"},
+      {"by": "viewId", "value": "com.kakao.talk:id/title"},
+      {"by": "viewId", "value": "com.kakao.talk:id/chat_room_name"}
+    ],
+    "chat_input": [
+      {"by": "viewId", "value": "com.kakao.talk:id/message_edit_text"},
+      {"by": "className+editable", "value": "android.widget.EditText"},
+      {"by": "hint", "value": "메시지 입력"}
+    ],
+    "send_button": [
+      {"by": "viewId", "value": "com.kakao.talk:id/send"},
+      {"by": "contentDesc", "value": "전송"},
+      {"by": "contentDesc", "value": "보내기"}
+    ],
+    "message_list": [
+      {"by": "viewId", "value": "com.kakao.talk:id/chat_log_recycler_view"},
+      {"by": "className+scrollable", "value": "androidx.recyclerview.widget.RecyclerView"}
+    ],
+    "message_bubble": [
+      {"by": "viewId", "value": "com.kakao.talk:id/message"},
+      {"by": "viewId", "value": "com.kakao.talk:id/message_text"}
+    ],
+    "popup_close": [
+      {"by": "contentDesc", "value": "닫기"},
+      {"by": "text", "value": "닫기"},
+      {"by": "text", "value": "나중에"},
+      {"by": "text", "value": "취소"},
+      {"by": "text", "value": "오늘 그만 보기"},
+      {"by": "text", "value": "확인"}
+    ],
+    "app_lock_pin": [
+      {"by": "viewId", "value": "com.kakao.talk:id/passcode_view"},
+      {"by": "textContains", "value": "암호 입력"}
+    ]
+  }
+}
