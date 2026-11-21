@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">오토파일럿</string>
+    <string name="wake_word">쿼츠</string>
+    <string name="widget_description">오토파일럿 ("쿼츠") 빠른 실행 위젯</string>
+</resources>
