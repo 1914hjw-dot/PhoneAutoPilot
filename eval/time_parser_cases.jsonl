@@ -1,0 +1,460 @@
+﻿{"ref":"2026-11-19T19:43:00+09:00","expr":"오늘","kind":"all_day","expected":"2026-11-19"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일","kind":"all_day","expected":"2026-11-20"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"모레","kind":"all_day","expected":"2026-11-21"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"글피","kind":"all_day","expected":"2026-11-22"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"어제","kind":"all_day","expected":"2026-11-18"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"사흘 뒤","kind":"all_day","expected":"2026-11-22"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"나흘 뒤","kind":"all_day","expected":"2026-11-23"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"열흘 뒤","kind":"all_day","expected":"2026-11-29"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"보름 뒤","kind":"all_day","expected":"2026-12-04"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"3일 뒤","kind":"all_day","expected":"2026-11-22"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"5일 후","kind":"all_day","expected":"2026-11-24"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"일주일 후","kind":"all_day","expected":"2026-11-26"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"2주 뒤","kind":"all_day","expected":"2026-12-03"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"한 달 뒤","kind":"all_day","expected":"2026-12-19"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"말일","kind":"all_day","expected":"2026-11-30"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"월말","kind":"all_day","expected":"2026-11-30"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"다음 달 말일","kind":"all_day","expected":"2026-12-31"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"연말","kind":"all_day","expected":"2026-12-31"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"이번 주 월요일","kind":"all_day","expected":"2026-11-16"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"이번 주 금요일","kind":"all_day","expected":"2026-11-20"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"이번 주말","kind":"all_day","expected":"2026-11-21"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"다음 주 화요일","kind":"all_day","expected":"2026-11-24"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"다음 주 목요일","kind":"all_day","expected":"2026-11-26"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"다음 주말","kind":"all_day","expected":"2026-11-28"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"다다음 주 월요일","kind":"all_day","expected":"2026-11-30"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"다다음 주 수요일","kind":"all_day","expected":"2026-12-02"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"10분 후","kind":"instant","expected":"2026-11-19T19:53:00+09:00","ambiguity":false}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"30분 후","kind":"instant","expected":"2026-11-19T20:13:00+09:00","ambiguity":false}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"이십분 뒤","kind":"instant","expected":"2026-11-19T20:03:00+09:00","ambiguity":false}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"1시간 뒤","kind":"instant","expected":"2026-11-19T20:43:00+09:00","ambiguity":false}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"1시간 반 뒤","kind":"instant","expected":"2026-11-19T21:13:00+09:00","ambiguity":false}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"2시간 15분 후","kind":"instant","expected":"2026-11-19T21:58:00+09:00","ambiguity":false}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 한시","kind":"instant","expected":"2026-11-20T13:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 두시","kind":"instant","expected":"2026-11-20T14:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 세시","kind":"instant","expected":"2026-11-20T15:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 세 시 반","kind":"instant","expected":"2026-11-20T15:30:00+09:00","ambiguity":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 네시","kind":"instant","expected":"2026-11-20T16:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 다섯시","kind":"instant","expected":"2026-11-20T17:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 여섯시","kind":"instant","expected":"2026-11-20T18:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 일곱시","kind":"instant","expected":"2026-11-20T07:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 여덟시","kind":"instant","expected":"2026-11-20T08:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 아홉시","kind":"instant","expected":"2026-11-20T09:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 열시","kind":"instant","expected":"2026-11-20T10:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 열한시","kind":"instant","expected":"2026-11-20T11:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 열두시","kind":"instant","expected":"2026-11-20T12:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 오후 3시 15분","kind":"instant","expected":"2026-11-20T15:15:00+09:00","ambiguity":false}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 오전 9시 이십분","kind":"instant","expected":"2026-11-20T09:20:00+09:00","ambiguity":false}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 저녁 7시 반","kind":"instant","expected":"2026-11-20T19:30:00+09:00","ambiguity":false}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 새벽 2시","kind":"instant","expected":"2026-11-20T02:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 아침 8시","kind":"instant","expected":"2026-11-20T08:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 밤 11시","kind":"instant","expected":"2026-11-20T23:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 정오","kind":"instant","expected":"2026-11-20T12:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 자정","kind":"instant","expected":"2026-11-20T00:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 15:30","kind":"instant","expected":"2026-11-20T15:30:00+09:00","ambiguity":false}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 08:05","kind":"instant","expected":"2026-11-20T08:05:00+09:00","ambiguity":false}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"모레 오후 4시 45분","kind":"instant","expected":"2026-11-21T16:45:00+09:00","ambiguity":false}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"오늘 8시","kind":"instant","expected":"2026-11-19T20:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"오늘 9시","kind":"instant","expected":"2026-11-19T21:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"오늘 10시","kind":"instant","expected":"2026-11-19T22:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"오늘 11시","kind":"instant","expected":"2026-11-19T23:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 3시부터 5시까지","kind":"range","expected":"2026-11-20T15:00:00+09:00|2026-11-20T17:00:00+09:00"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 오후 2시~4시","kind":"range","expected":"2026-11-20T14:00:00+09:00|2026-11-20T16:00:00+09:00"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 오전 10시부터 11시 반까지","kind":"range","expected":"2026-11-20T10:00:00+09:00|2026-11-20T11:30:00+09:00"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 3시 2시간 동안","kind":"range","expected":"2026-11-20T15:00:00+09:00|2026-11-20T17:00:00+09:00"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 오후 내내","kind":"range","expected":"2026-11-20T13:00:00+09:00|2026-11-20T18:00:00+09:00"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 오전 내내","kind":"range","expected":"2026-11-20T09:00:00+09:00|2026-11-20T12:00:00+09:00"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"오늘","kind":"range","expected":"2026-11-19T00:00:00+09:00|2026-11-19T23:59:59","queryRange":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일","kind":"range","expected":"2026-11-20T00:00:00+09:00|2026-11-20T23:59:59","queryRange":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"이번 주","kind":"range","expected":"2026-11-16T00:00:00+09:00|2026-11-22T23:59:59","queryRange":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"다음 주","kind":"range","expected":"2026-11-23T00:00:00+09:00|2026-11-29T23:59:59","queryRange":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"오늘","kind":"all_day","expected":"2026-11-30"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일","kind":"all_day","expected":"2026-12-01"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"모레","kind":"all_day","expected":"2026-12-02"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"글피","kind":"all_day","expected":"2026-12-03"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"어제","kind":"all_day","expected":"2026-11-29"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"사흘 뒤","kind":"all_day","expected":"2026-12-03"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"나흘 뒤","kind":"all_day","expected":"2026-12-04"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"열흘 뒤","kind":"all_day","expected":"2026-12-10"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"보름 뒤","kind":"all_day","expected":"2026-12-15"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"3일 뒤","kind":"all_day","expected":"2026-12-03"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"5일 후","kind":"all_day","expected":"2026-12-05"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"일주일 후","kind":"all_day","expected":"2026-12-07"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"2주 뒤","kind":"all_day","expected":"2026-12-14"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"한 달 뒤","kind":"all_day","expected":"2026-12-30"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"말일","kind":"all_day","expected":"2026-11-30"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"월말","kind":"all_day","expected":"2026-11-30"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"다음 달 말일","kind":"all_day","expected":"2026-12-31"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"연말","kind":"all_day","expected":"2026-12-31"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"이번 주 월요일","kind":"all_day","expected":"2026-11-30"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"이번 주 금요일","kind":"all_day","expected":"2026-12-04"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"이번 주말","kind":"all_day","expected":"2026-12-05"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"다음 주 화요일","kind":"all_day","expected":"2026-12-08"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"다음 주 목요일","kind":"all_day","expected":"2026-12-10"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"다음 주말","kind":"all_day","expected":"2026-12-12"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"다다음 주 월요일","kind":"all_day","expected":"2026-12-14"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"다다음 주 수요일","kind":"all_day","expected":"2026-12-16"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"10분 후","kind":"instant","expected":"2026-12-01T00:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"30분 후","kind":"instant","expected":"2026-12-01T00:20:00+09:00","ambiguity":false}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"이십분 뒤","kind":"instant","expected":"2026-12-01T00:10:00+09:00","ambiguity":false}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"1시간 뒤","kind":"instant","expected":"2026-12-01T00:50:00+09:00","ambiguity":false}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"1시간 반 뒤","kind":"instant","expected":"2026-12-01T01:20:00+09:00","ambiguity":false}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"2시간 15분 후","kind":"instant","expected":"2026-12-01T02:05:00+09:00","ambiguity":false}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 한시","kind":"instant","expected":"2026-12-01T13:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 두시","kind":"instant","expected":"2026-12-01T14:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 세시","kind":"instant","expected":"2026-12-01T15:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 세 시 반","kind":"instant","expected":"2026-12-01T15:30:00+09:00","ambiguity":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 네시","kind":"instant","expected":"2026-12-01T16:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 다섯시","kind":"instant","expected":"2026-12-01T17:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 여섯시","kind":"instant","expected":"2026-12-01T18:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 일곱시","kind":"instant","expected":"2026-12-01T07:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 여덟시","kind":"instant","expected":"2026-12-01T08:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 아홉시","kind":"instant","expected":"2026-12-01T09:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 열시","kind":"instant","expected":"2026-12-01T10:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 열한시","kind":"instant","expected":"2026-12-01T11:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 열두시","kind":"instant","expected":"2026-12-01T12:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 오후 3시 15분","kind":"instant","expected":"2026-12-01T15:15:00+09:00","ambiguity":false}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 오전 9시 이십분","kind":"instant","expected":"2026-12-01T09:20:00+09:00","ambiguity":false}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 저녁 7시 반","kind":"instant","expected":"2026-12-01T19:30:00+09:00","ambiguity":false}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 새벽 2시","kind":"instant","expected":"2026-12-01T02:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 아침 8시","kind":"instant","expected":"2026-12-01T08:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 밤 11시","kind":"instant","expected":"2026-12-01T23:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 정오","kind":"instant","expected":"2026-12-01T12:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 자정","kind":"instant","expected":"2026-12-01T00:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 15:30","kind":"instant","expected":"2026-12-01T15:30:00+09:00","ambiguity":false}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 08:05","kind":"instant","expected":"2026-12-01T08:05:00+09:00","ambiguity":false}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"모레 오후 4시 45분","kind":"instant","expected":"2026-12-02T16:45:00+09:00","ambiguity":false}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"오늘 8시","kind":"instant","expected":"2026-11-30T20:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"오늘 9시","kind":"instant","expected":"2026-11-30T21:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"오늘 10시","kind":"instant","expected":"2026-11-30T22:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"오늘 11시","kind":"instant","expected":"2026-11-30T23:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 3시부터 5시까지","kind":"range","expected":"2026-12-01T15:00:00+09:00|2026-12-01T17:00:00+09:00"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 오후 2시~4시","kind":"range","expected":"2026-12-01T14:00:00+09:00|2026-12-01T16:00:00+09:00"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 오전 10시부터 11시 반까지","kind":"range","expected":"2026-12-01T10:00:00+09:00|2026-12-01T11:30:00+09:00"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 3시 2시간 동안","kind":"range","expected":"2026-12-01T15:00:00+09:00|2026-12-01T17:00:00+09:00"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 오후 내내","kind":"range","expected":"2026-12-01T13:00:00+09:00|2026-12-01T18:00:00+09:00"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일 오전 내내","kind":"range","expected":"2026-12-01T09:00:00+09:00|2026-12-01T12:00:00+09:00"}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"오늘","kind":"range","expected":"2026-11-30T00:00:00+09:00|2026-11-30T23:59:59","queryRange":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"내일","kind":"range","expected":"2026-12-01T00:00:00+09:00|2026-12-01T23:59:59","queryRange":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"이번 주","kind":"range","expected":"2026-11-30T00:00:00+09:00|2026-12-06T23:59:59","queryRange":true}
+{"ref":"2026-11-30T23:50:00+09:00","expr":"다음 주","kind":"range","expected":"2026-12-07T00:00:00+09:00|2026-12-13T23:59:59","queryRange":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"오늘","kind":"all_day","expected":"2026-12-31"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일","kind":"all_day","expected":"2027-01-01"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"모레","kind":"all_day","expected":"2027-01-02"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"글피","kind":"all_day","expected":"2027-01-03"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"어제","kind":"all_day","expected":"2026-12-30"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"사흘 뒤","kind":"all_day","expected":"2027-01-03"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"나흘 뒤","kind":"all_day","expected":"2027-01-04"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"열흘 뒤","kind":"all_day","expected":"2027-01-10"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"보름 뒤","kind":"all_day","expected":"2027-01-15"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"3일 뒤","kind":"all_day","expected":"2027-01-03"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"5일 후","kind":"all_day","expected":"2027-01-05"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"일주일 후","kind":"all_day","expected":"2027-01-07"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"2주 뒤","kind":"all_day","expected":"2027-01-14"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"한 달 뒤","kind":"all_day","expected":"2027-01-31"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"말일","kind":"all_day","expected":"2026-12-31"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"월말","kind":"all_day","expected":"2026-12-31"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"다음 달 말일","kind":"all_day","expected":"2027-01-31"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"연말","kind":"all_day","expected":"2026-12-31"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"이번 주 월요일","kind":"all_day","expected":"2026-12-28"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"이번 주 금요일","kind":"all_day","expected":"2027-01-01"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"이번 주말","kind":"all_day","expected":"2027-01-02"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"다음 주 화요일","kind":"all_day","expected":"2027-01-05"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"다음 주 목요일","kind":"all_day","expected":"2027-01-07"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"다음 주말","kind":"all_day","expected":"2027-01-09"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"다다음 주 월요일","kind":"all_day","expected":"2027-01-11"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"다다음 주 수요일","kind":"all_day","expected":"2027-01-13"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"10분 후","kind":"instant","expected":"2026-12-31T10:25:00+09:00","ambiguity":false}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"30분 후","kind":"instant","expected":"2026-12-31T10:45:00+09:00","ambiguity":false}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"이십분 뒤","kind":"instant","expected":"2026-12-31T10:35:00+09:00","ambiguity":false}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"1시간 뒤","kind":"instant","expected":"2026-12-31T11:15:00+09:00","ambiguity":false}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"1시간 반 뒤","kind":"instant","expected":"2026-12-31T11:45:00+09:00","ambiguity":false}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"2시간 15분 후","kind":"instant","expected":"2026-12-31T12:30:00+09:00","ambiguity":false}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 한시","kind":"instant","expected":"2027-01-01T13:00:00+09:00","ambiguity":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 두시","kind":"instant","expected":"2027-01-01T14:00:00+09:00","ambiguity":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 세시","kind":"instant","expected":"2027-01-01T15:00:00+09:00","ambiguity":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 세 시 반","kind":"instant","expected":"2027-01-01T15:30:00+09:00","ambiguity":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 네시","kind":"instant","expected":"2027-01-01T16:00:00+09:00","ambiguity":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 다섯시","kind":"instant","expected":"2027-01-01T17:00:00+09:00","ambiguity":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 여섯시","kind":"instant","expected":"2027-01-01T18:00:00+09:00","ambiguity":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 일곱시","kind":"instant","expected":"2027-01-01T07:00:00+09:00","ambiguity":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 여덟시","kind":"instant","expected":"2027-01-01T08:00:00+09:00","ambiguity":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 아홉시","kind":"instant","expected":"2027-01-01T09:00:00+09:00","ambiguity":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 열시","kind":"instant","expected":"2027-01-01T10:00:00+09:00","ambiguity":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 열한시","kind":"instant","expected":"2027-01-01T11:00:00+09:00","ambiguity":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 열두시","kind":"instant","expected":"2027-01-01T12:00:00+09:00","ambiguity":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 오후 3시 15분","kind":"instant","expected":"2027-01-01T15:15:00+09:00","ambiguity":false}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 오전 9시 이십분","kind":"instant","expected":"2027-01-01T09:20:00+09:00","ambiguity":false}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 저녁 7시 반","kind":"instant","expected":"2027-01-01T19:30:00+09:00","ambiguity":false}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 새벽 2시","kind":"instant","expected":"2027-01-01T02:00:00+09:00","ambiguity":false}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 아침 8시","kind":"instant","expected":"2027-01-01T08:00:00+09:00","ambiguity":false}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 밤 11시","kind":"instant","expected":"2027-01-01T23:00:00+09:00","ambiguity":false}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 정오","kind":"instant","expected":"2027-01-01T12:00:00+09:00","ambiguity":false}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 자정","kind":"instant","expected":"2027-01-01T00:00:00+09:00","ambiguity":false}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 15:30","kind":"instant","expected":"2027-01-01T15:30:00+09:00","ambiguity":false}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 08:05","kind":"instant","expected":"2027-01-01T08:05:00+09:00","ambiguity":false}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"모레 오후 4시 45분","kind":"instant","expected":"2027-01-02T16:45:00+09:00","ambiguity":false}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"오늘 8시","kind":"instant","expected":"2026-12-31T20:00:00+09:00","ambiguity":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"오늘 9시","kind":"instant","expected":"2026-12-31T21:00:00+09:00","ambiguity":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"오늘 10시","kind":"instant","expected":"2026-12-31T22:00:00+09:00","ambiguity":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"오늘 11시","kind":"instant","expected":"2026-12-31T11:00:00+09:00","ambiguity":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 3시부터 5시까지","kind":"range","expected":"2027-01-01T15:00:00+09:00|2027-01-01T17:00:00+09:00"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 오후 2시~4시","kind":"range","expected":"2027-01-01T14:00:00+09:00|2027-01-01T16:00:00+09:00"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 오전 10시부터 11시 반까지","kind":"range","expected":"2027-01-01T10:00:00+09:00|2027-01-01T11:30:00+09:00"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 3시 2시간 동안","kind":"range","expected":"2027-01-01T15:00:00+09:00|2027-01-01T17:00:00+09:00"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 오후 내내","kind":"range","expected":"2027-01-01T13:00:00+09:00|2027-01-01T18:00:00+09:00"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일 오전 내내","kind":"range","expected":"2027-01-01T09:00:00+09:00|2027-01-01T12:00:00+09:00"}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"오늘","kind":"range","expected":"2026-12-31T00:00:00+09:00|2026-12-31T23:59:59","queryRange":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"내일","kind":"range","expected":"2027-01-01T00:00:00+09:00|2027-01-01T23:59:59","queryRange":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"이번 주","kind":"range","expected":"2026-12-28T00:00:00+09:00|2027-01-03T23:59:59","queryRange":true}
+{"ref":"2026-12-31T10:15:00+09:00","expr":"다음 주","kind":"range","expected":"2027-01-04T00:00:00+09:00|2027-01-10T23:59:59","queryRange":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"오늘","kind":"all_day","expected":"2026-11-22"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일","kind":"all_day","expected":"2026-11-23"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"모레","kind":"all_day","expected":"2026-11-24"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"글피","kind":"all_day","expected":"2026-11-25"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"어제","kind":"all_day","expected":"2026-11-21"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"사흘 뒤","kind":"all_day","expected":"2026-11-25"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"나흘 뒤","kind":"all_day","expected":"2026-11-26"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"열흘 뒤","kind":"all_day","expected":"2026-12-02"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"보름 뒤","kind":"all_day","expected":"2026-12-07"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"3일 뒤","kind":"all_day","expected":"2026-11-25"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"5일 후","kind":"all_day","expected":"2026-11-27"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"일주일 후","kind":"all_day","expected":"2026-11-29"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"2주 뒤","kind":"all_day","expected":"2026-12-06"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"한 달 뒤","kind":"all_day","expected":"2026-12-22"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"말일","kind":"all_day","expected":"2026-11-30"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"월말","kind":"all_day","expected":"2026-11-30"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"다음 달 말일","kind":"all_day","expected":"2026-12-31"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"연말","kind":"all_day","expected":"2026-12-31"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"이번 주 월요일","kind":"all_day","expected":"2026-11-16"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"이번 주 금요일","kind":"all_day","expected":"2026-11-20"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"이번 주말","kind":"all_day","expected":"2026-11-21"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"다음 주 화요일","kind":"all_day","expected":"2026-11-24"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"다음 주 목요일","kind":"all_day","expected":"2026-11-26"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"다음 주말","kind":"all_day","expected":"2026-11-28"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"다다음 주 월요일","kind":"all_day","expected":"2026-11-30"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"다다음 주 수요일","kind":"all_day","expected":"2026-12-02"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"10분 후","kind":"instant","expected":"2026-11-22T21:10:00+09:00","ambiguity":false}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"30분 후","kind":"instant","expected":"2026-11-22T21:30:00+09:00","ambiguity":false}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"이십분 뒤","kind":"instant","expected":"2026-11-22T21:20:00+09:00","ambiguity":false}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"1시간 뒤","kind":"instant","expected":"2026-11-22T22:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"1시간 반 뒤","kind":"instant","expected":"2026-11-22T22:30:00+09:00","ambiguity":false}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"2시간 15분 후","kind":"instant","expected":"2026-11-22T23:15:00+09:00","ambiguity":false}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 한시","kind":"instant","expected":"2026-11-23T13:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 두시","kind":"instant","expected":"2026-11-23T14:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 세시","kind":"instant","expected":"2026-11-23T15:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 세 시 반","kind":"instant","expected":"2026-11-23T15:30:00+09:00","ambiguity":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 네시","kind":"instant","expected":"2026-11-23T16:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 다섯시","kind":"instant","expected":"2026-11-23T17:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 여섯시","kind":"instant","expected":"2026-11-23T18:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 일곱시","kind":"instant","expected":"2026-11-23T07:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 여덟시","kind":"instant","expected":"2026-11-23T08:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 아홉시","kind":"instant","expected":"2026-11-23T09:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 열시","kind":"instant","expected":"2026-11-23T10:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 열한시","kind":"instant","expected":"2026-11-23T11:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 열두시","kind":"instant","expected":"2026-11-23T12:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 오후 3시 15분","kind":"instant","expected":"2026-11-23T15:15:00+09:00","ambiguity":false}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 오전 9시 이십분","kind":"instant","expected":"2026-11-23T09:20:00+09:00","ambiguity":false}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 저녁 7시 반","kind":"instant","expected":"2026-11-23T19:30:00+09:00","ambiguity":false}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 새벽 2시","kind":"instant","expected":"2026-11-23T02:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 아침 8시","kind":"instant","expected":"2026-11-23T08:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 밤 11시","kind":"instant","expected":"2026-11-23T23:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 정오","kind":"instant","expected":"2026-11-23T12:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 자정","kind":"instant","expected":"2026-11-23T00:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 15:30","kind":"instant","expected":"2026-11-23T15:30:00+09:00","ambiguity":false}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 08:05","kind":"instant","expected":"2026-11-23T08:05:00+09:00","ambiguity":false}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"모레 오후 4시 45분","kind":"instant","expected":"2026-11-24T16:45:00+09:00","ambiguity":false}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"오늘 8시","kind":"instant","expected":"2026-11-22T20:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"오늘 9시","kind":"instant","expected":"2026-11-22T21:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"오늘 10시","kind":"instant","expected":"2026-11-22T22:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"오늘 11시","kind":"instant","expected":"2026-11-22T23:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 3시부터 5시까지","kind":"range","expected":"2026-11-23T15:00:00+09:00|2026-11-23T17:00:00+09:00"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 오후 2시~4시","kind":"range","expected":"2026-11-23T14:00:00+09:00|2026-11-23T16:00:00+09:00"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 오전 10시부터 11시 반까지","kind":"range","expected":"2026-11-23T10:00:00+09:00|2026-11-23T11:30:00+09:00"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 3시 2시간 동안","kind":"range","expected":"2026-11-23T15:00:00+09:00|2026-11-23T17:00:00+09:00"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 오후 내내","kind":"range","expected":"2026-11-23T13:00:00+09:00|2026-11-23T18:00:00+09:00"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일 오전 내내","kind":"range","expected":"2026-11-23T09:00:00+09:00|2026-11-23T12:00:00+09:00"}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"오늘","kind":"range","expected":"2026-11-22T00:00:00+09:00|2026-11-22T23:59:59","queryRange":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"내일","kind":"range","expected":"2026-11-23T00:00:00+09:00|2026-11-23T23:59:59","queryRange":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"이번 주","kind":"range","expected":"2026-11-16T00:00:00+09:00|2026-11-22T23:59:59","queryRange":true}
+{"ref":"2026-11-22T21:00:00+09:00","expr":"다음 주","kind":"range","expected":"2026-11-23T00:00:00+09:00|2026-11-29T23:59:59","queryRange":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"오늘","kind":"all_day","expected":"2026-11-20"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일","kind":"all_day","expected":"2026-11-21"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"모레","kind":"all_day","expected":"2026-11-22"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"글피","kind":"all_day","expected":"2026-11-23"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"어제","kind":"all_day","expected":"2026-11-19"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"사흘 뒤","kind":"all_day","expected":"2026-11-23"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"나흘 뒤","kind":"all_day","expected":"2026-11-24"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"열흘 뒤","kind":"all_day","expected":"2026-11-30"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"보름 뒤","kind":"all_day","expected":"2026-12-05"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"3일 뒤","kind":"all_day","expected":"2026-11-23"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"5일 후","kind":"all_day","expected":"2026-11-25"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"일주일 후","kind":"all_day","expected":"2026-11-27"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"2주 뒤","kind":"all_day","expected":"2026-12-04"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"한 달 뒤","kind":"all_day","expected":"2026-12-20"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"말일","kind":"all_day","expected":"2026-11-30"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"월말","kind":"all_day","expected":"2026-11-30"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"다음 달 말일","kind":"all_day","expected":"2026-12-31"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"연말","kind":"all_day","expected":"2026-12-31"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"이번 주 월요일","kind":"all_day","expected":"2026-11-16"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"이번 주 금요일","kind":"all_day","expected":"2026-11-20"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"이번 주말","kind":"all_day","expected":"2026-11-21"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"다음 주 화요일","kind":"all_day","expected":"2026-11-24"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"다음 주 목요일","kind":"all_day","expected":"2026-11-26"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"다음 주말","kind":"all_day","expected":"2026-11-28"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"다다음 주 월요일","kind":"all_day","expected":"2026-11-30"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"다다음 주 수요일","kind":"all_day","expected":"2026-12-02"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"10분 후","kind":"instant","expected":"2026-11-20T08:20:00+09:00","ambiguity":false}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"30분 후","kind":"instant","expected":"2026-11-20T08:40:00+09:00","ambiguity":false}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"이십분 뒤","kind":"instant","expected":"2026-11-20T08:30:00+09:00","ambiguity":false}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"1시간 뒤","kind":"instant","expected":"2026-11-20T09:10:00+09:00","ambiguity":false}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"1시간 반 뒤","kind":"instant","expected":"2026-11-20T09:40:00+09:00","ambiguity":false}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"2시간 15분 후","kind":"instant","expected":"2026-11-20T10:25:00+09:00","ambiguity":false}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 한시","kind":"instant","expected":"2026-11-21T13:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 두시","kind":"instant","expected":"2026-11-21T14:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 세시","kind":"instant","expected":"2026-11-21T15:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 세 시 반","kind":"instant","expected":"2026-11-21T15:30:00+09:00","ambiguity":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 네시","kind":"instant","expected":"2026-11-21T16:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 다섯시","kind":"instant","expected":"2026-11-21T17:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 여섯시","kind":"instant","expected":"2026-11-21T18:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 일곱시","kind":"instant","expected":"2026-11-21T07:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 여덟시","kind":"instant","expected":"2026-11-21T08:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 아홉시","kind":"instant","expected":"2026-11-21T09:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 열시","kind":"instant","expected":"2026-11-21T10:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 열한시","kind":"instant","expected":"2026-11-21T11:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 열두시","kind":"instant","expected":"2026-11-21T12:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 오후 3시 15분","kind":"instant","expected":"2026-11-21T15:15:00+09:00","ambiguity":false}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 오전 9시 이십분","kind":"instant","expected":"2026-11-21T09:20:00+09:00","ambiguity":false}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 저녁 7시 반","kind":"instant","expected":"2026-11-21T19:30:00+09:00","ambiguity":false}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 새벽 2시","kind":"instant","expected":"2026-11-21T02:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 아침 8시","kind":"instant","expected":"2026-11-21T08:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 밤 11시","kind":"instant","expected":"2026-11-21T23:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 정오","kind":"instant","expected":"2026-11-21T12:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 자정","kind":"instant","expected":"2026-11-21T00:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 15:30","kind":"instant","expected":"2026-11-21T15:30:00+09:00","ambiguity":false}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 08:05","kind":"instant","expected":"2026-11-21T08:05:00+09:00","ambiguity":false}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"모레 오후 4시 45분","kind":"instant","expected":"2026-11-22T16:45:00+09:00","ambiguity":false}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"오늘 8시","kind":"instant","expected":"2026-11-20T20:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"오늘 9시","kind":"instant","expected":"2026-11-20T09:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"오늘 10시","kind":"instant","expected":"2026-11-20T10:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"오늘 11시","kind":"instant","expected":"2026-11-20T11:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 3시부터 5시까지","kind":"range","expected":"2026-11-21T15:00:00+09:00|2026-11-21T17:00:00+09:00"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 오후 2시~4시","kind":"range","expected":"2026-11-21T14:00:00+09:00|2026-11-21T16:00:00+09:00"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 오전 10시부터 11시 반까지","kind":"range","expected":"2026-11-21T10:00:00+09:00|2026-11-21T11:30:00+09:00"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 3시 2시간 동안","kind":"range","expected":"2026-11-21T15:00:00+09:00|2026-11-21T17:00:00+09:00"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 오후 내내","kind":"range","expected":"2026-11-21T13:00:00+09:00|2026-11-21T18:00:00+09:00"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일 오전 내내","kind":"range","expected":"2026-11-21T09:00:00+09:00|2026-11-21T12:00:00+09:00"}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"오늘","kind":"range","expected":"2026-11-20T00:00:00+09:00|2026-11-20T23:59:59","queryRange":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"내일","kind":"range","expected":"2026-11-21T00:00:00+09:00|2026-11-21T23:59:59","queryRange":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"이번 주","kind":"range","expected":"2026-11-16T00:00:00+09:00|2026-11-22T23:59:59","queryRange":true}
+{"ref":"2026-11-20T08:10:00+09:00","expr":"다음 주","kind":"range","expected":"2026-11-23T00:00:00+09:00|2026-11-29T23:59:59","queryRange":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"오늘","kind":"all_day","expected":"2026-02-28"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일","kind":"all_day","expected":"2026-03-01"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"모레","kind":"all_day","expected":"2026-03-02"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"글피","kind":"all_day","expected":"2026-03-03"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"어제","kind":"all_day","expected":"2026-02-27"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"사흘 뒤","kind":"all_day","expected":"2026-03-03"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"나흘 뒤","kind":"all_day","expected":"2026-03-04"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"열흘 뒤","kind":"all_day","expected":"2026-03-10"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"보름 뒤","kind":"all_day","expected":"2026-03-15"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"3일 뒤","kind":"all_day","expected":"2026-03-03"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"5일 후","kind":"all_day","expected":"2026-03-05"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"일주일 후","kind":"all_day","expected":"2026-03-07"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"2주 뒤","kind":"all_day","expected":"2026-03-14"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"한 달 뒤","kind":"all_day","expected":"2026-03-28"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"말일","kind":"all_day","expected":"2026-02-28"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"월말","kind":"all_day","expected":"2026-02-28"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"다음 달 말일","kind":"all_day","expected":"2026-03-31"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"연말","kind":"all_day","expected":"2026-12-31"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"이번 주 월요일","kind":"all_day","expected":"2026-02-23"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"이번 주 금요일","kind":"all_day","expected":"2026-02-27"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"이번 주말","kind":"all_day","expected":"2026-02-28"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"다음 주 화요일","kind":"all_day","expected":"2026-03-03"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"다음 주 목요일","kind":"all_day","expected":"2026-03-05"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"다음 주말","kind":"all_day","expected":"2026-03-07"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"다다음 주 월요일","kind":"all_day","expected":"2026-03-09"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"다다음 주 수요일","kind":"all_day","expected":"2026-03-11"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"10분 후","kind":"instant","expected":"2026-02-28T14:10:00+09:00","ambiguity":false}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"30분 후","kind":"instant","expected":"2026-02-28T14:30:00+09:00","ambiguity":false}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"이십분 뒤","kind":"instant","expected":"2026-02-28T14:20:00+09:00","ambiguity":false}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"1시간 뒤","kind":"instant","expected":"2026-02-28T15:00:00+09:00","ambiguity":false}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"1시간 반 뒤","kind":"instant","expected":"2026-02-28T15:30:00+09:00","ambiguity":false}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"2시간 15분 후","kind":"instant","expected":"2026-02-28T16:15:00+09:00","ambiguity":false}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 한시","kind":"instant","expected":"2026-03-01T13:00:00+09:00","ambiguity":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 두시","kind":"instant","expected":"2026-03-01T14:00:00+09:00","ambiguity":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 세시","kind":"instant","expected":"2026-03-01T15:00:00+09:00","ambiguity":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 세 시 반","kind":"instant","expected":"2026-03-01T15:30:00+09:00","ambiguity":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 네시","kind":"instant","expected":"2026-03-01T16:00:00+09:00","ambiguity":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 다섯시","kind":"instant","expected":"2026-03-01T17:00:00+09:00","ambiguity":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 여섯시","kind":"instant","expected":"2026-03-01T18:00:00+09:00","ambiguity":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 일곱시","kind":"instant","expected":"2026-03-01T07:00:00+09:00","ambiguity":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 여덟시","kind":"instant","expected":"2026-03-01T08:00:00+09:00","ambiguity":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 아홉시","kind":"instant","expected":"2026-03-01T09:00:00+09:00","ambiguity":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 열시","kind":"instant","expected":"2026-03-01T10:00:00+09:00","ambiguity":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 열한시","kind":"instant","expected":"2026-03-01T11:00:00+09:00","ambiguity":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 열두시","kind":"instant","expected":"2026-03-01T12:00:00+09:00","ambiguity":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 오후 3시 15분","kind":"instant","expected":"2026-03-01T15:15:00+09:00","ambiguity":false}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 오전 9시 이십분","kind":"instant","expected":"2026-03-01T09:20:00+09:00","ambiguity":false}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 저녁 7시 반","kind":"instant","expected":"2026-03-01T19:30:00+09:00","ambiguity":false}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 새벽 2시","kind":"instant","expected":"2026-03-01T02:00:00+09:00","ambiguity":false}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 아침 8시","kind":"instant","expected":"2026-03-01T08:00:00+09:00","ambiguity":false}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 밤 11시","kind":"instant","expected":"2026-03-01T23:00:00+09:00","ambiguity":false}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 정오","kind":"instant","expected":"2026-03-01T12:00:00+09:00","ambiguity":false}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 자정","kind":"instant","expected":"2026-03-01T00:00:00+09:00","ambiguity":false}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 15:30","kind":"instant","expected":"2026-03-01T15:30:00+09:00","ambiguity":false}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 08:05","kind":"instant","expected":"2026-03-01T08:05:00+09:00","ambiguity":false}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"모레 오후 4시 45분","kind":"instant","expected":"2026-03-02T16:45:00+09:00","ambiguity":false}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"오늘 8시","kind":"instant","expected":"2026-02-28T20:00:00+09:00","ambiguity":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"오늘 9시","kind":"instant","expected":"2026-02-28T21:00:00+09:00","ambiguity":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"오늘 10시","kind":"instant","expected":"2026-02-28T22:00:00+09:00","ambiguity":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"오늘 11시","kind":"instant","expected":"2026-02-28T23:00:00+09:00","ambiguity":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 3시부터 5시까지","kind":"range","expected":"2026-03-01T15:00:00+09:00|2026-03-01T17:00:00+09:00"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 오후 2시~4시","kind":"range","expected":"2026-03-01T14:00:00+09:00|2026-03-01T16:00:00+09:00"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 오전 10시부터 11시 반까지","kind":"range","expected":"2026-03-01T10:00:00+09:00|2026-03-01T11:30:00+09:00"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 3시 2시간 동안","kind":"range","expected":"2026-03-01T15:00:00+09:00|2026-03-01T17:00:00+09:00"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 오후 내내","kind":"range","expected":"2026-03-01T13:00:00+09:00|2026-03-01T18:00:00+09:00"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일 오전 내내","kind":"range","expected":"2026-03-01T09:00:00+09:00|2026-03-01T12:00:00+09:00"}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"오늘","kind":"range","expected":"2026-02-28T00:00:00+09:00|2026-02-28T23:59:59","queryRange":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"내일","kind":"range","expected":"2026-03-01T00:00:00+09:00|2026-03-01T23:59:59","queryRange":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"이번 주","kind":"range","expected":"2026-02-23T00:00:00+09:00|2026-03-01T23:59:59","queryRange":true}
+{"ref":"2026-02-28T14:00:00+09:00","expr":"다음 주","kind":"range","expected":"2026-03-02T00:00:00+09:00|2026-03-08T23:59:59","queryRange":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"5분","kind":"duration","expected":"300"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"10분","kind":"duration","expected":"600"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"삼십분","kind":"duration","expected":"1800"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"45초","kind":"duration","expected":"45"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"1시간","kind":"duration","expected":"3600"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"두 시간","kind":"duration","expected":"7200"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"1시간 30분","kind":"duration","expected":"5400"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"1시간 반","kind":"duration","expected":"5400"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"3분 20초","kind":"duration","expected":"200"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"90분","kind":"duration","expected":"5400"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"2시간","kind":"duration","expected":"7200"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"세 시간","kind":"duration","expected":"10800"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"매일 오전 9시","kind":"recurrence","expected":"FREQ=DAILY"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"날마다 저녁 8시","kind":"recurrence","expected":"FREQ=DAILY"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"평일마다 아침 8시 반","kind":"recurrence","expected":"FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"주말마다 오전 10시","kind":"recurrence","expected":"FREQ=WEEKLY;BYDAY=SA,SU"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"매주 월요일 오전 9시","kind":"recurrence","expected":"FREQ=WEEKLY;BYDAY=MO"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"매주 화, 목 오후 7시","kind":"recurrence","expected":"FREQ=WEEKLY;BYDAY=TU,TH"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"격주 수요일 오후 2시","kind":"recurrence","expected":"FREQ=WEEKLY;INTERVAL=2;BYDAY=WE"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"매달 1일","kind":"recurrence","expected":"FREQ=MONTHLY;BYMONTHDAY=1"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"매달 말일","kind":"recurrence","expected":"FREQ=MONTHLY;BYMONTHDAY=-1"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"매달 마지막 금요일 오후 4시","kind":"recurrence","expected":"FREQ=MONTHLY;BYDAY=-1FR"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"매년 3월 2일","kind":"recurrence","expected":"FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=2"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"매년 12월 25일","kind":"recurrence","expected":"FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=25"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"12월 3일","kind":"all_day","expected":"2026-12-03"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"12/3","kind":"all_day","expected":"2026-12-03"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"2027년 1월 5일","kind":"all_day","expected":"2027-01-05"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"1월 5일","kind":"all_day","expected":"2027-01-05"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"25일","kind":"all_day","expected":"2026-11-25"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"3일","kind":"all_day","expected":"2026-12-03"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"하루 종일","kind":"all_day","expected":"2026-11-19"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"내일 종일","kind":"all_day","expected":"2026-11-20"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"2027-03-15 오전 10시","kind":"instant","expected":"2027-03-15T10:00:00+09:00","ambiguity":false}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"12월 24일 저녁 6시 반","kind":"instant","expected":"2026-12-24T18:30:00+09:00","ambiguity":false}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"이따 9시","kind":"instant","expected":"2026-11-19T21:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-19T09:00:00+09:00","expr":"이따 5시","kind":"instant","expected":"2026-11-19T17:00:00+09:00","ambiguity":true}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"음력 8월 15일","kind":"unresolved","expected":"LUNAR_NOT_SUPPORTED"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"음력 생일","kind":"unresolved","expected":"LUNAR_NOT_SUPPORTED"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"","kind":"unresolved","expected":"EMPTY_EXPRESSION"}
+{"ref":"2026-11-19T19:43:00+09:00","expr":"아무 말이나","kind":"unresolved","expected":"NO_DATE_OR_TIME_FOUND"}

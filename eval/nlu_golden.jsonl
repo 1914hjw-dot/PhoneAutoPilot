@@ -1,0 +1,315 @@
+{"category":"calendar","utterance":"오늘 오전 9시 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"오늘 오후 3시 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"오늘 저녁 7시 반 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"오늘 15:00 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"오늘 아침 8시 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 오전 9시 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 오후 3시 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 저녁 7시 반 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 15:00 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 아침 8시 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"모레 오전 9시 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"모레 오후 3시 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"모레 저녁 7시 반 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"모레 15:00 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"모레 아침 8시 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"이번 주 금요일 오전 9시 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"이번 주 금요일 오후 3시 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"이번 주 금요일 저녁 7시 반 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"이번 주 금요일 15:00 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"이번 주 금요일 아침 8시 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"다음 주 화요일 오전 9시 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"다음 주 화요일 오후 3시 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"다음 주 화요일 저녁 7시 반 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"다음 주 화요일 15:00 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"다음 주 화요일 아침 8시 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"12월 3일 오전 9시 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"12월 3일 오후 3시 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"12월 3일 저녁 7시 반 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"12월 3일 15:00 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"12월 3일 아침 8시 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"오늘 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"모레 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"이번 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"다음 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"이번 달 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"오늘 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"모레 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"이번 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"다음 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"이번 달 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"오늘 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"모레 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"이번 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"다음 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"이번 달 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"오늘 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"모레 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"이번 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"다음 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"이번 달 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"오늘 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"모레 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"이번 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"다음 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"이번 달 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 회의 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 치과 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 점심 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 면접 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 미팅 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 회의 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 치과 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 점심 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 면접 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 미팅 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 회의 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 치과 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 점심 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 면접 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 미팅 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{}}
+{"category":"calendar","utterance":"오늘 오전 9시 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 오후 3시 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"모레 저녁 7시 반 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"이번 주 금요일 15:00 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"다음 주 화요일 아침 8시 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"12월 3일 오전 9시 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"오늘 오후 3시 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 저녁 7시 반 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"모레 15:00 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"이번 주 금요일 아침 8시 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"다음 주 화요일 오전 9시 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"12월 3일 오후 3시 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"오늘 저녁 7시 반 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"내일 15:00 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"calendar","utterance":"모레 아침 8시 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"task","utterance":"할 일에 우유 사기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"오늘 까지 할 일에 보고서 제출 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"내일 까지 할 일에 택배 부치기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"모레 까지 할 일에 세금계산서 발행 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"할 일에 운동하기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"오늘 까지 할 일에 책 반납 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"내일 까지 할 일에 이메일 답장 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"모레 까지 할 일에 약 먹기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"할 일에 청소하기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"오늘 까지 할 일에 영수증 정리 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"내일 까지 할 일에 우유 사기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"모레 까지 할 일에 보고서 제출 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"할 일에 택배 부치기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"오늘 까지 할 일에 세금계산서 발행 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"내일 까지 할 일에 운동하기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"모레 까지 할 일에 책 반납 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"할 일에 이메일 답장 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"오늘 까지 할 일에 약 먹기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"내일 까지 할 일에 청소하기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"모레 까지 할 일에 영수증 정리 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"할 일에 우유 사기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"오늘 까지 할 일에 보고서 제출 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"내일 까지 할 일에 택배 부치기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"모레 까지 할 일에 세금계산서 발행 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"할 일에 운동하기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{}}
+{"category":"task","utterance":"오늘 할 일 뭐야?","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"밀린 할 일 보여줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"전체 할 일 목록 알려줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"오늘 할 일 뭐야?","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"밀린 할 일 보여줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"전체 할 일 목록 알려줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"오늘 할 일 뭐야?","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"밀린 할 일 보여줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"전체 할 일 목록 알려줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"오늘 할 일 뭐야?","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"밀린 할 일 보여줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"전체 할 일 목록 알려줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"오늘 할 일 뭐야?","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"밀린 할 일 보여줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"전체 할 일 목록 알려줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"오늘 할 일 뭐야?","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"밀린 할 일 보여줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"전체 할 일 목록 알려줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"오늘 할 일 뭐야?","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"밀린 할 일 보여줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{}}
+{"category":"task","utterance":"우유 사기 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{}}
+{"category":"task","utterance":"보고서 제출 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{}}
+{"category":"task","utterance":"택배 부치기 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{}}
+{"category":"task","utterance":"세금계산서 발행 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{}}
+{"category":"task","utterance":"운동하기 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{}}
+{"category":"task","utterance":"책 반납 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{}}
+{"category":"task","utterance":"이메일 답장 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{}}
+{"category":"task","utterance":"약 먹기 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{}}
+{"category":"task","utterance":"청소하기 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{}}
+{"category":"task","utterance":"영수증 정리 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{}}
+{"category":"task","utterance":"우유 사기 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{}}
+{"category":"task","utterance":"보고서 제출 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{}}
+{"category":"task","utterance":"택배 부치기 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{}}
+{"category":"task","utterance":"세금계산서 발행 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{}}
+{"category":"task","utterance":"운동하기 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{}}
+{"category":"alarm","utterance":"내일 아침 7시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{}}
+{"category":"alarm","utterance":"오전 6시 반 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{}}
+{"category":"alarm","utterance":"내일 8시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{}}
+{"category":"alarm","utterance":"오후 2시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{}}
+{"category":"alarm","utterance":"새벽 5시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{}}
+{"category":"alarm","utterance":"내일 아침 7시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{}}
+{"category":"alarm","utterance":"오전 6시 반 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{}}
+{"category":"alarm","utterance":"내일 8시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{}}
+{"category":"alarm","utterance":"오후 2시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{}}
+{"category":"alarm","utterance":"새벽 5시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{}}
+{"category":"alarm","utterance":"내일 아침 7시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{}}
+{"category":"alarm","utterance":"오전 6시 반 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{}}
+{"category":"alarm","utterance":"내일 8시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{}}
+{"category":"alarm","utterance":"오후 2시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{}}
+{"category":"alarm","utterance":"새벽 5시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{}}
+{"category":"timer","utterance":"3분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{}}
+{"category":"timer","utterance":"5분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{}}
+{"category":"timer","utterance":"10분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{}}
+{"category":"timer","utterance":"15분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{}}
+{"category":"timer","utterance":"30분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{}}
+{"category":"timer","utterance":"3분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{}}
+{"category":"timer","utterance":"5분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{}}
+{"category":"timer","utterance":"10분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{}}
+{"category":"timer","utterance":"15분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{}}
+{"category":"timer","utterance":"30분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{}}
+{"category":"timer","utterance":"3분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{}}
+{"category":"timer","utterance":"5분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{}}
+{"category":"timer","utterance":"10분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{}}
+{"category":"timer","utterance":"15분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{}}
+{"category":"timer","utterance":"30분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{}}
+{"category":"kakao","utterance":"엄마한테 \u0027오늘 좀 늦어요\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"아빠한테 \u0027내일 뵙겠습니다\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"김민수한테 \u0027회의 시작합니다\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"박민수한테 \u0027자료 확인 부탁해요\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"개발팀방한테 \u0027지금 출발해요\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"가족방한테 \u0027오늘 좀 늦어요\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"엄마한테 \u0027내일 뵙겠습니다\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"아빠한테 \u0027회의 시작합니다\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"김민수한테 \u0027자료 확인 부탁해요\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"박민수한테 \u0027지금 출발해요\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"개발팀방한테 \u0027오늘 좀 늦어요\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"가족방한테 \u0027내일 뵙겠습니다\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"엄마한테 \u0027회의 시작합니다\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"아빠한테 \u0027자료 확인 부탁해요\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"김민수한테 \u0027지금 출발해요\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"박민수한테 \u0027오늘 좀 늦어요\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"개발팀방한테 \u0027내일 뵙겠습니다\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"가족방한테 \u0027회의 시작합니다\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"엄마한테 \u0027자료 확인 부탁해요\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"아빠한테 \u0027지금 출발해요\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"김민수한테 \u0027오늘 좀 늦어요\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"박민수한테 \u0027내일 뵙겠습니다\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"개발팀방한테 \u0027회의 시작합니다\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"가족방한테 \u0027자료 확인 부탁해요\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"엄마한테 \u0027지금 출발해요\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"아빠한테 \u0027오늘 좀 늦어요\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"김민수한테 \u0027내일 뵙겠습니다\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"박민수한테 \u0027회의 시작합니다\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"개발팀방한테 \u0027자료 확인 부탁해요\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"가족방한테 \u0027지금 출발해요\u0027 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{}}
+{"category":"kakao","utterance":"엄마에게 \u0027오늘 좀 늦어요\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"아빠에게 \u0027내일 뵙겠습니다\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"김민수에게 \u0027회의 시작합니다\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"박민수에게 \u0027자료 확인 부탁해요\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"개발팀방에게 \u0027지금 출발해요\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"가족방에게 \u0027오늘 좀 늦어요\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"엄마에게 \u0027내일 뵙겠습니다\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"아빠에게 \u0027회의 시작합니다\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"김민수에게 \u0027자료 확인 부탁해요\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"박민수에게 \u0027지금 출발해요\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"개발팀방에게 \u0027오늘 좀 늦어요\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"가족방에게 \u0027내일 뵙겠습니다\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"엄마에게 \u0027회의 시작합니다\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"아빠에게 \u0027자료 확인 부탁해요\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"김민수에게 \u0027지금 출발해요\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"박민수에게 \u0027오늘 좀 늦어요\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"개발팀방에게 \u0027내일 뵙겠습니다\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"가족방에게 \u0027회의 시작합니다\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"엄마에게 \u0027자료 확인 부탁해요\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"아빠에게 \u0027지금 출발해요\u0027라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{}}
+{"category":"kakao","utterance":"안 읽은 카톡 요약해줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{}}
+{"category":"kakao","utterance":"카톡 온 거 읽어줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{}}
+{"category":"kakao","utterance":"안 읽은 카톡 요약해줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{}}
+{"category":"kakao","utterance":"카톡 온 거 읽어줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{}}
+{"category":"kakao","utterance":"안 읽은 카톡 요약해줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{}}
+{"category":"kakao","utterance":"카톡 온 거 읽어줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{}}
+{"category":"kakao","utterance":"안 읽은 카톡 요약해줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{}}
+{"category":"kakao","utterance":"카톡 온 거 읽어줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{}}
+{"category":"kakao","utterance":"안 읽은 카톡 요약해줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{}}
+{"category":"kakao","utterance":"카톡 온 거 읽어줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{}}
+{"category":"kakao","utterance":"안 읽은 카톡 요약해줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{}}
+{"category":"kakao","utterance":"카톡 온 거 읽어줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{}}
+{"category":"kakao","utterance":"안 읽은 카톡 요약해줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{}}
+{"category":"kakao","utterance":"카톡 온 거 읽어줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{}}
+{"category":"kakao","utterance":"안 읽은 카톡 요약해줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{}}
+{"category":"kakao","utterance":"엄마 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"아빠 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"김민수 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"박민수 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"개발팀방 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"가족방 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"엄마 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"아빠 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"김민수 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"박민수 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"개발팀방 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"가족방 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"엄마 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"아빠 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"김민수 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"엄마 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"아빠 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"김민수 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"박민수 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"개발팀방 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"가족방 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"엄마 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"아빠 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"김민수 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{}}
+{"category":"kakao","utterance":"박민수 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{}}
+{"category":"compound","utterance":"오늘 오후 3시 회의 일정 잡고 팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"compound","utterance":"내일 오후 3시 회의 일정 잡고 개발팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"compound","utterance":"모레 오후 3시 회의 일정 잡고 민수에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"compound","utterance":"오늘 오후 3시 회의 일정 잡고 팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"compound","utterance":"내일 오후 3시 회의 일정 잡고 개발팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"compound","utterance":"모레 오후 3시 회의 일정 잡고 민수에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"compound","utterance":"오늘 오후 3시 회의 일정 잡고 팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"compound","utterance":"내일 오후 3시 회의 일정 잡고 개발팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"compound","utterance":"모레 오후 3시 회의 일정 잡고 민수에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"compound","utterance":"오늘 오후 3시 회의 일정 잡고 팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"compound","utterance":"내일 오후 3시 회의 일정 잡고 개발팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"compound","utterance":"모레 오후 3시 회의 일정 잡고 민수에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"compound","utterance":"오늘 오후 3시 회의 일정 잡고 팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"compound","utterance":"내일 오후 3시 회의 일정 잡고 개발팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"compound","utterance":"모레 오후 3시 회의 일정 잡고 민수에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{}}
+{"category":"clarify","utterance":"민수한테 연락해줘","expectedType":"clarify","expectedTool":"","expectedArgs":{}}
+{"category":"clarify","utterance":"거기 일정 잡아줘","expectedType":"clarify","expectedTool":"","expectedArgs":{}}
+{"category":"clarify","utterance":"카톡 좀 해줘","expectedType":"clarify","expectedTool":"","expectedArgs":{}}
+{"category":"clarify","utterance":"내일 뭐 하나 등록해","expectedType":"clarify","expectedTool":"","expectedArgs":{}}
+{"category":"clarify","utterance":"바꿔줘","expectedType":"clarify","expectedTool":"","expectedArgs":{}}
+{"category":"clarify","utterance":"그거 지워줘","expectedType":"clarify","expectedTool":"","expectedArgs":{}}
+{"category":"clarify","utterance":"아까 그 사람한테 보내","expectedType":"clarify","expectedTool":"","expectedArgs":{}}
+{"category":"clarify","utterance":"시간 옮겨줘","expectedType":"clarify","expectedTool":"","expectedArgs":{}}
+{"category":"clarify","utterance":"알림 설정 좀","expectedType":"clarify","expectedTool":"","expectedArgs":{}}
+{"category":"clarify","utterance":"그 방에 말해","expectedType":"clarify","expectedTool":"","expectedArgs":{}}
+{"category":"clarify","utterance":"일정 취소해","expectedType":"clarify","expectedTool":"","expectedArgs":{}}
+{"category":"clarify","utterance":"할 일 좀 봐줘 어떻게 해","expectedType":"clarify","expectedTool":"","expectedArgs":{}}
+{"category":"clarify","utterance":"메모 좀 해줘 거기다가","expectedType":"clarify","expectedTool":"","expectedArgs":{}}
+{"category":"clarify","utterance":"보낼까 말까","expectedType":"clarify","expectedTool":"","expectedArgs":{}}
+{"category":"clarify","utterance":"이따가 그거 해","expectedType":"clarify","expectedTool":"","expectedArgs":{}}
+{"category":"memory","utterance":"엄마는 우리엄마❤️야 기억해줘","expectedType":"calls","expectedTool":"memory.remember","expectedArgs":{}}
+{"category":"memory","utterance":"엄마는 우리엄마❤️야 기억해줘","expectedType":"calls","expectedTool":"memory.remember","expectedArgs":{}}
+{"category":"memory","utterance":"엄마는 우리엄마❤️야 기억해줘","expectedType":"calls","expectedTool":"memory.remember","expectedArgs":{}}
+{"category":"memory","utterance":"엄마는 우리엄마❤️야 기억해줘","expectedType":"calls","expectedTool":"memory.remember","expectedArgs":{}}
+{"category":"memory","utterance":"엄마는 우리엄마❤️야 기억해줘","expectedType":"calls","expectedTool":"memory.remember","expectedArgs":{}}
+{"category":"memory","utterance":"엄마는 우리엄마❤️야 기억해줘","expectedType":"calls","expectedTool":"memory.remember","expectedArgs":{}}
+{"category":"memory","utterance":"엄마는 우리엄마❤️야 기억해줘","expectedType":"calls","expectedTool":"memory.remember","expectedArgs":{}}
+{"category":"memory","utterance":"엄마는 우리엄마❤️야 기억해줘","expectedType":"calls","expectedTool":"memory.remember","expectedArgs":{}}
+{"category":"app","utterance":"유튜브 앱 열어줘","expectedType":"calls","expectedTool":"app.open","expectedArgs":{}}
+{"category":"app","utterance":"삼성 캘린더 앱 열어줘","expectedType":"calls","expectedTool":"app.open","expectedArgs":{}}
+{"category":"app","utterance":"설정 앱 열어줘","expectedType":"calls","expectedTool":"app.open","expectedArgs":{}}
+{"category":"app","utterance":"카메라 앱 열어줘","expectedType":"calls","expectedTool":"app.open","expectedArgs":{}}
+{"category":"app","utterance":"시계 앱 열어줘","expectedType":"calls","expectedTool":"app.open","expectedArgs":{}}
+{"category":"app","utterance":"메모 앱 열어줘","expectedType":"calls","expectedTool":"app.open","expectedArgs":{}}
+{"category":"app","utterance":"지도 앱 열어줘","expectedType":"calls","expectedTool":"app.open","expectedArgs":{}}
