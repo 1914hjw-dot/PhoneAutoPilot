@@ -17,6 +17,12 @@ captures/
 *.jks
 *.keystore
 keystore.properties
+.env
+.env.*
+secrets.properties
+google-services.json
+*.pem
+*.p12
 
 # Local On-Device Models & Binaries (never commit huge weights)
 *.litertlm
