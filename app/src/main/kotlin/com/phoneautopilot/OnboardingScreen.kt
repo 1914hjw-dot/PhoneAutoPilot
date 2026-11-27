@@ -44,7 +44,11 @@ import androidx.core.net.toUri
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.phoneautopilot.core.datastore.UserSettings
+import com.phoneautopilot.core.llm.runtime.KnownModelCatalog
+import com.phoneautopilot.core.llm.runtime.KnownModelSpec
+import com.phoneautopilot.core.llm.runtime.ModelDownloadSnapshot
 import com.phoneautopilot.core.llm.runtime.ModelImportProgress
+import com.phoneautopilot.core.llm.runtime.ModelInstallStatus
 import com.phoneautopilot.core.model.R1PolicyMode
 import com.phoneautopilot.core.model.RetentionTtl
 
@@ -60,6 +64,8 @@ fun OnboardingScreen(
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val models by viewModel.models.collectAsStateWithLifecycle()
+    val downloadStates by viewModel.downloadStates.collectAsStateWithLifecycle()
+    val downloadMessage by viewModel.downloadMessage.collectAsStateWithLifecycle()
     val importProgress by viewModel.importProgress.collectAsStateWithLifecycle()
     var step by remember { mutableIntStateOf(1) }
     val context = LocalContext.current
@@ -93,7 +99,12 @@ fun OnboardingScreen(
                 step = step,
                 settings = settings,
                 modelCount = models.size,
+                downloadStates = downloadStates,
+                downloadMessage = downloadMessage,
                 importProgress = importProgress,
+                onStartDownload = viewModel::startModelDownload,
+                onCancelDownload = viewModel::cancelModelDownload,
+                onDeleteModel = viewModel::deleteModel,
                 onPickModel = { modelPicker.launch(arrayOf("*/*")) },
                 onScanModel = viewModel::scanModels,
                 onSelectR1Mode = viewModel::setR1PolicyMode,
@@ -121,7 +132,12 @@ private fun OnboardingStepBody(
     step: Int,
     settings: UserSettings,
     modelCount: Int,
+    downloadStates: Map<String, ModelDownloadSnapshot>,
+    downloadMessage: String?,
     importProgress: ModelImportProgress?,
+    onStartDownload: (String) -> Unit,
+    onCancelDownload: (String) -> Unit,
+    onDeleteModel: (String) -> Unit,
     onPickModel: () -> Unit,
     onScanModel: () -> Unit,
     onSelectR1Mode: (R1PolicyMode) -> Unit,
@@ -134,10 +150,20 @@ private fun OnboardingStepBody(
     when (step) {
         1 -> StepInfoCard(
             title = "100% 무료 · 100% 온디바이스 어시스턴트",
-            body = "'오토파일럿'(호출어 '쿼츠')에는 인터넷 권한(INTERNET) 자체가 없습니다.\n" +
-                "모든 대화, 일정, 할 일, 카카오톡 요약은 Galaxy S24 Ultra 기기 안에서만 암호화 처리됩니다.",
+            body = "'오토파일럿'(호출어 '쿼츠')의 모든 AI 추론, 대화, 일정, 할 일, 카카오톡 요약은 Galaxy S24 Ultra 기기 안에서만 암호화 처리됩니다.\n" +
+                "네트워크는 오직 Hugging Face 공식 저장소에서 AI 모델을 자동 다운로드할 때만 제한적으로 사용됩니다.",
         )
-        2 -> StepModelCard(modelCount, importProgress, onPickModel, onScanModel)
+        2 -> StepModelCard(
+            modelCount = modelCount,
+            downloadStates = downloadStates,
+            downloadMessage = downloadMessage,
+            importProgress = importProgress,
+            onStartDownload = onStartDownload,
+            onCancelDownload = onCancelDownload,
+            onDeleteModel = onDeleteModel,
+            onPickModel = onPickModel,
+            onScanModel = onScanModel,
+        )
         3 -> StepR1PolicyCard(settings.r1PolicyMode, onSelectR1Mode)
         4 -> StepRetentionCard(settings.retentionTtl, onSelectTtl)
         5 -> StepRuntimePermissionsCard(onRequestRuntimePerms, onOpenSettingsAction)
@@ -164,25 +190,101 @@ private fun StepInfoCard(title: String, body: String) {
 @Composable
 private fun StepModelCard(
     modelCount: Int,
+    downloadStates: Map<String, ModelDownloadSnapshot>,
+    downloadMessage: String?,
     importProgress: ModelImportProgress?,
+    onStartDownload: (String) -> Unit,
+    onCancelDownload: (String) -> Unit,
+    onDeleteModel: (String) -> Unit,
     onPickModel: () -> Unit,
     onScanModel: () -> Unit,
 ) {
     Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Gemma 4 온디바이스 모델 등록", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Gemma 4 온디바이스 모델 설치", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Text(
-                "Gemma 4 E4B (.litertlm) 파일을 PC에서 복사한 뒤 선택해 주세요. " +
-                    "모델 없이도 기본 한국어 일정·할 일·카톡 제어는 바로 작동합니다.",
+                "권장 모델(Gemma 4 E2B, 약 2.59GB)을 앱 내에서 바로 다운로드하거나 기존 파일을 선택하세요. " +
+                    "화면이 꺼져도 백그라운드 이어받기로 안전하게 진행되며, 모델 없이도 기본 기능은 작동합니다.",
                 style = MaterialTheme.typography.bodyMedium,
             )
             Text("현재 등록된 모델: ${modelCount}개", style = MaterialTheme.typography.bodySmall)
+            downloadMessage?.let { msg ->
+                Text(msg, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+            }
+            KnownModelCatalog.models.forEach { spec ->
+                val snapshot = downloadStates[spec.id] ?: ModelDownloadSnapshot(
+                    modelId = spec.id,
+                    status = ModelInstallStatus.NOT_INSTALLED,
+                    totalBytes = spec.expectedSizeBytes,
+                )
+                OnboardingModelDownloadRow(
+                    spec = spec,
+                    snapshot = snapshot,
+                    onStartDownload = { onStartDownload(spec.id) },
+                    onCancelDownload = { onCancelDownload(spec.id) },
+                    onDeleteModel = { onDeleteModel(spec.id) },
+                )
+            }
             if (importProgress is ModelImportProgress.Copying || importProgress is ModelImportProgress.VerifyingSha256) {
                 LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = onPickModel) { Text("모델 파일 선택") }
+                OutlinedButton(onClick = onPickModel) { Text("수동 파일 선택") }
                 OutlinedButton(onClick = onScanModel) { Text("폴더 스캔") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun OnboardingModelDownloadRow(
+    spec: KnownModelSpec,
+    snapshot: ModelDownloadSnapshot,
+    onStartDownload: () -> Unit,
+    onCancelDownload: () -> Unit,
+    onDeleteModel: () -> Unit,
+) {
+    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        val label = "${spec.displayName} · ${snapshot.status.labelKo}"
+        Text(label, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+        Text(spec.noteKo, style = MaterialTheme.typography.bodySmall)
+        if (snapshot.status == ModelInstallStatus.DOWNLOADING) {
+            LinearProgressIndicator(
+                progress = { (snapshot.progressPercent / 100f).coerceIn(0f, 1f) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Text("${snapshot.progressPercent}% 다운로드 중", style = MaterialTheme.typography.labelSmall)
+        } else if (snapshot.status == ModelInstallStatus.VERIFYING) {
+            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            Text("SHA-256 무결성 검증 중...", style = MaterialTheme.typography.labelSmall)
+        } else if (snapshot.status == ModelInstallStatus.FAILED) {
+            Text(
+                snapshot.errorMessage ?: "다운로드에 실패했어요.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            when (snapshot.status) {
+                ModelInstallStatus.NOT_INSTALLED -> {
+                    Button(onClick = onStartDownload) {
+                        Text(if (snapshot.hasPartialFile) "이어받기" else "다운로드 시작")
+                    }
+                }
+                ModelInstallStatus.DOWNLOADING,
+                ModelInstallStatus.VERIFYING,
+                -> {
+                    OutlinedButton(onClick = onCancelDownload) { Text("취소") }
+                }
+                ModelInstallStatus.FAILED -> {
+                    Button(onClick = onStartDownload) { Text("재시도") }
+                    if (snapshot.hasPartialFile) {
+                        OutlinedButton(onClick = onDeleteModel) { Text("임시 파일 삭제") }
+                    }
+                }
+                ModelInstallStatus.INSTALLED -> {
+                    OutlinedButton(onClick = onDeleteModel) { Text("모델 삭제") }
+                }
             }
         }
     }

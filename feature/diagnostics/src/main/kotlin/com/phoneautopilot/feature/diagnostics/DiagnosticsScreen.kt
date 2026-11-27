@@ -41,7 +41,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.phoneautopilot.core.database.entity.ModelInfoEntity
 import com.phoneautopilot.core.datastore.UserSettings
 import com.phoneautopilot.core.llm.runtime.KnownModelCatalog
+import com.phoneautopilot.core.llm.runtime.KnownModelSpec
+import com.phoneautopilot.core.llm.runtime.ModelDownloadSnapshot
 import com.phoneautopilot.core.llm.runtime.ModelImportProgress
+import com.phoneautopilot.core.llm.runtime.ModelInstallStatus
 import com.phoneautopilot.core.model.EngineState
 import com.phoneautopilot.core.model.KakaoHealthStatus
 import com.phoneautopilot.core.model.ModelBackend
@@ -58,6 +61,7 @@ fun DiagnosticsScreen(
     viewModel: DiagnosticsViewModel = hiltViewModel(),
 ) {
     val models by viewModel.models.collectAsStateWithLifecycle()
+    val downloadStates by viewModel.downloadStates.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val engineState by viewModel.engineState.collectAsStateWithLifecycle()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -80,52 +84,88 @@ fun DiagnosticsScreen(
         modifier = modifier.fillMaxSize(),
         snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { innerPadding ->
-        LazyColumn(
+        DiagnosticsContent(
             modifier = Modifier.fillMaxSize().padding(innerPadding).padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item { Spacer(modifier = Modifier.height(4.dp)) }
-            item {
-                ModelSectionCard(
-                    engineState = engineState,
-                    settings = settings,
-                    models = models,
-                    modelsFolderPath = viewModel.modelsFolderPath,
-                    importProgress = uiState.importProgress,
-                    benchmark = uiState.lastBenchmark,
-                    isBenchmarking = uiState.isBenchmarking,
-                    onPickSaf = { modelPickerLauncher.launch(arrayOf("*/*")) },
-                    onScanLocal = viewModel::scanLocalModels,
-                    onSelectBackend = viewModel::switchBackend,
-                    onLoadModel = viewModel::selectAndLoadModel,
-                    onBenchmark = viewModel::runBenchmark,
-                    onDeleteModel = viewModel::deleteModel,
-                )
-            }
-            item { KnownModelsGuideCard() }
-            item {
-                KakaoHealthCard(
-                    status = uiState.kakaoHealth,
-                    kakaoVersionCode = uiState.permissions.kakaoVersionCode,
-                    isRunning = uiState.isRunningHealthCheck,
-                    onRunHealthCheck = viewModel::runKakaoHealthCheck,
-                )
-            }
-            item {
-                PermissionsDashboardCard(
-                    permissions = uiState.permissions,
-                    onRefresh = viewModel::refreshPermissions,
-                    onOpenSystemAction = { action, withPackage -> openSystemSettings(context, action, withPackage) },
-                )
-            }
-            item {
-                UiTreeDebugCard(
-                    lines = uiState.uiTreePreviewLines,
-                    onCapture = viewModel::captureUiTreeSummary,
-                )
-            }
-            item { Spacer(modifier = Modifier.height(16.dp)) }
+            viewModel = viewModel,
+            models = models,
+            downloadStates = downloadStates,
+            settings = settings,
+            engineState = engineState,
+            uiState = uiState,
+            onPickSaf = { modelPickerLauncher.launch(arrayOf("*/*")) },
+            onOpenSystemAction = { action, withPackage -> openSystemSettings(context, action, withPackage) },
+        )
+    }
+}
+
+@Composable
+private fun DiagnosticsContent(
+    modifier: Modifier,
+    viewModel: DiagnosticsViewModel,
+    models: List<ModelInfoEntity>,
+    downloadStates: Map<String, ModelDownloadSnapshot>,
+    settings: UserSettings,
+    engineState: EngineState,
+    uiState: DiagnosticsUiState,
+    onPickSaf: () -> Unit,
+    onOpenSystemAction: (String, Boolean) -> Unit,
+) {
+    LazyColumn(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item { Spacer(modifier = Modifier.height(4.dp)) }
+        item {
+            ModelCatalogDownloadCard(
+                downloadStates = downloadStates,
+                selectedModelId = settings.selectedModelId,
+                isBenchmarking = uiState.isBenchmarking,
+                onStartDownload = viewModel::startModelDownload,
+                onCancelDownload = viewModel::cancelModelDownload,
+                onLoadModel = viewModel::selectAndLoadModel,
+                onBenchmark = viewModel::runBenchmark,
+                onDeleteModel = viewModel::deleteModel,
+            )
         }
+        item {
+            ModelSectionCard(
+                engineState = engineState,
+                settings = settings,
+                models = models,
+                modelsFolderPath = viewModel.modelsFolderPath,
+                importProgress = uiState.importProgress,
+                benchmark = uiState.lastBenchmark,
+                isBenchmarking = uiState.isBenchmarking,
+                onPickSaf = onPickSaf,
+                onScanLocal = viewModel::scanLocalModels,
+                onSelectBackend = viewModel::switchBackend,
+                onLoadModel = viewModel::selectAndLoadModel,
+                onBenchmark = viewModel::runBenchmark,
+                onDeleteModel = viewModel::deleteModel,
+            )
+        }
+        item {
+            KakaoHealthCard(
+                status = uiState.kakaoHealth,
+                kakaoVersionCode = uiState.permissions.kakaoVersionCode,
+                isRunning = uiState.isRunningHealthCheck,
+                onRunHealthCheck = viewModel::runKakaoHealthCheck,
+            )
+        }
+        item {
+            PermissionsDashboardCard(
+                permissions = uiState.permissions,
+                onRefresh = viewModel::refreshPermissions,
+                onOpenSystemAction = onOpenSystemAction,
+            )
+        }
+        item {
+            UiTreeDebugCard(
+                lines = uiState.uiTreePreviewLines,
+                onCapture = viewModel::captureUiTreeSummary,
+            )
+        }
+        item { Spacer(modifier = Modifier.height(16.dp)) }
     }
 }
 
@@ -230,17 +270,144 @@ private fun ModelRow(
 }
 
 @Composable
-private fun KnownModelsGuideCard() {
+private fun ModelCatalogDownloadCard(
+    downloadStates: Map<String, ModelDownloadSnapshot>,
+    selectedModelId: String,
+    isBenchmarking: Boolean,
+    onStartDownload: (String) -> Unit,
+    onCancelDownload: (String) -> Unit,
+    onLoadModel: (ModelInfoEntity) -> Unit,
+    onBenchmark: (ModelInfoEntity) -> Unit,
+    onDeleteModel: (String) -> Unit,
+) {
     Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("지원 무료 로컬 모델 안내", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("온디바이스 AI 모델 자동 다운로드", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text(
-                "앱에 인터넷 권한이 없으므로 PC나 다른 브라우저로 모델(.litertlm)을 받은 뒤 위 버튼으로 불러와 주세요.",
+                "허용된 Hugging Face 주소에서 모델을 직접 내려받으며, 화면이 꺼지거나 연결이 끊겨도 이어받기와 SHA-256 검증을 지원해요.",
                 style = MaterialTheme.typography.bodySmall,
             )
             KnownModelCatalog.models.forEach { spec ->
-                Text("• ${spec.displayName} (${spec.repoId})", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
-                Text("  ${spec.noteKo}", style = MaterialTheme.typography.bodySmall)
+                val snapshot = downloadStates[spec.id] ?: ModelDownloadSnapshot(
+                    modelId = spec.id,
+                    status = ModelInstallStatus.NOT_INSTALLED,
+                    totalBytes = spec.expectedSizeBytes,
+                )
+                ModelCatalogEntryRow(
+                    spec = spec,
+                    snapshot = snapshot,
+                    isSelected = spec.id == selectedModelId,
+                    isBenchmarking = isBenchmarking,
+                    onStartDownload = { onStartDownload(spec.id) },
+                    onCancelDownload = { onCancelDownload(spec.id) },
+                    onLoadModel = { snapshot.installedEntity?.let(onLoadModel) },
+                    onBenchmark = { snapshot.installedEntity?.let(onBenchmark) },
+                    onDeleteModel = { onDeleteModel(spec.id) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ModelCatalogEntryRow(
+    spec: KnownModelSpec,
+    snapshot: ModelDownloadSnapshot,
+    isSelected: Boolean,
+    isBenchmarking: Boolean,
+    onStartDownload: () -> Unit,
+    onCancelDownload: () -> Unit,
+    onLoadModel: () -> Unit,
+    onBenchmark: () -> Unit,
+    onDeleteModel: () -> Unit,
+) {
+    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        val statusText = when (snapshot.status) {
+            ModelInstallStatus.NOT_INSTALLED -> "미설치"
+            ModelInstallStatus.DOWNLOADING -> "다운로드 중 · ${snapshot.progressPercent}%"
+            ModelInstallStatus.VERIFYING -> "무결성 검증 중"
+            ModelInstallStatus.INSTALLED -> if (isSelected) "설치 완료 · 선택됨" else "설치 완료"
+            ModelInstallStatus.FAILED -> "실패"
+        }
+        Text("${spec.displayName} [$statusText]", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+        Text(spec.noteKo, style = MaterialTheme.typography.bodySmall)
+        CatalogDownloadProgressSection(snapshot = snapshot)
+        CatalogDownloadActions(
+            snapshot = snapshot,
+            isBenchmarking = isBenchmarking,
+            onStartDownload = onStartDownload,
+            onCancelDownload = onCancelDownload,
+            onLoadModel = onLoadModel,
+            onBenchmark = onBenchmark,
+            onDeleteModel = onDeleteModel,
+        )
+    }
+}
+
+@Composable
+private fun CatalogDownloadProgressSection(snapshot: ModelDownloadSnapshot) {
+    when (snapshot.status) {
+        ModelInstallStatus.DOWNLOADING -> {
+            val doneMb = snapshot.downloadedBytes / (1024L * 1024L)
+            val totalMb = snapshot.totalBytes.coerceAtLeast(1L) / (1024L * 1024L)
+            LinearProgressIndicator(
+                progress = { (snapshot.progressPercent / 100f).coerceIn(0f, 1f) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Text("${snapshot.progressPercent}% (${doneMb}MB / ${totalMb}MB)", style = MaterialTheme.typography.labelSmall)
+        }
+        ModelInstallStatus.VERIFYING -> {
+            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            Text("SHA-256 무결성 검사 중...", style = MaterialTheme.typography.labelSmall)
+        }
+        ModelInstallStatus.FAILED -> {
+            Text(
+                snapshot.errorMessage ?: "다운로드 중 오류가 발생했어요.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
+        else -> Unit
+    }
+}
+
+@Composable
+private fun CatalogDownloadActions(
+    snapshot: ModelDownloadSnapshot,
+    isBenchmarking: Boolean,
+    onStartDownload: () -> Unit,
+    onCancelDownload: () -> Unit,
+    onLoadModel: () -> Unit,
+    onBenchmark: () -> Unit,
+    onDeleteModel: () -> Unit,
+) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        when (snapshot.status) {
+            ModelInstallStatus.NOT_INSTALLED -> {
+                Button(onClick = onStartDownload) {
+                    Text(if (snapshot.hasPartialFile) "이어받기" else "다운로드 시작")
+                }
+                if (snapshot.hasPartialFile) {
+                    OutlinedButton(onClick = onDeleteModel) { Text("임시 파일 삭제") }
+                }
+            }
+            ModelInstallStatus.DOWNLOADING,
+            ModelInstallStatus.VERIFYING,
+            -> {
+                OutlinedButton(onClick = onCancelDownload) { Text("다운로드 취소") }
+            }
+            ModelInstallStatus.FAILED -> {
+                Button(onClick = onStartDownload) {
+                    Text(if (snapshot.hasPartialFile) "이어받기 재시도" else "재시도")
+                }
+                if (snapshot.hasPartialFile) {
+                    OutlinedButton(onClick = onDeleteModel) { Text("임시 파일 삭제") }
+                }
+            }
+            ModelInstallStatus.INSTALLED -> {
+                OutlinedButton(onClick = onLoadModel) { Text("로드") }
+                OutlinedButton(onClick = onBenchmark, enabled = !isBenchmarking) { Text("벤치마크") }
+                OutlinedButton(onClick = onDeleteModel) { Text("기존 모델 삭제") }
             }
         }
     }
@@ -284,7 +451,10 @@ private fun PermissionsDashboardCard(
                 Text("권한·보안 상태 대시보드", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 OutlinedButton(onClick = onRefresh) { Text("새로고침") }
             }
-            Text(statusLine("인터넷 권한 제거 (100% 오프라인)", permissions.internetPermissionAbsent), style = MaterialTheme.typography.bodySmall)
+            Text(
+                statusLine("모델 다운로드 전용 HTTPS 제한 (추론·데이터 오프라인)", permissions.networkRestrictedToModelDownload),
+                style = MaterialTheme.typography.bodySmall,
+            )
             Text(statusLine("캘린더 읽기/쓰기", permissions.calendarGranted), style = MaterialTheme.typography.bodySmall)
             Text(statusLine("마이크 음성 입력", permissions.microphoneGranted), style = MaterialTheme.typography.bodySmall)
             Text(statusLine("정확한 알람 예약", permissions.exactAlarmGranted), style = MaterialTheme.typography.bodySmall)

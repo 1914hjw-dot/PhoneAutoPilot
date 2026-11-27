@@ -7,7 +7,12 @@ import com.phoneautopilot.core.common.AppClock
 import com.phoneautopilot.core.database.entity.ModelInfoEntity
 import com.phoneautopilot.core.datastore.SettingsRepository
 import com.phoneautopilot.core.datastore.UserSettings
+import com.phoneautopilot.core.llm.runtime.KnownModelCatalog
+import com.phoneautopilot.core.llm.runtime.ModelDownloadController
+import com.phoneautopilot.core.llm.runtime.ModelDownloadSnapshot
+import com.phoneautopilot.core.llm.runtime.ModelDownloadStartResult
 import com.phoneautopilot.core.llm.runtime.ModelImportProgress
+import com.phoneautopilot.core.llm.runtime.ModelInstallStatus
 import com.phoneautopilot.core.llm.runtime.ModelManager
 import com.phoneautopilot.core.model.R1PolicyMode
 import com.phoneautopilot.core.model.RetentionTtl
@@ -27,6 +32,7 @@ import javax.inject.Inject
 class OnboardingViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
     private val modelManager: ModelManager,
+    private val modelDownloadController: ModelDownloadController,
     private val clock: AppClock,
 ) : ViewModel() {
 
@@ -41,6 +47,22 @@ class OnboardingViewModel @Inject constructor(
         started = SharingStarted.WhileSubscribed(5_000L),
         initialValue = emptyList(),
     )
+
+    val downloadStates: StateFlow<Map<String, ModelDownloadSnapshot>> =
+        modelDownloadController.observeDownloads().stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000L),
+            initialValue = KnownModelCatalog.models.associate { spec ->
+                spec.id to ModelDownloadSnapshot(
+                    modelId = spec.id,
+                    status = ModelInstallStatus.NOT_INSTALLED,
+                    totalBytes = spec.expectedSizeBytes,
+                )
+            },
+        )
+
+    private val downloadMessageState = MutableStateFlow<String?>(null)
+    val downloadMessage: StateFlow<String?> = downloadMessageState.asStateFlow()
 
     private val importProgressState = MutableStateFlow<ModelImportProgress?>(null)
     val importProgress: StateFlow<ModelImportProgress?> = importProgressState.asStateFlow()
@@ -72,6 +94,39 @@ class OnboardingViewModel @Inject constructor(
     fun setWakeWordEnabled(enabled: Boolean) {
         viewModelScope.launch {
             settingsRepository.update { it.copy(wakeWordEnabled = enabled) }
+        }
+    }
+
+    fun startModelDownload(modelId: String) {
+        viewModelScope.launch {
+            downloadMessageState.value = when (val result = modelDownloadController.startDownload(modelId)) {
+                ModelDownloadStartResult.Started -> {
+                    settingsRepository.update { it.copy(selectedModelId = modelId) }
+                    "모델 자동 다운로드를 시작했어요. '다음'을 눌러 설정을 계속 진행해도 백그라운드에서 완료돼요."
+                }
+                ModelDownloadStartResult.AlreadyInstalled -> {
+                    settingsRepository.update { it.copy(selectedModelId = modelId) }
+                    "이미 검증된 모델이 설치되어 있어요."
+                }
+                is ModelDownloadStartResult.InsufficientStorage ->
+                    "저장 공간이 부족해요. 최소 ${result.requiredMb}MB 여유 공간이 필요해요. (현재 ${result.availableMb}MB)"
+                ModelDownloadStartResult.InvalidModel ->
+                    "지원하지 않는 모델입니다."
+            }
+        }
+    }
+
+    fun cancelModelDownload(modelId: String) {
+        viewModelScope.launch {
+            modelDownloadController.cancelDownload(modelId)
+            downloadMessageState.value = "다운로드를 취소했어요."
+        }
+    }
+
+    fun deleteModel(modelId: String) {
+        viewModelScope.launch {
+            modelDownloadController.deleteModel(modelId)
+            downloadMessageState.value = "설치된 모델을 삭제했어요."
         }
     }
 

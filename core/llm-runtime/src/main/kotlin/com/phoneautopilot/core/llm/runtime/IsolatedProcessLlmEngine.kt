@@ -229,4 +229,12 @@ abstract class LlmRuntimeModule {
     @Binds
     @Singleton
     abstract fun bindLlmEngine(impl: IsolatedProcessLlmEngine): LlmEngine
+
+    @Binds
+    @Singleton
+    abstract fun bindModelDownloadTransport(impl: ModelDownloadHttpClient): ModelDownloadTransport
+
+    @Binds
+    @Singleton
+    abstract fun bindModelDownloadController(impl: WorkManagerModelDownloadController): ModelDownloadController
 }

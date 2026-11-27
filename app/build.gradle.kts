@@ -1,3 +1,4 @@
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 import javax.xml.parsers.DocumentBuilderFactory
 
 plugins {
@@ -98,28 +99,24 @@ dependencies {
     androidTestImplementation(libs.truth)
 }
 
-// P0-7: Fail build immediately if any network permission creeps into the merged manifest.
-val verifyNoNetworkPermission = tasks.register("verifyNoNetworkPermission") {
+// ADR-007: Enforce model-download-only HTTPS isolation across manifests, sources, and dependencies.
+val verifyNetworkIsolation = tasks.register("verifyNetworkIsolation") {
     group = "verification"
-    description = "Fails the build if merged manifests contain INTERNET or ACCESS_NETWORK_STATE."
+    description = "Verifies ADR-007 network isolation: HTTPS-only, single ModelDownloadHttpClient, zero HTTP/telemetry SDKs."
     dependsOn("processDebugMainManifest", "processReleaseMainManifest")
+    val projectRoot = rootProject.projectDir
+    val debugManifestFile = layout.buildDirectory
+        .file("intermediates/merged_manifest/debug/processDebugMainManifest/AndroidManifest.xml")
+    val releaseManifestFile = layout.buildDirectory
+        .file("intermediates/merged_manifest/release/processReleaseMainManifest/AndroidManifest.xml")
     doLast {
-        val forbidden = setOf(
-            "android.permission.INTERNET",
-            "android.permission.ACCESS_NETWORK_STATE",
-        )
-        val manifestDirs = listOf(
-            layout.buildDirectory
-                .file("intermediates/merged_manifest/debug/processDebugMainManifest/AndroidManifest.xml")
-                .get()
-                .asFile,
-            layout.buildDirectory
-                .file("intermediates/merged_manifest/release/processReleaseMainManifest/AndroidManifest.xml")
-                .get()
-                .asFile,
-        )
         val violations = mutableListOf<String>()
-        manifestDirs.forEach { manifestFile ->
+        val forbiddenPerms = setOf(
+            "android.permission.ACCESS_WIFI_STATE",
+            "android.permission.CHANGE_WIFI_STATE",
+            "android.permission.CHANGE_NETWORK_STATE",
+        )
+        listOf(debugManifestFile.get().asFile, releaseManifestFile.get().asFile).forEach { manifestFile ->
             if (!manifestFile.exists()) {
                 throw GradleException("Merged manifest missing at ${manifestFile.absolutePath}")
             }
@@ -127,18 +124,66 @@ val verifyNoNetworkPermission = tasks.register("verifyNoNetworkPermission") {
             val perms = doc.getElementsByTagName("uses-permission")
             for (i in 0 until perms.length) {
                 val name = perms.item(i).attributes?.getNamedItem("android:name")?.nodeValue
-                if (name != null && name in forbidden) {
-                    violations += "${manifestFile.name}: forbidden permission $name"
+                if (name != null && name in forbiddenPerms) {
+                    violations += "${manifestFile.name}: forbidden network permission $name"
+                }
+            }
+            val appNode = doc.getElementsByTagName("application").item(0)
+            val cleartextAttr = appNode?.attributes?.getNamedItem("android:usesCleartextTraffic")?.nodeValue
+            val secConfigAttr = appNode?.attributes?.getNamedItem("android:networkSecurityConfig")?.nodeValue
+            if (cleartextAttr != "false") {
+                violations += "${manifestFile.name}: android:usesCleartextTraffic must be false"
+            }
+            if (secConfigAttr.isNullOrBlank()) {
+                violations += "${manifestFile.name}: android:networkSecurityConfig must be configured"
+            }
+        }
+
+        val forbiddenPatterns = listOf("import java.net.", "import javax.net.", "HttpURLConnection")
+        val alwaysForbidden = listOf("import okhttp3.", "import retrofit2.", "kotlinx.coroutines.GlobalScope")
+        projectRoot.walkTopDown()
+            .filter { file ->
+                file.isFile &&
+                    file.extension == "kt" &&
+                    file.path.replace("\\", "/").contains("/src/main/") &&
+                    !file.path.replace("\\", "/").contains("/build/")
+            }
+            .forEach { ktFile ->
+                val rel = ktFile.relativeTo(projectRoot).path.replace("\\", "/")
+                val text = ktFile.readText()
+                alwaysForbidden.forEach { pattern ->
+                    if (text.contains(pattern)) violations += "$rel contains forbidden symbol: $pattern"
+                }
+                if (!rel.endsWith("/ModelDownloadHttpClient.kt")) {
+                    forbiddenPatterns.forEach { pattern ->
+                        if (text.contains(pattern)) violations += "$rel must not perform network I/O ($pattern)"
+                    }
+                }
+            }
+
+        val bannedGroups = setOf(
+            "com.squareup.okhttp3",
+            "com.squareup.retrofit2",
+            "io.ktor",
+            "com.android.volley",
+            "com.google.firebase",
+        )
+        listOf("debugRuntimeClasspath", "releaseRuntimeClasspath").forEach { configName ->
+            configurations.getByName(configName).incoming.resolutionResult.allComponents.forEach { component ->
+                val modId = component.id as? ModuleComponentIdentifier
+                if (modId != null && modId.group in bannedGroups) {
+                    violations += "$configName contains banned network/telemetry artifact: ${modId.group}:${modId.module}:${modId.version}"
                 }
             }
         }
+
         if (violations.isNotEmpty()) {
-            throw GradleException("Zero-network verification failed:\n" + violations.joinToString("\n"))
+            throw GradleException("ADR-007 network isolation verification failed:\n" + violations.joinToString("\n"))
         }
     }
 }
 
 tasks.named("check").configure {
-    dependsOn(verifyNoNetworkPermission)
+    dependsOn(verifyNetworkIsolation)
     dependsOn(rootProject.tasks.named("verifyModuleBoundaries"))
 }

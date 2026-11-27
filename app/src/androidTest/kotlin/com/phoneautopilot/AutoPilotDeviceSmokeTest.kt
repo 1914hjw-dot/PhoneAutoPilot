@@ -2,6 +2,7 @@ package com.phoneautopilot
 
 import android.Manifest
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -24,6 +25,7 @@ import com.phoneautopilot.core.database.entity.ConversationTurnEntity
 import com.phoneautopilot.core.database.entity.MemoryFactEntity
 import com.phoneautopilot.core.datastore.DataStoreSettingsRepository
 import com.phoneautopilot.core.llm.runtime.IsolatedProcessLlmEngine
+import com.phoneautopilot.core.llm.runtime.KnownModelCatalog
 import com.phoneautopilot.core.memory.MemoryRepository
 import com.phoneautopilot.core.model.LlmRequest
 import com.phoneautopilot.core.model.R1PolicyMode
@@ -57,11 +59,12 @@ import org.xmlpull.v1.XmlPullParser
 class AutoPilotDeviceSmokeTest {
 
     @Test
-    fun devicePackageAppNameWakeWordAndZeroNetworkPermissions() {
+    fun devicePackageAppNameWakeWordAndAdr007NetworkPolicy() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         assertThat(context.packageName).startsWith("com.phoneautopilot")
         assertThat(context.getString(R.string.app_name)).isEqualTo("오토파일럿")
         assertThat(context.getString(R.string.wake_word)).isEqualTo("쿼츠")
+        assertThat(KnownModelCatalog.defaultModel.id).isEqualTo("gemma-4-E2B-it")
 
         val info =
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -74,8 +77,12 @@ class AutoPilotDeviceSmokeTest {
                 context.packageManager.getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS)
             }
         val permissions = info.requestedPermissions?.toList().orEmpty()
-        assertThat(permissions).doesNotContain(Manifest.permission.INTERNET)
-        assertThat(permissions).doesNotContain(Manifest.permission.ACCESS_NETWORK_STATE)
+        assertThat(permissions).contains(Manifest.permission.INTERNET)
+        assertThat(permissions).contains(Manifest.permission.ACCESS_NETWORK_STATE)
+        assertThat(permissions).contains(Manifest.permission.FOREGROUND_SERVICE_DATA_SYNC)
+        assertThat(permissions).doesNotContain(Manifest.permission.ACCESS_WIFI_STATE)
+        assertThat(permissions).doesNotContain(Manifest.permission.CHANGE_NETWORK_STATE)
+        assertThat(context.applicationInfo.flags and ApplicationInfo.FLAG_USES_CLEARTEXT_TRAFFIC).isEqualTo(0)
     }
 
     @Test

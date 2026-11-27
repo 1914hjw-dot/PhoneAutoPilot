@@ -70,7 +70,7 @@ constructor(
                 wakeWordEnabled = prefs[KEY_WAKE_WORD_ENABLED] ?: false,
                 ttsEnabled = prefs[KEY_TTS_ENABLED] ?: true,
                 flagSecureEnabled = prefs[KEY_FLAG_SECURE] ?: true,
-                selectedModelId = prefs[KEY_SELECTED_MODEL_ID] ?: "gemma-4-E4B-it",
+                selectedModelId = prefs[KEY_SELECTED_MODEL_ID] ?: "gemma-4-E2B-it",
                 preferredBackend =
                 prefs[KEY_PREFERRED_BACKEND]?.let { runCatching { ModelBackend.valueOf(it) }.getOrNull() }
                     ?: ModelBackend.GPU,
@@ -103,7 +103,7 @@ constructor(
                     wakeWordEnabled = prefs[KEY_WAKE_WORD_ENABLED] ?: false,
                     ttsEnabled = prefs[KEY_TTS_ENABLED] ?: true,
                     flagSecureEnabled = prefs[KEY_FLAG_SECURE] ?: true,
-                    selectedModelId = prefs[KEY_SELECTED_MODEL_ID] ?: "gemma-4-E4B-it",
+                    selectedModelId = prefs[KEY_SELECTED_MODEL_ID] ?: "gemma-4-E2B-it",
                     preferredBackend =
                     prefs[KEY_PREFERRED_BACKEND]?.let { runCatching { ModelBackend.valueOf(it) }.getOrNull() }
                         ?: ModelBackend.GPU,

@@ -3,6 +3,7 @@ package com.phoneautopilot.feature.diagnostics
 import android.Manifest
 import android.app.AlarmManager
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -19,7 +20,12 @@ import com.phoneautopilot.core.database.entity.ModelInfoEntity
 import com.phoneautopilot.core.datastore.SettingsRepository
 import com.phoneautopilot.core.datastore.UserSettings
 import com.phoneautopilot.core.llm.api.LlmEngine
+import com.phoneautopilot.core.llm.runtime.KnownModelCatalog
+import com.phoneautopilot.core.llm.runtime.ModelDownloadController
+import com.phoneautopilot.core.llm.runtime.ModelDownloadSnapshot
+import com.phoneautopilot.core.llm.runtime.ModelDownloadStartResult
 import com.phoneautopilot.core.llm.runtime.ModelImportProgress
+import com.phoneautopilot.core.llm.runtime.ModelInstallStatus
 import com.phoneautopilot.core.llm.runtime.ModelManager
 import com.phoneautopilot.core.model.EngineState
 import com.phoneautopilot.core.model.KakaoHealthStatus
@@ -52,7 +58,7 @@ data class PermissionStatusSummary(
     val accessibilityEnabled: Boolean = false,
     val overlayGranted: Boolean = false,
     val kakaoVersionCode: Long? = null,
-    val internetPermissionAbsent: Boolean = true,
+    val networkRestrictedToModelDownload: Boolean = true,
 )
 
 /**
@@ -76,6 +82,7 @@ data class DiagnosticsUiState(
 class DiagnosticsViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val modelManager: ModelManager,
+    private val modelDownloadController: ModelDownloadController,
     private val llmEngine: LlmEngine,
     private val settingsRepository: SettingsRepository,
     private val kakaoHealthChecker: KakaoHealthChecker,
@@ -90,6 +97,19 @@ class DiagnosticsViewModel @Inject constructor(
         started = SharingStarted.WhileSubscribed(5_000L),
         initialValue = emptyList(),
     )
+
+    val downloadStates: StateFlow<Map<String, ModelDownloadSnapshot>> =
+        modelDownloadController.observeDownloads().stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000L),
+            initialValue = KnownModelCatalog.models.associate { spec ->
+                spec.id to ModelDownloadSnapshot(
+                    modelId = spec.id,
+                    status = ModelInstallStatus.NOT_INSTALLED,
+                    totalBytes = spec.expectedSizeBytes,
+                )
+            },
+        )
 
     val settings: StateFlow<UserSettings> = settingsRepository.settings.stateIn(
         scope = viewModelScope,
@@ -123,7 +143,9 @@ class DiagnosticsViewModel @Inject constructor(
         val listenerOk = NotificationManagerCompat.getEnabledListenerPackages(context).contains(context.packageName)
         val overlayOk = Settings.canDrawOverlays(context)
         val kakaoVer = deviceStateProvider.getPackageVersionCode(AutoPilotAccessibilityService.KAKAOTALK_PACKAGE)
-        val internetAbsent = !hasDeclaredPermission(Manifest.permission.INTERNET)
+        val cleartextDisabled = (context.applicationInfo.flags and ApplicationInfo.FLAG_USES_CLEARTEXT_TRAFFIC) == 0
+        val noExtraNetPerms = !hasDeclaredPermission(Manifest.permission.ACCESS_WIFI_STATE) &&
+            !hasDeclaredPermission(Manifest.permission.CHANGE_NETWORK_STATE)
 
         uiStateMutable.update {
             it.copy(
@@ -136,7 +158,7 @@ class DiagnosticsViewModel @Inject constructor(
                     accessibilityEnabled = uiDriver.isServiceConnected,
                     overlayGranted = overlayOk,
                     kakaoVersionCode = kakaoVer,
-                    internetPermissionAbsent = internetAbsent,
+                    networkRestrictedToModelDownload = cleartextDisabled && noExtraNetPerms,
                 ),
             )
         }
@@ -213,9 +235,40 @@ class DiagnosticsViewModel @Inject constructor(
         }
     }
 
+    fun startModelDownload(modelId: String) {
+        viewModelScope.launch {
+            val result = modelDownloadController.startDownload(modelId)
+            val message = when (result) {
+                ModelDownloadStartResult.Started -> {
+                    settingsRepository.update { it.copy(selectedModelId = modelId) }
+                    "백그라운드 모델 다운로드를 시작했어요. 화면이 꺼져도 이어받기로 안전하게 진행돼요."
+                }
+                ModelDownloadStartResult.AlreadyInstalled -> {
+                    settingsRepository.update { it.copy(selectedModelId = modelId) }
+                    "이미 무결성이 검증된 모델이 설치되어 있어요."
+                }
+                is ModelDownloadStartResult.InsufficientStorage ->
+                    "저장 공간이 부족해요. 최소 ${result.requiredMb}MB 여유 공간이 필요해요. (현재 ${result.availableMb}MB)"
+                ModelDownloadStartResult.InvalidModel ->
+                    "지원하지 않는 모델 ID입니다."
+            }
+            uiStateMutable.update { it.copy(statusMessage = message) }
+        }
+    }
+
+    fun cancelModelDownload(modelId: String) {
+        viewModelScope.launch {
+            modelDownloadController.cancelDownload(modelId)
+            uiStateMutable.update { it.copy(statusMessage = "모델 다운로드를 취소하고 임시 파일을 정리했어요.") }
+        }
+    }
+
     fun deleteModel(modelId: String) {
         viewModelScope.launch {
-            modelManager.deleteModel(modelId)
+            if (settings.value.selectedModelId == modelId) {
+                llmEngine.unload()
+            }
+            modelDownloadController.deleteModel(modelId)
             uiStateMutable.update { it.copy(statusMessage = "모델 파일을 삭제했어요.") }
         }
     }

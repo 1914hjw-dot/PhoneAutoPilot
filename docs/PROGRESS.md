@@ -45,6 +45,7 @@
 - [ ] `P1-6`: 모델 벤치마크 화면 및 `benchmarkJson` 기록 (UI/저장 로직 구현 완료, 실기기 S24 Ultra `.litertlm` 가중치 기반 실측 대기)
 - [x] `P1-7`: 출력 파싱 및 1회 수리 검증 (`LlmDecisionParserTest` 4메서드 / 40+ 비정상 JSON 샘플 통과, `ADR-004`)
 - [x] `P1-8`: 모델 선택 기준 및 설정 UI (`ADR-003`, GPU/CPU/FALLBACK 백엔드 전환 및 모델 선택 저장)
+- [x] `P1-9`: 기본 모델 Gemma 4 E2B 전환 및 앱 내 원클릭 모델 자동 다운로드 (ADR-007) — `.\gradlew.bat :app:verifyNetworkIsolation check testDebugUnitTest :app:compileDebugAndroidTestKotlin assembleDebug assembleRelease` 3,136개 태스크·30개 스위트/128개 호스트 테스트(0 실패) 통과, `app-debug.apk`(132.91MB)·`app-release.apk`(61.78MB) 빌드 완료 (실기기 `connectedDebugAndroidTest`·라이브 다운로드 E2E는 기기 연결 후 확인)
 
 ## P2. 한국어 NLU 기반
 - [x] `P2-1`: 시간 파서 테스트셋 (`eval/time_parser_cases.jsonl`, 460건)

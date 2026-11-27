@@ -35,15 +35,18 @@ style:
     active: true
   ForbiddenImport:
     active: true
+    excludes:
+      - '**/ModelDownloadHttpClient.kt'
+      - '**/ModelDownload*Test.kt'
     imports:
       - value: 'java.net.*'
-        reason: '오프라인 앱이므로 네트워크 패키지 사용 금지'
+        reason: 'ADR-007 모델 다운로드 HTTP 클라이언트 외 네트워크 패키지 사용 금지'
       - value: 'javax.net.*'
-        reason: '오프라인 앱이므로 네트워크 패키지 사용 금지'
+        reason: 'ADR-007 모델 다운로드 HTTP 클라이언트 외 네트워크 패키지 사용 금지'
       - value: 'okhttp3.*'
-        reason: '네트워크 라이브러리 사용 금지'
+        reason: '서드파티 네트워크 라이브러리 사용 금지'
       - value: 'retrofit2.*'
-        reason: '네트워크 라이브러리 사용 금지'
+        reason: '서드파티 네트워크 라이브러리 사용 금지'
       - value: 'kotlinx.coroutines.GlobalScope'
         reason: 'GlobalScope 사용 금지 (AGENTS 규칙 4)'
 

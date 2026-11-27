@@ -26,6 +26,6 @@ data class UserSettings(
     val wakeWordEnabled: Boolean = false,
     val ttsEnabled: Boolean = true,
     val flagSecureEnabled: Boolean = true,
-    val selectedModelId: String = "gemma-4-E4B-it",
+    val selectedModelId: String = "gemma-4-E2B-it",
     val preferredBackend: ModelBackend = ModelBackend.GPU,
 )

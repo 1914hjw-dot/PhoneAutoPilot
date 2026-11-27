@@ -72,4 +72,16 @@ class LlmRuntimeAndModelManagerTest {
             modelFile.delete()
         }
     }
+
+    @Test
+    fun `known model catalog defaults to Gemma 4 E2B with valid allowlisted urls and sha256`() {
+        assertThat(KnownModelCatalog.DEFAULT_MODEL_ID).isEqualTo("gemma-4-E2B-it")
+        assertThat(KnownModelCatalog.defaultModel.id).isEqualTo("gemma-4-E2B-it")
+        assertThat(KnownModelCatalog.models.map { it.id }).containsExactly("gemma-4-E2B-it", "gemma-4-E4B-it").inOrder()
+        KnownModelCatalog.models.forEach { spec ->
+            assertThat(ModelDownloadAllowlist.isAllowedUrl(spec.downloadUrl)).isTrue()
+            assertThat(spec.sha256).hasLength(64)
+            assertThat(spec.expectedSizeBytes).isGreaterThan(2_000_000_000L)
+        }
+    }
 }

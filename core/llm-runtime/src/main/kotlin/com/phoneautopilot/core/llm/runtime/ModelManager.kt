@@ -10,6 +10,7 @@ import com.phoneautopilot.core.database.dao.ModelInfoDao
 import com.phoneautopilot.core.database.entity.ModelInfoEntity
 import com.phoneautopilot.core.model.ModelBackend
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
@@ -47,7 +48,16 @@ constructor(
     val modelsDirectory: File
         get() = File(context.getExternalFilesDir(null) ?: context.filesDir, "models").apply { mkdirs() }
 
+    fun targetFileFor(spec: KnownModelSpec): File = File(modelsDirectory, spec.fileName)
+
+    fun partialFileFor(spec: KnownModelSpec): File = File(modelsDirectory, "${spec.fileName}.part")
+
+    fun getAvailableStorageBytes(): Long = getAvailableBytes(modelsDirectory)
+
     fun observeModels(): Flow<List<ModelInfoEntity>> = modelInfoDao.observeAll()
+
+    suspend fun getRegisteredModel(id: String): ModelInfoEntity? =
+        withContext(dispatchers.io) { modelInfoDao.getById(id) }
 
     suspend fun getActiveModel(preferredId: String? = null): ModelInfoEntity? =
         withContext(dispatchers.io) {
@@ -167,11 +177,38 @@ constructor(
             }
         }.flowOn(dispatchers.io)
 
+    suspend fun registerDownloadedModel(
+        spec: KnownModelSpec,
+        file: File,
+        sha256: String,
+    ): ModelInfoEntity =
+        withContext(dispatchers.io) {
+            val entity =
+                ModelInfoEntity(
+                    id = spec.id,
+                    fileName = file.name,
+                    sha256 = sha256,
+                    sizeBytes = file.length(),
+                    importedAtEpochMs = clock.nowMillis(),
+                    backend = spec.defaultBackend.name,
+                    benchmarkJson = null,
+                    localPath = file.absolutePath,
+                )
+            modelInfoDao.upsert(entity)
+            entity
+        }
+
     suspend fun deleteModel(id: String) =
         withContext(dispatchers.io) {
-            val info = modelInfoDao.getById(id) ?: return@withContext
-            File(info.localPath).delete()
-            modelInfoDao.deleteById(id)
+            val info = modelInfoDao.getById(id)
+            if (info != null) {
+                File(info.localPath).delete()
+                modelInfoDao.deleteById(id)
+            }
+            KnownModelCatalog.findById(id)?.let { spec ->
+                targetFileFor(spec).delete()
+                partialFileFor(spec).delete()
+            }
         }
 
     suspend fun saveBenchmark(
@@ -180,6 +217,23 @@ constructor(
     ) = withContext(dispatchers.io) {
         val info = modelInfoDao.getById(modelId) ?: return@withContext
         modelInfoDao.upsert(info.copy(benchmarkJson = benchmarkJson))
+    }
+
+    fun computeSha256WithCancel(
+        file: File,
+        isCancelled: () -> Boolean = { false },
+    ): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        file.inputStream().use { input ->
+            val buf = ByteArray(COPY_BUFFER_BYTES)
+            while (true) {
+                if (isCancelled()) throw CancellationException("SHA-256 verification cancelled")
+                val read = input.read(buf)
+                if (read < 0) break
+                digest.update(buf, 0, read)
+            }
+        }
+        return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
     private fun queryUriMeta(uri: Uri): Pair<String, Long> {
@@ -201,18 +255,7 @@ constructor(
         return stat.availableBytes
     }
 
-    private fun computeSha256(file: File): String {
-        val digest = MessageDigest.getInstance("SHA-256")
-        file.inputStream().use { input ->
-            val buf = ByteArray(COPY_BUFFER_BYTES)
-            while (true) {
-                val read = input.read(buf)
-                if (read < 0) break
-                digest.update(buf, 0, read)
-            }
-        }
-        return digest.digest().joinToString("") { "%02x".format(it) }
-    }
+    private fun computeSha256(file: File): String = computeSha256WithCancel(file)
 
     private fun inferModelId(fileName: String): String =
         when {

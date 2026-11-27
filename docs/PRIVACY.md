@@ -1,7 +1,7 @@
 # 개인정보 처리 및 보안 구조 (`docs/PRIVACY.md`)
 
 ## 1. 핵심 원칙
-- **물리적 오프라인 보장**: 앱 매니페스트에서 `android.permission.INTERNET` 및 `ACCESS_NETWORK_STATE`를 `tools:node="remove"`로 제거하고, 매 빌드마다 `verifyNoNetworkPermission` Gradle 태스크로 검증합니다.
+- **모델 다운로드 외 완전 오프라인(ADR-007)**: 네트워크 권한은 오직 허용된 Hugging Face 모델 저장소(`huggingface.co`, `*.hf.co`)에서 공개 `.litertlm` 가중치를 HTTPS로 내려받을 때만 사용합니다. `usesCleartextTraffic="false"` 및 `ModelDownloadAllowlist`로 다른 호스트·평문 HTTP 통신을 차단하며, 매 빌드마다 `verifyNetworkIsolation` Gradle 태스크와 Detekt로 서드파티 네트워크/텔레메트리 SDK 유입을 차단합니다. AI 추론(`:llm`), 카카오톡, 캘린더, 할 일, 대화 기록, 감사 로그는 100% 기기 내부에서만 처리되며 외부로 전송되지 않습니다.
 - **백업 및 추출 차단**: `android:allowBackup="false"`, `android:fullBackupContent="false"`, `dataExtractionRules`로 클라우드·ADB 백업을 차단합니다.
 - **프로세스 격리**: 온디바이스 LLM 추론은 별도 프로세스(`com.phoneautopilot:llm`)에서 실행하여 크래시와 메모리를 격리합니다.
 

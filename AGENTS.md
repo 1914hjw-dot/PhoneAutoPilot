@@ -4,7 +4,7 @@
 2. 작업을 끝내기 전에 반드시 실행한다: `gradlew.bat check testDebugUnitTest assembleDebug`. 기기가 필요한 작업은 `connectedDebugAndroidTest` 또는 해당 E2E까지 실행한다.
 3. 완료 기준을 하나라도 충족하지 못하면 완료로 표시하지 않는다. 막히면 원인과 시도한 내용을 기록하고 사용자에게 묻는다.
 4. **절대 금지**
-   - `INTERNET`이나 네트워크 관련 권한·라이브러리 추가
+   - `ADR-007`에서 허용된 Hugging Face 모델 다운로드(`huggingface.co`, `*.hf.co` HTTPS 전용) 외의 모든 네트워크 권한·소켓·서드파티 HTTP/텔레메트리 라이브러리 추가 (`verifyNetworkIsolation`으로 검증)
    - 메시지 본문·전화번호·이름을 Logcat에 출력 (디버그 빌드도 `Redactor`를 거친다)
    - `PolicyEngine`을 우회하는 실행 경로 작성
    - 테스트에서 "나와의 채팅"이나 지정 테스트 상대가 아닌 대상에게 카톡 전송

@@ -7,21 +7,23 @@
    - 참고: `adb install`로 설치한 경우에도 접근성/알림 접근 시 제한이 걸리면 동일 경로로 허용합니다.
 3. 온보딩 마법사 순서:
    - 개인정보 보호 원칙 확인
-   - 온디바이스 Gemma 4 모델 파일(`.litertlm`) 가져오기 (`Android/data/com.phoneautopilot/files/models/` 또는 파일 선택기)
+   - 온디바이스 Gemma 4 모델 준비: 앱 내 **다운로드 시작** 버튼으로 권장 모델(`Gemma 4 E2B`, 약 2.59GB)을 자동 다운로드(화면 꺼짐·백그라운드 이어받기 및 SHA-256 검증 지원)하거나, 필요 시 파일 선택기/`adb push` 사용
    - 필수 권한 허용: 캘린더, 알림, 정확한 알람, 마이크, 알림 접근(Notification Access), 접근성 서비스
    - 삼성 배터리 최적화 제외: 설정 → 애플리케이션 → 오토파일럿 → 배터리 → **제한 없음**
    - 기본 캘린더 선택
    - 카카오톡 자동화 위험 고지 확인 및 동의
    - 측면 버튼 설정: 삼성 설정 → 유용한 기능 → 측면 버튼 → 길게 누르기 → **디지털 어시스턴트 앱** → 오토파일럿 선택
 
-## 2. 온디바이스 모델 가져오기 (무료 / 오프라인)
-- Hugging Face `litert-community`에서 `gemma-4-E4B-it.litertlm`(기본) 또는 `gemma-4-E2B-it.litertlm`(경량) 파일을 PC나 폰에 내려받습니다.
-- PC 연결 시:
+## 2. 온디바이스 모델 다운로드 및 관리 (무료 / 추론 100% 오프라인)
+- **권장 방식 (앱 내 원클릭 다운로드)**:
+  - 온보딩 2단계 또는 설정 → **진단** 화면에서 **`Gemma 4 E2B (권장 · 균형형, 약 2.59GB)`** 또는 **`Gemma 4 E4B (선택 · 고정밀, 약 3.66GB)`**의 **다운로드 시작**을 누릅니다.
+  - 화면이 꺼지거나 앱을 벗어나도 백그라운드 알림과 함께 진행되며, 연결이 끊기면 중단된 위치부터 이어받기 및 SHA-256 무결성 검증을 자동으로 수행합니다.
+- **수동 가져오기 (선택 / 오프라인 백업)**:
   ```powershell
   adb shell mkdir -p /sdcard/Android/data/com.phoneautopilot/files/models
-  adb push gemma-4-E4B-it-int4.litertlm /sdcard/Android/data/com.phoneautopilot/files/models/
+  adb push gemma-4-E2B-it.litertlm /sdcard/Android/data/com.phoneautopilot/files/models/
   ```
-- 또는 앱 → 설정 → 모델 관리 → **모델 파일 가져오기**에서 다운로드 폴더의 `.litertlm` 파일을 선택합니다.
+- 또는 진단 화면 → **모델 파일 불러오기**에서 다운로드 폴더의 `.litertlm` 파일을 선택합니다.
 
 ## 3. 문제 해결
 - **카카오톡이 업데이트된 후 전송이 안 될 때**: 설정 → 진단 → **카카오 헬스체크 실행**을 눌러 상태를 확인하세요. 셀렉터가 변경되면 자동으로 안전한 **넘기기(Handoff) 모드**(입력창에 문구 입력 후 사용자가 전송 버튼 터치)로 전환됩니다.

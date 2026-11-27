@@ -4,9 +4,15 @@ import android.Manifest
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
+import com.phoneautopilot.core.llm.runtime.KnownModelCatalog
+import com.phoneautopilot.core.llm.runtime.ModelDownloadController
+import com.phoneautopilot.core.llm.runtime.ModelDownloadSnapshot
+import com.phoneautopilot.core.llm.runtime.ModelDownloadStartResult
+import com.phoneautopilot.core.llm.runtime.ModelInstallStatus
 import com.phoneautopilot.core.llm.runtime.ModelManager
 import com.phoneautopilot.core.model.R1PolicyMode
 import com.phoneautopilot.core.model.RetentionTtl
@@ -17,6 +23,8 @@ import com.phoneautopilot.core.testing.TestDispatcherProvider
 import com.phoneautopilot.core.voice.WakeWordForegroundService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -45,17 +53,21 @@ class AppSecurityIntegrationTest {
     }
 
     @Test
-    fun `manifest declares zero network permissions`() {
+    fun `manifest restricts network to ADR-007 model downloads and blocks cleartext`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val info = context.packageManager.getPackageInfo(
             context.packageName,
             PackageManager.GET_PERMISSIONS,
         )
         val permissions = info.requestedPermissions?.toList().orEmpty()
-        assertThat(permissions).doesNotContain(Manifest.permission.INTERNET)
-        assertThat(permissions).doesNotContain(Manifest.permission.ACCESS_NETWORK_STATE)
+        assertThat(permissions).contains(Manifest.permission.INTERNET)
+        assertThat(permissions).contains(Manifest.permission.ACCESS_NETWORK_STATE)
+        assertThat(permissions).contains(Manifest.permission.FOREGROUND_SERVICE_DATA_SYNC)
+        assertThat(permissions).doesNotContain(Manifest.permission.ACCESS_WIFI_STATE)
+        assertThat(permissions).doesNotContain(Manifest.permission.CHANGE_NETWORK_STATE)
         assertThat(permissions).contains(Manifest.permission.READ_CALENDAR)
         assertThat(permissions).contains(Manifest.permission.WRITE_CALENDAR)
+        assertThat(context.applicationInfo.flags and ApplicationInfo.FLAG_USES_CLEARTEXT_TRAFFIC).isEqualTo(0)
     }
 
     @Test
@@ -74,12 +86,19 @@ class AppSecurityIntegrationTest {
     }
 
     @Test
-    fun `onboardingViewModel configures dual R1 mode retention TTL and Kakao consent`() = runBlocking<Unit> {
+    fun `onboardingViewModel configures dual R1 mode retention TTL download and Kakao consent`() = runBlocking<Unit> {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val clock = FakeClock()
         val settingsRepo = FakeSettingsRepository()
         val modelManager = ModelManager(context, InMemoryModelInfoDao(), clock, TestDispatcherProvider())
-        val vm = OnboardingViewModel(settingsRepo, modelManager, clock)
+        val downloadController = FakeOnboardingDownloadController()
+        val vm = OnboardingViewModel(settingsRepo, modelManager, downloadController, clock)
+
+        assertThat(settingsRepo.current().selectedModelId).isEqualTo(KnownModelCatalog.DEFAULT_MODEL_ID)
+        vm.startModelDownload(KnownModelCatalog.DEFAULT_MODEL_ID)
+        assertThat(downloadController.startedIds).containsExactly(KnownModelCatalog.DEFAULT_MODEL_ID)
+        vm.cancelModelDownload(KnownModelCatalog.DEFAULT_MODEL_ID)
+        assertThat(downloadController.cancelledIds).containsExactly(KnownModelCatalog.DEFAULT_MODEL_ID)
 
         vm.setR1PolicyMode(R1PolicyMode.ALWAYS_REQUIRE_CONFIRMATION)
         assertThat(settingsRepo.current().r1PolicyMode).isEqualTo(R1PolicyMode.ALWAYS_REQUIRE_CONFIRMATION)
@@ -115,4 +134,31 @@ class AppSecurityIntegrationTest {
         assertThat(noMicResult).isEqualTo(Service.START_NOT_STICKY)
         controller.destroy()
     }
+}
+
+private class FakeOnboardingDownloadController : ModelDownloadController {
+    val startedIds = mutableListOf<String>()
+    val cancelledIds = mutableListOf<String>()
+    private val state = MutableStateFlow(
+        KnownModelCatalog.models.associate { spec ->
+            spec.id to ModelDownloadSnapshot(
+                modelId = spec.id,
+                status = ModelInstallStatus.NOT_INSTALLED,
+                totalBytes = spec.expectedSizeBytes,
+            )
+        },
+    )
+
+    override fun observeDownloads(): Flow<Map<String, ModelDownloadSnapshot>> = state
+
+    override suspend fun startDownload(modelId: String): ModelDownloadStartResult {
+        startedIds += modelId
+        return ModelDownloadStartResult.Started
+    }
+
+    override suspend fun cancelDownload(modelId: String) {
+        cancelledIds += modelId
+    }
+
+    override suspend fun deleteModel(modelId: String) = Unit
 }
