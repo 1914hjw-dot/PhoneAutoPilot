@@ -1,5 +1,24 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- **도구 선택기(`ToolSelector`, `core:agent`)**: 결정적 카테고리/키워드로 해당 턴에 필요한 도구 부분집합만 프롬프트에 넣는다. 매칭이 없으면 전체 카탈로그로 안전 폴백하고, 후보가 6개 미만이면 핵심 도구를 보충하며, 여러 계열이 걸리면 합집합을 쓴다. 렌더링에 없는 도구를 모델이 부르면 전체 카탈로그로 수리 재요청 1회(`ADR-008`).
+- **`ToolCatalogSchemas.renderToolCatalog(subset)`**: 카탈로그 순서를 유지하는 도구 부분집합 렌더링. `PromptBuilder.buildPlanningPrompt(..., tools = ...)`로 후보 주입, few-shot 예시도 후보에 맞춰 필터링.
+- **부정/모호 few-shot 5건**: "날씨", "그거 취소해줘", "회의 준비 챙겨줘", "너 뭐 할 수 있어?", "지난달 매출 정리" + 규칙 6번(도구 목록에 없는 기능은 `respond`로 안내).
+- **`KoreanEnumNormalizer`**: `높음→high`, `밀린→overdue`, `단톡→room` 처럼 한국어 enum 표면형을 스키마 선언값으로 정규화해 수리 재요청을 줄인다. 선언되지 않은 값은 그대로 두어 실제 오류는 여전히 수리 대상으로 남긴다.
+- **LLM 판단 측정 하네스**: `eval/llm_decision_golden.jsonl`(350건: 기존 315 + 무관/모호/잡담/다중호출/enum 35, 83건은 인자 기대값 포함), `LlmDecisionEvaluator`(의도/인자 정확도, 무도구 케이스 불필요 호출률, 파싱 실패·수리 복구, 카테고리별 리포트), 실기기 `LlmDecisionBenchmarkDeviceTest`(모델 없으면 스킵, 리포트 파일 기록).
+- **문서**: `ADR-008`, `docs/PROGRESS.md` P11, `docs/TESTING.md` §3~§5, `eval/reports/tool_selection_eval_report.md`.
+
+### Changed
+- `LlmDecisionParser`가 JSON 디코드 직후·스키마 검증 직전에 enum 정규화를 수행한다(생성자에 `KoreanEnumNormalizer` 주입).
+- `AgentOrchestrator`가 LLM 계획 단계에서 `ToolSelector` 결과를 프롬프트에 넘기고, 선택 카테고리를 Timber 디버그 로그로 남긴다(메시지 본문·연락처는 남기지 않음).
+
+### Verification
+- `./gradlew check testDebugUnitTest assembleDebug` **BUILD SUCCESSFUL**: 35스위트/148테스트 통과(기존 30/128), ktlint·detekt·Android Lint·`verifyNetworkIsolation`·`verifyModuleBoundaries` 통과, `app-debug.apk` 빌드.
+- 규칙 경로 NLU 골든 315/315(100%) 유지, 도구 선택 골든 기대 도구 recall 304/304(100%)·평균 후보 8.1/20·프롬프트 토큰 −45.3%.
+- 실기기 Gemma 실측은 모델 가중치 설치 후 `LlmDecisionBenchmarkDeviceTest`로 대기.
+
 ## [1.0.0] - 2026-11-22
 
 ### Added
