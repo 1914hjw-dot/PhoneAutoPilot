@@ -23,8 +23,11 @@ import com.phoneautopilot.core.model.ToolArgsSchema
 import com.phoneautopilot.core.model.ToolCall
 import com.phoneautopilot.core.model.ToolResult
 import com.phoneautopilot.core.model.UndoSpec
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -81,12 +84,32 @@ class FakeLlmEngine(
     override val state: StateFlow<EngineState> = _state.asStateFlow()
     val requests = mutableListOf<LlmRequest>()
 
+    /** Artificial generation latency; used to exercise stage budgets and cancellation. */
+    var delayMs: Long = 0L
+
+    /** When true, `generate` suspends until it is cancelled (models a stuck native inference). */
+    var neverCompletes: Boolean = false
+
+    /** Request ids whose `generate` call was cancelled — proves cancellation reached the engine. */
+    val cancelledRequests = mutableListOf<String>()
+
     override suspend fun load(config: ModelConfig) {
         _state.value = EngineState.Ready(config.modelId, config.preferredBackend)
     }
 
     override suspend fun generate(request: LlmRequest): LlmResponse {
         requests += request
+        try {
+            if (neverCompletes) {
+                awaitCancellation()
+            }
+            if (delayMs > 0L) {
+                delay(delayMs)
+            }
+        } catch (cancelled: CancellationException) {
+            cancelledRequests += request.requestId
+            throw cancelled
+        }
         val out = responder(request)
         return LlmResponse(request.requestId, out, 50, 20, 10, 20, ModelBackend.CPU)
     }

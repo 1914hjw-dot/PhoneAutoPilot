@@ -14,17 +14,20 @@ import com.phoneautopilot.core.model.LlmResponse
 import com.phoneautopilot.core.model.ModelBackend
 import com.phoneautopilot.core.model.ModelBenchmarkResult
 import com.phoneautopilot.core.model.ModelConfig
-import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.flow
 import timber.log.Timber
 import java.io.File
 
 /**
  * Wraps the Google AI Edge LiteRT-LM [Engine] inside the isolated `:llm` process with
  * GPU-to-CPU backend fallback and zero-weight deterministic fallback when weights are absent.
+ *
+ * `Conversation.sendMessageAsync`'s `awaitClose` block is empty in litertlm 0.19.1, so cancelling the
+ * collecting coroutine does **not** stop native inference. [generate] therefore calls
+ * `Conversation.cancelProcess()` explicitly on cancellation (ADR-009).
  */
 class LiteRtLmRunner(
     private val context: Context,
@@ -44,13 +47,13 @@ class LiteRtLmRunner(
             activeEngine = null
             activeConfig = config
             activeBackend = ModelBackend.FALLBACK_DETERMINISTIC
-            _state.value = EngineState.Ready("로컬 규칙 폴백 (모델 미설치)", ModelBackend.FALLBACK_DETERMINISTIC)
+            updateState(EngineState.Ready("로컬 규칙 폴백 (모델 미설치)", ModelBackend.FALLBACK_DETERMINISTIC))
             return
         }
 
         if (activeConfig == config && activeEngine != null) return
 
-        _state.value = EngineState.Loading(0.1f)
+        updateState(EngineState.Loading(0.1f))
         unload()
 
         Engine.setNativeMinLogSeverity(LogSeverity.ERROR)
@@ -64,7 +67,7 @@ class LiteRtLmRunner(
 
         for ((backendEnum, nativeBackend) in candidates) {
             try {
-                _state.value = EngineState.Loading(0.5f)
+                updateState(EngineState.Loading(0.5f))
                 val engineConfig =
                     EngineConfig(
                         modelPath = file.absolutePath,
@@ -76,7 +79,7 @@ class LiteRtLmRunner(
                 activeEngine = engine
                 activeConfig = config
                 activeBackend = backendEnum
-                _state.value = EngineState.Ready(file.name, backendEnum)
+                updateState(EngineState.Ready(file.name, backendEnum))
                 return
             } catch (e: Exception) {
                 Timber.w(e, "Failed initializing LiteRT-LM with backend=%s; trying fallback", backendEnum)
@@ -84,15 +87,25 @@ class LiteRtLmRunner(
         }
 
         activeBackend = ModelBackend.FALLBACK_DETERMINISTIC
-        _state.value = EngineState.Error("모델 엔진 초기화에 실패해 기본 폴백 모드로 전환합니다.")
+        updateState(EngineState.Error("모델 엔진 초기화에 실패해 기본 폴백 모드로 전환합니다."))
     }
 
-    suspend fun generate(request: LlmRequest): LlmResponse {
+    /**
+     * Runs one generation to completion ([onToken] receives each streamed chunk) and returns the
+     * measured response. Cancelling the calling coroutine cancels native inference.
+     */
+    suspend fun generate(
+        request: LlmRequest,
+        onToken: (String) -> Unit = {},
+    ): LlmResponse {
         val startMs = System.currentTimeMillis()
+        Timber.i("llm/generate/start req=%s backend=%s", request.requestId, activeBackend)
         val engine = activeEngine
         if (engine == null) {
             val out = DeterministicLocalFallback.generate(request.userPrompt, request.allowTools)
             val elapsed = (System.currentTimeMillis() - startMs).coerceAtLeast(1L)
+            onToken(out)
+            Timber.i("llm/generate/end req=%s ttft=%dms total=%dms backend=%s", request.requestId, elapsed, elapsed, activeBackend)
             return LlmResponse(
                 requestId = request.requestId,
                 text = out,
@@ -108,40 +121,43 @@ class LiteRtLmRunner(
         val output = StringBuilder()
         val convConfig = ConversationConfig(systemInstruction = Contents.of(request.systemPrompt))
         engine.createConversation(convConfig).use { conversation ->
-            conversation.sendMessageAsync(request.userPrompt).collect { chunk ->
-                if (firstTokenMs < 0L) {
-                    firstTokenMs = System.currentTimeMillis() - startMs
+            try {
+                conversation.sendMessageAsync(request.userPrompt).collect { chunk ->
+                    val text = chunk.toString()
+                    if (firstTokenMs < 0L) {
+                        firstTokenMs = System.currentTimeMillis() - startMs
+                    }
+                    output.append(text)
+                    onToken(text)
                 }
-                output.append(chunk)
+            } catch (cancelled: CancellationException) {
+                // litertlm의 awaitClose가 비어 있어 수집 취소만으로는 네이티브 추론이 멈추지 않는다.
+                runCatching { conversation.cancelProcess() }
+                Timber.i("llm/generate/native-cancel req=%s", request.requestId)
+                throw cancelled
             }
         }
         val totalMs = (System.currentTimeMillis() - startMs).coerceAtLeast(1L)
         val outText = output.toString()
+        val ttft = if (firstTokenMs >= 0L) firstTokenMs else totalMs
+        Timber.i(
+            "llm/generate/end req=%s ttft=%dms total=%dms outTokens=%d backend=%s",
+            request.requestId,
+            ttft,
+            totalMs,
+            (outText.length / 2.2).toInt(),
+            activeBackend,
+        )
         return LlmResponse(
             requestId = request.requestId,
             text = outText,
             promptTokens = ((request.systemPrompt.length + request.userPrompt.length) / 2.2).toInt().coerceAtLeast(1),
             outputTokens = (outText.length / 2.2).toInt().coerceAtLeast(1),
-            ttftMs = if (firstTokenMs >= 0L) firstTokenMs else totalMs,
+            ttftMs = ttft,
             totalMs = totalMs,
             backendUsed = activeBackend,
         )
     }
-
-    fun stream(request: LlmRequest): Flow<String> =
-        flow {
-            val engine = activeEngine
-            if (engine == null) {
-                emit(DeterministicLocalFallback.generate(request.userPrompt, request.allowTools))
-                return@flow
-            }
-            val convConfig = ConversationConfig(systemInstruction = Contents.of(request.systemPrompt))
-            engine.createConversation(convConfig).use { conversation ->
-                conversation.sendMessageAsync(request.userPrompt).collect { chunk ->
-                    emit(chunk.toString())
-                }
-            }
-        }
 
     suspend fun benchmark(config: ModelConfig): ModelBenchmarkResult {
         val loadStart = System.currentTimeMillis()
@@ -178,6 +194,19 @@ class LiteRtLmRunner(
         activeEngine = null
         activeConfig = null
         activeBackend = ModelBackend.FALLBACK_DETERMINISTIC
-        _state.value = EngineState.Unloaded
+        updateState(EngineState.Unloaded)
+    }
+
+    /** Publishes [next] and leaves a backend-visible `engine/state` marker in the logcat. */
+    private fun updateState(next: EngineState) {
+        _state.value = next
+        val detail =
+            when (next) {
+                is EngineState.Ready -> "Ready(${next.modelName}, ${next.backend})"
+                is EngineState.Loading -> "Loading(${next.progress})"
+                is EngineState.Error -> "Error(${next.message})"
+                EngineState.Unloaded -> "Unloaded"
+            }
+        Timber.i("engine/state %s", detail)
     }
 }

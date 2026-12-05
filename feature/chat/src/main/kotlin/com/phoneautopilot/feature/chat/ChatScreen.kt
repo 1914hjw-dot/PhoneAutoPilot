@@ -63,8 +63,13 @@ fun ChatScreen(
     val history by viewModel.history.collectAsStateWithLifecycle()
     val isListening by viewModel.isListening.collectAsStateWithLifecycle()
     val partial by viewModel.partialTranscript.collectAsStateWithLifecycle()
+    val pendingUserText by viewModel.pendingUserText.collectAsStateWithLifecycle()
+    val elapsedSeconds by viewModel.elapsedSeconds.collectAsStateWithLifecycle()
     var input by remember { mutableStateOf("") }
     val snackbarHostState = remember { SnackbarHostState() }
+
+    val isBusy = agentState.turnState !in setOf(TurnState.IDLE, TurnState.CLARIFYING, TurnState.AWAITING_CONFIRMATION)
+    val canSend = agentState.turnState in setOf(TurnState.IDLE, TurnState.CLARIFYING, TurnState.AWAITING_CONFIRMATION)
 
     LaunchedEffect(agentState.activeUndoBanner) {
         val banner = agentState.activeUndoBanner ?: return@LaunchedEffect
@@ -81,15 +86,34 @@ fun ChatScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { padding ->
         Column(modifier = Modifier.padding(padding).fillMaxSize().padding(12.dp)) {
-            if (agentState.turnState != TurnState.IDLE) {
+            if (isBusy) {
                 LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-                if (agentState.statusMessage.isNotBlank()) {
-                    Text(agentState.statusMessage, style = MaterialTheme.typography.labelMedium)
+                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            agentState.statusMessage.ifBlank { "처리 중이에요..." },
+                            style = MaterialTheme.typography.labelMedium,
+                        )
+                        val elapsedLabel = if (agentState.turnState == TurnState.EXECUTING ||
+                            agentState.turnState == TurnState.VERIFYING
+                        ) {
+                            "실행 중"
+                        } else {
+                            "생각 중"
+                        }
+                        Text(
+                            "$elapsedLabel · ${elapsedSeconds}초",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                    TextButton(onClick = viewModel::cancelTurn) { Text("그만") }
                 }
             }
             ChatTimeline(
                 history = history,
                 agentState = agentState,
+                pendingUserText = if (isBusy) pendingUserText else null,
                 onConfirm = viewModel::confirmPending,
                 onCancel = viewModel::cancelPending,
                 onClarifySelect = viewModel::selectClarifyOption,
@@ -101,6 +125,7 @@ fun ChatScreen(
             ChatComposerBar(
                 input = input,
                 isListening = isListening,
+                canSend = canSend,
                 onInputChange = { input = it },
                 onSend = {
                     viewModel.submitText(input)
@@ -116,6 +141,7 @@ fun ChatScreen(
 private fun ChatTimeline(
     history: List<ConversationTurnEntity>,
     agentState: AgentUiState,
+    pendingUserText: String?,
     onConfirm: (Map<String, String>) -> Unit,
     onCancel: () -> Unit,
     onClarifySelect: (String) -> Unit,
@@ -126,6 +152,13 @@ private fun ChatTimeline(
         verticalArrangement = Arrangement.spacedBy(10.dp),
         reverseLayout = true,
     ) {
+        pendingUserText?.let { text ->
+            item(key = "pending_user") {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    UserBubble(text)
+                }
+            }
+        }
         agentState.pendingConfirmation?.let { pending ->
             item(key = "pending_${pending.turnId}") {
                 ConfirmationCard(
@@ -148,6 +181,16 @@ private fun ChatTimeline(
         items(history, key = { it.id }) { turn ->
             TurnBubblePair(turn)
         }
+    }
+}
+
+@Composable
+private fun UserBubble(text: String) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        modifier = Modifier.fillMaxWidth(0.88f),
+    ) {
+        Text(text, modifier = Modifier.padding(12.dp), style = MaterialTheme.typography.bodyMedium)
     }
 }
 
@@ -213,6 +256,7 @@ private fun ResultActionCard(card: TurnResultCard) {
 private fun ChatComposerBar(
     input: String,
     isListening: Boolean,
+    canSend: Boolean,
     onInputChange: (String) -> Unit,
     onSend: () -> Unit,
     onToggleMic: () -> Unit,
@@ -236,7 +280,7 @@ private fun ChatComposerBar(
         }
         IconButton(
             onClick = onSend,
-            enabled = input.isNotBlank(),
+            enabled = input.isNotBlank() && canSend,
             modifier = Modifier.semantics { contentDescription = "보내기" },
         ) {
             Icon(Icons.AutoMirrored.Filled.Send, contentDescription = "보내기")

@@ -18,6 +18,7 @@ import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -35,9 +36,11 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class ChatViewModelTest {
 
+    private val testDispatcher = UnconfinedTestDispatcher()
+
     @Before
     fun setUp() {
-        Dispatchers.setMain(UnconfinedTestDispatcher())
+        Dispatchers.setMain(testDispatcher)
     }
 
     @After
@@ -84,9 +87,41 @@ class ChatViewModelTest {
             orchestrator.triggerUndo()
         }
 
+        uiStateFlow.value = AgentUiState(turnState = TurnState.IDLE)
         vm.startVoiceInput()
         assertThat(vm.isListening.value).isFalse()
         coVerify(exactly = 1) { orchestrator.submitUtterance("5분 타이머", InputMode.VOICE) }
         verify(exactly = 1) { tts.speak("타이머를 설정했어요.") }
+    }
+
+    @Test
+    fun `duplicate submission during an active turn is ignored and cancel returns to idle`() {
+        val uiStateFlow = MutableStateFlow(AgentUiState(turnState = TurnState.IDLE))
+        val orchestrator = mockk<AgentOrchestrator>(relaxed = true) {
+            every { uiState } returns uiStateFlow
+            coEvery { submitUtterance(any(), any()) } coAnswers {
+                delay(5_000L)
+                AgentUiState(turnState = TurnState.IDLE, lastAssistantText = "끝났어요")
+            }
+        }
+        val vm = ChatViewModel(
+            orchestrator = orchestrator,
+            conversationTurnDao = InMemoryConversationTurnDao(),
+            asrEngine = mockk<AsrEngine>(relaxed = true),
+            ttsEngine = mockk<TtsEngine>(relaxed = true),
+            settingsRepository = FakeSettingsRepository(UserSettings(ttsEnabled = false)),
+        )
+
+        vm.submitText("첫 번째 명령")
+        vm.submitText("두 번째 명령")
+
+        assertThat(vm.pendingUserText.value).isEqualTo("첫 번째 명령")
+        coVerify(exactly = 1) { orchestrator.submitUtterance(any(), any()) }
+
+        vm.cancelTurn()
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        assertThat(vm.pendingUserText.value).isNull()
+        assertThat(vm.elapsedSeconds.value).isEqualTo(0)
     }
 }

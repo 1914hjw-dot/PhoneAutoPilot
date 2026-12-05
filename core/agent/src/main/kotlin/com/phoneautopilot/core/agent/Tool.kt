@@ -25,6 +25,8 @@ data class TurnContext(
     val timeoutMs: Long = 90_000L,
     val priorStepResults: MutableMap<String, JsonObject> = mutableMapOf(),
     val clarifierChoice: String? = null,
+    /** LLM timing of this turn; filled as generation completes and copied into [AgentUiState]. */
+    var metrics: TurnMetrics? = null,
 )
 
 /**

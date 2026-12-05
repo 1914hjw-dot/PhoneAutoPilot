@@ -12,6 +12,7 @@ import com.phoneautopilot.core.model.KakaoSendState
 import com.phoneautopilot.core.model.UiNodeSnapshot
 import com.phoneautopilot.feature.kakao.selectors.KakaoSelectorResolver
 import kotlinx.coroutines.delay
+import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -46,6 +47,18 @@ class KakaoSendStateMachine @Inject constructor(
         recipientType: String = "friend",
         chosenIndex: Int? = null,
     ): KakaoFlowOutcome {
+        val flowStart = clock.nowMillis()
+        val outcome = sendMessageFlow(recipient, message, recipientType, chosenIndex)
+        Timber.i("kakao/outcome %s total=%dms", outcomeName(outcome), clock.nowMillis() - flowStart)
+        return outcome
+    }
+
+    private suspend fun sendMessageFlow(
+        recipient: String,
+        message: String,
+        recipientType: String,
+        chosenIndex: Int?,
+    ): KakaoFlowOutcome {
         val pre = precheck()
         if (pre != null) return pre
         val versionCode = deviceStateProvider.getPackageVersionCode(AutoPilotAccessibilityService.KAKAOTALK_PACKAGE) ?: 0L
@@ -73,9 +86,11 @@ class KakaoSendStateMachine @Inject constructor(
             }
 
             driver.updateOverlayStatus("메시지 입력 중")
+            val setTextStart = clock.nowMillis()
             if (!driver.setText(inputNode, message)) {
                 return KakaoFlowOutcome.Handoff(HandoffKind.KAKAO_MANUAL_SEND, "채팅방을 열었어요. 직접 입력 후 전송해 주세요.")
             }
+            Timber.i("kakao/step set_text ms=%d", clock.nowMillis() - setTextStart)
 
             // Re-read input field to verify text landed accurately
             val verifiedInput = findWithStats("chat_input", versionCode)
@@ -106,9 +121,12 @@ class KakaoSendStateMachine @Inject constructor(
             driver.click(sendBtn)
 
             delay(300L)
+            val verifyStart = clock.nowMillis()
             if (verifyLastBubbleContains(message)) {
+                Timber.i("kakao/step verify_send ms=%d hit=true", clock.nowMillis() - verifyStart)
                 return KakaoFlowOutcome.Sent(recipient, message)
             }
+            Timber.i("kakao/step verify_send ms=%d hit=false", clock.nowMillis() - verifyStart)
             return KakaoFlowOutcome.Handoff(
                 HandoffKind.KAKAO_MANUAL_SEND,
                 "전송 완료를 확실히 확인하지 못했어요. 화면에서 확인해 주세요.",
@@ -244,14 +262,17 @@ class KakaoSendStateMachine @Inject constructor(
     ): UiNodeSnapshot? {
         val candidates = selectorResolver.candidatesFor(target)
         val order = selectorResolver.preferredOrder(versionCode, target)
+        val startedMs = clock.nowMillis()
         val found = driver.find(candidates, timeoutMs, order)
         if (found != null) {
             selectorResolver.recordOutcome(versionCode, target, found.second, success = true)
+            Timber.i("kakao/step find:%s ms=%d hit=candidate-%d", target, clock.nowMillis() - startedMs, found.second)
             return found.first
         }
         if (candidates.isNotEmpty()) {
             selectorResolver.recordOutcome(versionCode, target, 0, success = false)
         }
+        Timber.i("kakao/step find:%s ms=%d hit=miss", target, clock.nowMillis() - startedMs)
         return null
     }
 
@@ -270,6 +291,17 @@ class KakaoSendStateMachine @Inject constructor(
         }
         return interrupted
     }
+
+    /** Short, content-free outcome name for the `kakao/outcome` log marker. */
+    private fun outcomeName(outcome: KakaoFlowOutcome): String =
+        when (outcome) {
+            is KakaoFlowOutcome.Sent -> "Sent"
+            is KakaoFlowOutcome.Opened -> "Opened"
+            is KakaoFlowOutcome.ReadMessages -> "ReadMessages"
+            is KakaoFlowOutcome.Disambiguate -> "Disambiguate"
+            is KakaoFlowOutcome.Handoff -> "Handoff(${outcome.kind})"
+            is KakaoFlowOutcome.Failed -> "Failed(${outcome.code})"
+        }
 
     private fun abortedOutcome(): KakaoFlowOutcome {
         return if (driver.isAborted) {

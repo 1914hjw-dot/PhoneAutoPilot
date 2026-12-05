@@ -171,3 +171,12 @@
 - [x] `P11-8`: `LlmDecisionEvaluator` 측정 하네스 — 의도/인자 정확도, 무도구 케이스 불필요 호출률, 파싱 실패율, 수리 복구 수, 카테고리별 표 (`LlmDecisionEvaluatorTest` 2건)
 - [x] `P11-9`: 실기기 실측 테스트 `LlmDecisionBenchmarkDeviceTest`(`eval/` androidTest assets, 카테고리 라운드로빈 샘플링, 모델 없으면 `Assume` 스킵, 리포트를 외부 저장소에 기록) — 컴파일 검증 완료, 실기기 실행 대기
 - [x] `P11-10`: 문서 갱신 (`ADR-008`, `docs/PROGRESS.md`, `docs/TESTING.md` §5, `CHANGELOG.md`)
+
+## P12. 턴 상한·취소·진행 상태 (Phase 1)
+- [x] `P12-1`: 계측 마커 — `turn/start`·`turn/stage`·`turn/end`·`turn/metrics`(`AgentOrchestrator`), `llm/generate/start|end`(`ttft`·`total`·`outTokens`·`backend` 실제 측정, `LiteRtLmRunner`/`LlmService`), `engine/state(Ready(name, GPU|CPU|FALLBACK))`, `kakao/step`·`kakao/outcome`(`KakaoSendStateMachine`). 메시지 본문·연락처는 남기지 않는다. `LlmResponse` 메트릭은 `AgentUiState.lastTurnMetrics`로도 노출.
+- [x] `P12-2`: AIDL 비동기화(`ADR-009`) — `ILlmService.generate`/`streamGenerate`를 `oneway generateAsync(String, ILlmStreamCallback)`로 통일하고 `oneway cancelGenerate(String)` 추가. `LlmService`의 binder 스레드 `runBlocking` 제거, `ConcurrentHashMap<requestId, Job>` 추적.
+- [x] `P12-3`: 취소 전파 — 클라이언트 취소/타임아웃 시 `NonCancellable`로 `cancelGenerate` 전송, `:llm`은 Job 취소 후 `LiteRtLmRunner`가 `Conversation.cancelProcess()`를 직접 호출(라이브러리 빈 `awaitClose` 우회). 추론 중 유휴 언로드·`onTrimMemory`는 엔진을 닫지 않는다.
+- [x] `P12-4`: 단계별 예산 — `TurnBudgets`(생성 경고 20초/강제 취소 45초, 도구 실행 25초, 턴 90초). 생성 취소는 `withTimeoutOrNull` → `cancelGenerate` → 네이티브 중단으로 실제 동작.
+- [x] `P12-5`: 단일 턴 보장 — `ChatViewModel`의 `turnJob` 가드로 진행 중 재전송 무시, `ChatScreen` 보내기 버튼은 `IDLE`/`CLARIFYING`/`AWAITING_CONFIRMATION`에서만 활성.
+- [x] `P12-6`: UI 정직성 — 입력 즉시 로컬 말풍선, `생각 중 · n초`(실행 단계에서는 `실행 중 · n초`), `그만` 버튼(턴 코루틴 취소), 단계별 상태 문구.
+- 검증: `./gradlew testDebugUnitTest assembleDebug` **BUILD SUCCESSFUL** — 호스트 **35스위트/153테스트** 통과(`AgentOrchestratorTest` 25→29, `ChatViewModelTest` 1→2, 0 실패), `app-debug.apk` 빌드 완료. 변경 모듈(`:core:agent`·`:core:llm-api`·`:core:llm-runtime`·`:feature:chat`·`:feature:kakao`·`:core:testing`)의 `detekt`·`ktlintCheck`·`lintDebug`와 `:app:lintDebug`·`:app:verifyNetworkIsolation` 통과. 프로젝트 정책("전체 검사는 돌리지 않는다")에 따라 27모듈 전체 `check`(release 변형 lint 포함)는 실행하지 않았다. 실기기 `isolatedLlmAidlCancellationKeepsServiceHealthy`와 APK 재현은 기기 연결 후 대기.

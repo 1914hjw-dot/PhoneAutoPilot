@@ -3,6 +3,26 @@
 ## [Unreleased]
 
 ### Added
+- **턴 계측 마커(Phase 1)**: `turn/start`·`turn/stage`·`turn/end`·`turn/metrics`, `llm/generate/start|end`(`ttftMs`·`totalMs`·`outTokens`·`backend` 실측), `engine/state(Ready(name, GPU|CPU|FALLBACK))`, `kakao/step`·`kakao/outcome`. 실기기 로그만으로 어느 단계에서 시간이 사라지는지 판별할 수 있다(본문·연락처 미기록).
+- **턴 예산(`TurnBudgets`)**: 생성 20초 경고·**45초 강제 취소**, 도구 실행 25초 제한, 턴 전체 90초 상한을 `AgentOrchestrator`에서 실제로 강제한다. `Code 0`이던 90초 상한이 처음으로 동작한다.
+- **채팅 진행 UI**: 입력 즉시 내 말풍선 표시, `생각 중 · n초`/`실행 중 · n초` 경과 표시, `그만` 버튼, 단계별 상태 문구, 진행 중 재전송 차단(단일 턴 보장).
+- **테스트**: `FakeLlmEngine` 지연/무한대기 모드, `AgentOrchestratorTest` 4건(생성 예산 취소·경고 문구·도구 예산·사용자 취소), `ChatViewModelTest` 중복 제출·취소, 실기기 `isolatedLlmAidlCancellationKeepsServiceHealthy`.
+- **문서**: `ADR-009`, `docs/PROGRESS.md` P12, `docs/TESTING.md` §6.
+
+### Changed
+- **AIDL 계약(ADR-009)**: `ILlmService.generate`/`streamGenerate` → `oneway generateAsync(String, ILlmStreamCallback)` + `oneway cancelGenerate(String)`. `LlmService`의 binder 스레드 `runBlocking`을 제거하고 `requestId → Job`으로 추적한다.
+- **취소 전파**: 클라이언트 취소·타임아웃 시 `cancelGenerate`가 `:llm`에 전달되고 `LiteRtLmRunner`가 `Conversation.cancelProcess()`를 직접 호출해 네이티브 추론까지 멈춘다. 추론 중에는 유휴 언로드/`onTrimMemory`가 엔진을 닫지 않는다.
+- `LlmResponse.ttftMs`가 `totalMs` 복사값이 아니라 실제 첫 토큰 시간으로 기록된다.
+- 음성 턴도 확인 카드·되묻기 대기 중에는 후속 응답(`submitFollowUpReply`) 경로로 처리된다.
+
+### Verification
+- `./gradlew testDebugUnitTest assembleDebug` **BUILD SUCCESSFUL**: 호스트 35스위트/153테스트 0 실패, `app-debug.apk` 빌드.
+- 변경 모듈 `detekt`·`ktlintCheck`·`lintDebug` + `:app:lintDebug`·`:app:verifyNetworkIsolation` 통과. 프로젝트 정책에 따라 전체 27모듈 `check`(release 변형 lint)는 생략.
+- 실기기 APK 재현(`§3 판별표`)과 `connectedDebugAndroidTest`는 기기 연결 후 대기.
+
+## [Unreleased] (PR-1: 도구 선택·프롬프트 경량화·판단 측정)
+
+### Added
 - **도구 선택기(`ToolSelector`, `core:agent`)**: 결정적 카테고리/키워드로 해당 턴에 필요한 도구 부분집합만 프롬프트에 넣는다. 매칭이 없으면 전체 카탈로그로 안전 폴백하고, 후보가 6개 미만이면 핵심 도구를 보충하며, 여러 계열이 걸리면 합집합을 쓴다. 렌더링에 없는 도구를 모델이 부르면 전체 카탈로그로 수리 재요청 1회(`ADR-008`).
 - **`ToolCatalogSchemas.renderToolCatalog(subset)`**: 카탈로그 순서를 유지하는 도구 부분집합 렌더링. `PromptBuilder.buildPlanningPrompt(..., tools = ...)`로 후보 주입, few-shot 예시도 후보에 맞춰 필터링.
 - **부정/모호 few-shot 5건**: "날씨", "그거 취소해줘", "회의 준비 챙겨줘", "너 뭐 할 수 있어?", "지난달 매출 정리" + 규칙 6번(도구 목록에 없는 기능은 `respond`로 안내).
