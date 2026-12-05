@@ -12,6 +12,7 @@ import com.phoneautopilot.core.agent.AgentOrchestrator
 import com.phoneautopilot.core.agent.MemoryForgetTool
 import com.phoneautopilot.core.agent.MemoryRememberTool
 import com.phoneautopilot.core.agent.ToolRegistry
+import com.phoneautopilot.core.agent.ToolSelector
 import com.phoneautopilot.core.agent.UndoManager
 import com.phoneautopilot.core.audit.AuditRepository
 import com.phoneautopilot.core.common.AndroidDeviceStateProvider
@@ -37,6 +38,7 @@ import com.phoneautopilot.core.nlu.KoreanNameMatcher
 import com.phoneautopilot.core.nlu.KoreanTimeParser
 import com.phoneautopilot.core.policy.BlocklistRegistry
 import com.phoneautopilot.core.policy.DefaultPolicyEngine
+import com.phoneautopilot.core.prompt.KoreanEnumNormalizer
 import com.phoneautopilot.core.prompt.LlmDecisionParser
 import com.phoneautopilot.core.prompt.PromptBuilder
 import com.phoneautopilot.core.security.DatabasePassphraseProvider
@@ -273,7 +275,7 @@ class AutoPilotDeviceSmokeTest {
             fastPathRouter = FastPathRouter(),
             promptBuilder = PromptBuilder(),
             llmEngine = engine,
-            llmDecisionParser = LlmDecisionParser(),
+            llmDecisionParser = LlmDecisionParser(KoreanEnumNormalizer()),
             confirmReplyClassifier = ConfirmReplyClassifier(),
             toolRegistry = registry,
             policyEngine = DefaultPolicyEngine(BlocklistRegistry()),
@@ -283,6 +285,7 @@ class AutoPilotDeviceSmokeTest {
             settingsRepository = settings,
             deviceStateProvider = AndroidDeviceStateProvider(context),
             conversationTurnDao = db.conversationTurnDao(),
+            toolSelector = ToolSelector(),
             clock = clock,
         )
     }

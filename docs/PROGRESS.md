@@ -23,6 +23,15 @@
 
 ---
 
+## PR-1 검증 요약 (2026-12-05, 도구 선택·프롬프트 경량화·판단 측정 하네스)
+- `./gradlew check testDebugUnitTest assembleDebug` -> **BUILD SUCCESSFUL** (Linux x64, JDK 21.0.13.1, Android SDK Platform 36 / Build-Tools 36.0.0, `--max-workers=2`)
+  - 호스트 단위 테스트: **35개 스위트 / 148개 테스트 통과** (`failures=0, errors=0, skipped=0`) — 기존 30스위트/128테스트에서 +5스위트/+20테스트
+  - 정적 분석: `ktlint`, `detekt`, Android Lint(`warningsAsErrors=true`) 27개 모듈 전체 통과, `verifyNetworkIsolation`·`verifyModuleBoundaries` 통과
+  - `app-debug.apk` 빌드 완료(디버그 변형, dex 병합 포함)
+- 규칙 경로 NLU 골든(`eval/reports/nlu_eval_report.md`): **315/315 (100.00%)** 유지
+- 도구 선택 골든(`eval/reports/tool_selection_eval_report.md`): 기대 도구 recall **304/304 (100%)**, 평균 후보 도구 **8.1/20**, 프롬프트 토큰 **−45.3%**, 전체 카탈로그 안전 폴백 42/350건
+- 실기기 Gemma 판단 실측(`LlmDecisionBenchmarkDeviceTest`, `eval/llm_decision_golden.jsonl` 350건)은 모델 가중치 설치 후 `connectedDebugAndroidTest`로 실행 대기 `[ ]`
+
 ## P0. 개발 환경과 프로젝트 골격
 - [x] `P0-1`: 개발 도구 설치 (Microsoft OpenJDK 21.0.13.1 ARM64 + `android` CLI 1.1.16919734 + Android SDK Platform 36 / Build-Tools 36.0.0)
 - [x] `P0-2`: 기기 연결 확인 (`SM-S928N` Galaxy S24 Ultra, 시리얼 `R3CX90Q1ZWP`, Android 17/SDK 37, `arm64-v8a`, 카톡 `26.10.0`/`29261000` 인식 및 `installDebug` 설치 완료)
@@ -150,3 +159,15 @@
 - [x] `P10-6`: 릴리스 빌드 (`assembleRelease` R8/ProGuard 성공, `app-release.apk` 61.74 MB)
 - [x] `P10-7`: 사용자 가이드 (`docs/USER_GUIDE.md`)
 - [x] `P10-8`: `CHANGELOG.md` 및 v1.0.0 태그·Git 저장소 준비
+
+## P11. 도구 선택·프롬프트 경량화·LLM 판단 측정 (PR-1)
+- [x] `P11-1`: `ToolCatalogSchemas.renderToolCatalog(subset)`/`renderToolCatalogByName` — 카탈로그 순서를 유지하는 부분집합 렌더링 (`ToolSelectorTest`·기존 프롬프트 테스트 통과)
+- [x] `P11-2`: `PromptBuilder.buildPlanningPrompt(..., tools = ...)` — 후보 도구 주입, few-shot 예시를 `usedTools` 기준으로 필터링(부분집합에 없는 도구를 부르는 예시는 숨김)
+- [x] `P11-3`: `ToolSelector`(`core/agent`) — 결정적 카테고리/키워드 선택, 불확실 시 전체 카탈로그 폴백, `MIN_CANDIDATES=6` 패딩, 다중 카테고리 합집합 (`ToolSelectorTest` 8건)
+- [x] `P11-4`: `AgentOrchestrator` 연결 — 선택된 부분집합으로 프롬프트 생성, 렌더링에 없는 도구를 모델이 부르면 전체 카탈로그로 수리 재요청 1회 (`AgentOrchestratorTest` 25건 유지)
+- [x] `P11-5`: 부정/모호 few-shot 5건 추가("날씨", "그거 취소해줘", "회의 준비 챙겨줘", "너 뭐 할 수 있어?", "지난달 매출 정리") + 규칙 6번(도구 목록에 없는 기능은 respond 안내)
+- [x] `P11-6`: `KoreanEnumNormalizer` — 한국어/영문 enum 표면형을 스키마 선언값으로 정규화(`높음→high`, `밀린→overdue`, `단톡→room`), 선언되지 않은 값은 그대로 두어 수리 재요청 유지 (`KoreanEnumNormalizerTest` 5건)
+- [x] `P11-7`: `eval/llm_decision_golden.jsonl` 350건(기존 315건 + 무관/모호/잡담/다중호출/enum 35건, 83건은 인자 기대값 포함) (`LlmDecisionGoldenSetTest` 4건: 중복 ID·도구 존재·인자명/enum 정합·완벽 결정 100% 검증)
+- [x] `P11-8`: `LlmDecisionEvaluator` 측정 하네스 — 의도/인자 정확도, 무도구 케이스 불필요 호출률, 파싱 실패율, 수리 복구 수, 카테고리별 표 (`LlmDecisionEvaluatorTest` 2건)
+- [x] `P11-9`: 실기기 실측 테스트 `LlmDecisionBenchmarkDeviceTest`(`eval/` androidTest assets, 카테고리 라운드로빈 샘플링, 모델 없으면 `Assume` 스킵, 리포트를 외부 저장소에 기록) — 컴파일 검증 완료, 실기기 실행 대기
+- [x] `P11-10`: 문서 갱신 (`ADR-008`, `docs/PROGRESS.md`, `docs/TESTING.md` §5, `CHANGELOG.md`)

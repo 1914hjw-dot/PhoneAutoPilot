@@ -23,7 +23,7 @@ class NluGoldenEvaluationTest {
     )
 
     private val fastPathRouter = FastPathRouter()
-    private val parser = LlmDecisionParser()
+    private val parser = LlmDecisionParser(KoreanEnumNormalizer())
     private val json = Json { ignoreUnknownKeys = true }
 
     @Test fun `evaluates 315 golden cases exceeding intent 95 percent and arg 90 percent thresholds`() {

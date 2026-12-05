@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
 import com.phoneautopilot.core.model.LlmDecision
+import com.phoneautopilot.core.prompt.KoreanEnumNormalizer
 import com.phoneautopilot.core.prompt.LlmDecisionParser
 import com.phoneautopilot.core.prompt.LlmParseResult
 import com.phoneautopilot.core.testing.FakeClock
@@ -21,7 +22,7 @@ import java.io.File
 @Config(sdk = [35])
 class LlmRuntimeAndModelManagerTest {
 
-    private val parser = LlmDecisionParser()
+    private val parser = LlmDecisionParser(KoreanEnumNormalizer())
 
     @Test
     fun `deterministic fallback emits schema-valid plans and tool-less untrusted summaries`() {

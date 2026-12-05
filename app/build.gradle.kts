@@ -39,6 +39,11 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+
+    // eval/ 골든셋(JSONL)은 실기기 LLM 판단 벤치마크 테스트에서만 쓰는 테스트 자산이다(APK 미포함).
+    sourceSets.getByName("androidTest") {
+        assets.srcDir(rootProject.file("eval"))
+    }
 }
 
 dependencies {
