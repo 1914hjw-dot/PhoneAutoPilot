@@ -52,6 +52,10 @@ import com.phoneautopilot.feature.tasks.TaskCalendarMirror
 import com.phoneautopilot.feature.tasks.TaskRepository
 import com.phoneautopilot.feature.tasks.UpdateTaskTool
 import com.phoneautopilot.feature.tasks.reminder.TaskAlarmScheduler
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -129,6 +133,39 @@ class AutoPilotDeviceSmokeTest {
                 ),
             )
             assertThat(response.text).contains("calendar.create_event")
+        } finally {
+            engine.unload()
+        }
+    }
+
+    @Test
+    fun isolatedLlmAidlCancellationKeepsServiceHealthy() = runBlocking {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val engine = IsolatedProcessLlmEngine(context, DefaultDispatcherProvider())
+        try {
+            val job = launch(Dispatchers.IO) {
+                runCatching {
+                    engine.generate(
+                        LlmRequest(
+                            requestId = "device-cancel-1",
+                            systemPrompt = "sys",
+                            userPrompt = "내일 오전 9시 회의 등록해줘",
+                            allowTools = true,
+                        ),
+                    )
+                }
+            }
+            delay(200L)
+            job.cancelAndJoin()
+            val followUp = engine.generate(
+                LlmRequest(
+                    requestId = "device-cancel-2",
+                    systemPrompt = "sys",
+                    userPrompt = "내일 오후 3시 치과 등록해줘",
+                    allowTools = true,
+                ),
+            )
+            assertThat(followUp.text).contains("calendar.create_event")
         } finally {
             engine.unload()
         }

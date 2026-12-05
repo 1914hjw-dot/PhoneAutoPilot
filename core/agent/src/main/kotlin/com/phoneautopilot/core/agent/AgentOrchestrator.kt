@@ -7,6 +7,7 @@ import com.phoneautopilot.core.database.dao.ConversationTurnDao
 import com.phoneautopilot.core.database.entity.ConversationTurnEntity
 import com.phoneautopilot.core.datastore.SettingsRepository
 import com.phoneautopilot.core.llm.api.LlmEngine
+import com.phoneautopilot.core.llm.api.LlmTimeoutException
 import com.phoneautopilot.core.memory.MemoryRepository
 import com.phoneautopilot.core.model.ActionProposal
 import com.phoneautopilot.core.model.AuditDecision
@@ -15,6 +16,7 @@ import com.phoneautopilot.core.model.ErrorCode
 import com.phoneautopilot.core.model.InputMode
 import com.phoneautopilot.core.model.LlmDecision
 import com.phoneautopilot.core.model.LlmRequest
+import com.phoneautopilot.core.model.LlmResponse
 import com.phoneautopilot.core.model.PolicyDecision
 import com.phoneautopilot.core.model.ResolveOutcome
 import com.phoneautopilot.core.model.RiskLevel
@@ -31,9 +33,15 @@ import com.phoneautopilot.core.prompt.LlmDecisionParser
 import com.phoneautopilot.core.prompt.LlmParseResult
 import com.phoneautopilot.core.prompt.PromptBuilder
 import com.phoneautopilot.core.prompt.ToolCatalogSchemas
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -85,11 +93,18 @@ data class AgentUiState(
     val activeUndoBanner: UndoBanner? = null,
     val lastAssistantText: String = "",
     val lastCards: List<TurnResultCard> = emptyList(),
+    /** Wall-clock start of the current turn, used by the chat UI for the "생각 중 · n초" counter. */
+    val turnStartedAtEpochMs: Long = 0L,
+    /** LLM timing recorded for the last completed turn (null when no generation ran). */
+    val lastTurnMetrics: TurnMetrics? = null,
 )
 
 /**
  * Central ReAct turn state machine routing user utterances through FastPath / LLM planning,
  * deterministic argument resolution, [PolicyEngine] gating, execution, verification, and audit logging.
+ *
+ * Stage budgets from [budgets] are enforced here: each generation and each tool execution is bounded
+ * and cancelling the calling coroutine stops the remote `:llm` inference (ADR-009).
  */
 @Singleton
 class AgentOrchestrator @Inject constructor(
@@ -108,6 +123,7 @@ class AgentOrchestrator @Inject constructor(
     private val conversationTurnDao: ConversationTurnDao,
     private val toolSelector: ToolSelector,
     private val clock: AppClock,
+    private val budgets: TurnBudgets = TurnBudgets(),
 ) {
     private val json = Json { ignoreUnknownKeys = true }
     private val _uiState = MutableStateFlow(AgentUiState())
@@ -129,19 +145,33 @@ class AgentOrchestrator @Inject constructor(
         )
         activeContext = ctx
         pausedClarifyCalls = null
-        _uiState.value = AgentUiState(turnState = TurnState.UNDERSTANDING, statusMessage = "명령을 이해하고 있어요...")
+        _uiState.value = AgentUiState(
+            turnState = TurnState.UNDERSTANDING,
+            statusMessage = "명령을 이해하고 있어요...",
+            turnStartedAtEpochMs = ctx.startedAtEpochMs,
+        )
+        Timber.i("turn/start turn=%s mode=%s chars=%d", shortId(ctx), mode.name, text.length)
+        Timber.i("turn/stage UNDERSTANDING turn=%s +0ms", shortId(ctx))
 
-        val completed = withTimeoutOrNull(ctx.timeoutMs) {
-            val fast = fastPathRouter.route(text)
-            if (fast != null && fast.confidence >= 0.9) {
-                _uiState.value = _uiState.value.copy(turnState = TurnState.FAST_PATH)
-                processCalls(fast.calls, ctx)
-            } else {
-                planAndProcessWithLlm(text, ctx)
+        val completed = try {
+            withTimeoutOrNull(budgets.turnTimeoutMs) {
+                val fast = fastPathRouter.route(text)
+                if (fast != null && fast.confidence >= 0.9) {
+                    enterStage(ctx, TurnState.FAST_PATH, "바로 실행할 수 있는 명령이에요.")
+                    processCalls(fast.calls, ctx)
+                } else {
+                    planAndProcessWithLlm(text, ctx)
+                }
             }
+        } catch (cancelled: CancellationException) {
+            // 사용자가 "그만"을 누르거나 화면이 사라져 턴 코루틴이 취소된 경우.
+            withContext(NonCancellable) {
+                finishTurn(ctx, CANCELED_MESSAGE, emptyList(), "CANCELLED")
+            }
+            throw cancelled
         }
         if (completed == null) {
-            finishTurn(ctx, ErrorCode.TIMEOUT.userMessageKo, emptyList(), "TIMEOUT")
+            finishTurn(ctx, ErrorCode.TIMEOUT.userMessageKo, emptyList(), "TURN_TIMEOUT")
         }
         return _uiState.value
     }
@@ -198,11 +228,7 @@ class AgentOrchestrator @Inject constructor(
             }
         }
 
-        _uiState.value = _uiState.value.copy(
-            turnState = TurnState.EXECUTING,
-            pendingConfirmation = null,
-            statusMessage = "실행 중이에요...",
-        )
+        enterStage(ctx, TurnState.EXECUTING, "실행 중이에요...", keepPending = false)
 
         val messages = mutableListOf<String>()
         val cards = mutableListOf<TurnResultCard>()
@@ -258,7 +284,7 @@ class AgentOrchestrator @Inject constructor(
     }
 
     private suspend fun planAndProcessWithLlm(text: String, ctx: TurnContext) {
-        _uiState.value = _uiState.value.copy(turnState = TurnState.LLM_PLANNING, statusMessage = "계획을 세우고 있어요...")
+        enterStage(ctx, TurnState.LLM_PLANNING, "계획을 세우고 있어요...")
         val memories = memoryRepository.findRelevantForPrompt(text, limit = 5)
         val history = conversationTurnDao.getRecent(3).reversed().map {
             HistoryTurnSnippet(userText = it.inputText, assistantText = it.responseText)
@@ -274,16 +300,7 @@ class AgentOrchestrator @Inject constructor(
             selection.padded,
         )
         val built = promptBuilder.buildPlanningPrompt(text, clock.nowZoned(), memories, history, selection.tools)
-        val rawResponse = llmEngine.generate(
-            LlmRequest(
-                requestId = ctx.turnId,
-                systemPrompt = built.systemPrompt,
-                userPrompt = built.userPrompt,
-                allowTools = true,
-            ),
-        )
-
-        var parsed = llmDecisionParser.parseAndValidate(rawResponse.text)
+        var parsed = generateAndParse(built.systemPrompt, built.userPrompt, ctx.turnId, ctx, "plan") ?: return
         if (parsed is LlmParseResult.Invalid) {
             // 모델이 이번 턴에 렌더링되지 않은 도구를 골랐다면 전체 카탈로그로 한 번 더 기회를 준다.
             val retryBase = if (parsed.errors.any { it.contains(LlmDecisionParser.UNKNOWN_TOOL_PREFIX) }) {
@@ -292,15 +309,14 @@ class AgentOrchestrator @Inject constructor(
                 built
             }
             val repairPrompt = llmDecisionParser.buildRepairPrompt(parsed.cleanedInput, parsed.errors)
-            val retryResponse = llmEngine.generate(
-                LlmRequest(
-                    requestId = "${ctx.turnId}-repair",
-                    systemPrompt = retryBase.systemPrompt,
-                    userPrompt = "${retryBase.userPrompt}\n\n$repairPrompt",
-                    allowTools = true,
-                ),
-            )
-            parsed = llmDecisionParser.parseAndValidate(retryResponse.text)
+            ctx.metrics = (ctx.metrics ?: TurnMetrics()).copy(repairAttempted = true)
+            parsed = generateAndParse(
+                retryBase.systemPrompt,
+                "${retryBase.userPrompt}\n\n$repairPrompt",
+                "${ctx.turnId}-repair",
+                ctx,
+                "repair",
+            ) ?: return
         }
 
         when (parsed) {
@@ -315,11 +331,52 @@ class AgentOrchestrator @Inject constructor(
                         clarifyQuestion = decision,
                         lastAssistantText = decision.question,
                     )
+                    Timber.i("turn/stage CLARIFYING turn=%s +%dms", shortId(ctx), elapsedMs(ctx))
                 }
                 is LlmDecision.Calls -> processCalls(decision.calls, ctx, decisionJson = json.encodeToString(decision))
             }
         }
     }
+
+    /**
+     * Dispatches one budgeted generation and parses the decision. Finishes the turn and returns null
+     * when the budget expires or the engine fails, so callers simply `return` (P12-4).
+     */
+    private suspend fun generateAndParse(
+        systemPrompt: String,
+        userPrompt: String,
+        requestId: String,
+        ctx: TurnContext,
+        reason: String,
+    ): LlmParseResult? {
+        Timber.i("llm/generate/dispatch turn=%s req=%s reason=%s", shortId(ctx), requestId, reason)
+        val request = LlmRequest(
+            requestId = requestId,
+            systemPrompt = systemPrompt,
+            userPrompt = userPrompt,
+            maxOutputTokens = GENERATION_MAX_OUTPUT_TOKENS,
+            allowTools = true,
+        )
+        val response = when (val generation = generateWithBudget(request, ctx)) {
+            GenerationOutcome.TimedOut -> {
+                finishTurn(ctx, ErrorCode.TIMEOUT.userMessageKo, emptyList(), timeoutStatus(reason))
+                return null
+            }
+            GenerationOutcome.Failed -> {
+                finishTurn(ctx, ErrorCode.INTERNAL_ERROR.userMessageKo, emptyList(), errorStatus(reason))
+                return null
+            }
+            is GenerationOutcome.Ok -> {
+                recordGeneration(ctx, generation.response)
+                generation.response
+            }
+        }
+        return llmDecisionParser.parseAndValidate(response.text)
+    }
+
+    private fun timeoutStatus(reason: String): String = if (reason == "plan") "GENERATION_TIMEOUT" else "GENERATION_TIMEOUT_REPAIR"
+
+    private fun errorStatus(reason: String): String = if (reason == "plan") "LLM_ERROR" else "LLM_ERROR_REPAIR"
 
     private suspend fun processCalls(
         calls: List<ToolCall>,
@@ -351,7 +408,7 @@ class AgentOrchestrator @Inject constructor(
                 ctx.tainted = true
             }
 
-            _uiState.value = _uiState.value.copy(turnState = TurnState.RESOLVING)
+            enterStage(ctx, TurnState.RESOLVING, "대상과 인자를 확인하고 있어요...")
             when (val outcome = tool.resolve(call.args, ctx)) {
                 is ResolveOutcome.Clarify -> {
                     pausedClarifyCalls = calls.drop(index)
@@ -360,6 +417,7 @@ class AgentOrchestrator @Inject constructor(
                         clarifyQuestion = LlmDecision.Clarify(outcome.question, outcome.options),
                         lastAssistantText = outcome.question,
                     )
+                    Timber.i("turn/stage CLARIFYING turn=%s +%dms", shortId(ctx), elapsedMs(ctx))
                     return _uiState.value
                 }
                 is ResolveOutcome.Failure -> {
@@ -396,7 +454,7 @@ class AgentOrchestrator @Inject constructor(
         messages: MutableList<String>,
         cards: MutableList<TurnResultCard>,
     ): Boolean {
-        _uiState.value = _uiState.value.copy(turnState = TurnState.POLICY_CHECK)
+        enterStage(ctx, TurnState.POLICY_CHECK, "안전 정책을 확인하고 있어요...")
         val evalCtx = PolicyEvalContext(
             turnId = ctx.turnId,
             userUtterance = ctx.userUtterance,
@@ -456,9 +514,21 @@ class AgentOrchestrator @Inject constructor(
     ): Triple<String, TurnResultCard?, Boolean> {
         val tool = toolRegistry.get(proposal.call.tool)
             ?: return Triple(ErrorCode.INTERNAL_ERROR.userMessageKo, null, false)
-        _uiState.value = _uiState.value.copy(turnState = TurnState.EXECUTING)
-        val result = tool.execute(proposal, ctx)
-        _uiState.value = _uiState.value.copy(turnState = TurnState.VERIFYING)
+        enterStage(ctx, TurnState.EXECUTING, "실행 중이에요...")
+        val toolStartMs = clock.nowMillis()
+        val result = withTimeoutOrNull(budgets.toolTimeoutMs) { tool.execute(proposal, ctx) }
+            ?: ToolResult.Failure(
+                ErrorCode.TIMEOUT,
+                "도구 실행이 ${budgets.toolTimeoutMs / 1000}초를 넘어 안전하게 중단했어요.",
+            )
+        Timber.i(
+            "tool/execute %s turn=%s +%dms timedOut=%s",
+            proposal.call.tool,
+            shortId(ctx),
+            (clock.nowMillis() - toolStartMs).coerceAtLeast(0L),
+            result is ToolResult.Failure && result.code == ErrorCode.TIMEOUT,
+        )
+        enterStage(ctx, TurnState.VERIFYING, "결과를 확인하고 있어요...")
 
         return when (result) {
             is ToolResult.Success -> {
@@ -466,28 +536,9 @@ class AgentOrchestrator @Inject constructor(
                 if (proposal.risk == RiskLevel.R3_EXTERNAL_SEND) {
                     ctx.r3CountInTurn++
                 }
-                val auditId = auditRepository.record(
-                    turnId = ctx.turnId,
-                    tool = proposal.call.tool,
-                    risk = proposal.risk,
-                    summary = proposal.humanSummary,
-                    argsJson = proposal.call.args.toString(),
-                    decision = decision,
-                    result = AuditResultStatus.SUCCESS,
-                )
+                val auditId = recordToolAudit(proposal, ctx, decision, AuditResultStatus.SUCCESS)
                 if (allowUndo && proposal.undo != null) {
-                    val resultExtras = result.data.entries.mapNotNull { (k, v) ->
-                        (v as? JsonPrimitive)?.content?.let { k to it }
-                    }.toMap()
-                    val enrichedUndo = proposal.undo!!.copy(undoParams = proposal.undo!!.undoParams + resultExtras)
-                    val undoId = undoManager.register(auditId, enrichedUndo)
-                    _uiState.value = _uiState.value.copy(
-                        activeUndoBanner = UndoBanner(
-                            undoId = undoId,
-                            summary = enrichedUndo.summary,
-                            expiresAtEpochMs = clock.nowMillis() + 5_000L,
-                        ),
-                    )
+                    registerUndo(auditId, proposal, result, ctx)
                 }
                 val card = TurnResultCard(
                     toolName = proposal.call.tool,
@@ -498,31 +549,55 @@ class AgentOrchestrator @Inject constructor(
                 Triple(result.userMessage, card, true)
             }
             is ToolResult.NeedsUserAction -> {
-                auditRepository.record(
-                    turnId = ctx.turnId,
-                    tool = proposal.call.tool,
-                    risk = proposal.risk,
-                    summary = proposal.humanSummary,
-                    argsJson = proposal.call.args.toString(),
-                    decision = decision,
-                    result = AuditResultStatus.HANDOFF,
-                )
+                recordToolAudit(proposal, ctx, decision, AuditResultStatus.HANDOFF)
                 Triple(result.message, null, false)
             }
             is ToolResult.Failure -> {
-                auditRepository.record(
-                    turnId = ctx.turnId,
-                    tool = proposal.call.tool,
-                    risk = proposal.risk,
-                    summary = proposal.humanSummary,
-                    argsJson = proposal.call.args.toString(),
-                    decision = decision,
-                    result = AuditResultStatus.FAIL,
-                    errorCode = result.code,
-                )
+                recordToolAudit(proposal, ctx, decision, AuditResultStatus.FAIL, result.code)
                 Triple(result.message, null, false)
             }
         }
+    }
+
+    private suspend fun recordToolAudit(
+        proposal: ActionProposal,
+        ctx: TurnContext,
+        decision: AuditDecision,
+        result: AuditResultStatus,
+        errorCode: ErrorCode? = null,
+    ): Long =
+        auditRepository.record(
+            turnId = ctx.turnId,
+            tool = proposal.call.tool,
+            risk = proposal.risk,
+            summary = proposal.humanSummary,
+            argsJson = proposal.call.args.toString(),
+            decision = decision,
+            result = result,
+            errorCode = errorCode,
+        )
+
+    private suspend fun registerUndo(
+        auditId: Long,
+        proposal: ActionProposal,
+        result: ToolResult.Success,
+        ctx: TurnContext,
+    ) {
+        val resultJson =
+            result.data.entries.mapNotNull { (key, value) ->
+                (value as? JsonPrimitive)?.content?.let { key to it }
+            }.toMap()
+        val undo = proposal.undo ?: return
+        val enrichedUndo = undo.copy(undoParams = undo.undoParams + resultJson)
+        val undoId = undoManager.register(auditId, enrichedUndo)
+        _uiState.value = _uiState.value.copy(
+            activeUndoBanner = UndoBanner(
+                undoId = undoId,
+                summary = enrichedUndo.summary,
+                expiresAtEpochMs = clock.nowMillis() + 5_000L,
+            ),
+        )
+        Timber.i("tool/undo-registered turn=%s tool=%s", shortId(ctx), proposal.call.tool)
     }
 
     private fun substituteDependencies(call: ToolCall, priorResults: Map<String, JsonObject>): ToolCall {
@@ -575,6 +650,106 @@ class AgentOrchestrator @Inject constructor(
             pendingConfirmation = null,
             lastAssistantText = responseText,
             lastCards = cards,
+            lastTurnMetrics = ctx.metrics,
         )
+        Timber.i("turn/end turn=%s status=%s +%dms", shortId(ctx), status, elapsedMs(ctx))
+        ctx.metrics?.let { metrics ->
+            Timber.i(
+                "turn/metrics turn=%s calls=%d ttft=%dms total=%dms outTokens=%d backend=%s repair=%s",
+                shortId(ctx),
+                metrics.generationCalls,
+                metrics.ttftMs,
+                metrics.totalMs,
+                metrics.outputTokens,
+                metrics.backend,
+                metrics.repairAttempted,
+            )
+        }
+    }
+
+    private suspend fun generateWithBudget(
+        request: LlmRequest,
+        ctx: TurnContext,
+    ): GenerationOutcome =
+        coroutineScope {
+            val limit = minOf(budgets.generationTimeoutMs, remainingTurnMs(ctx)).coerceAtLeast(1L)
+            val warnJob = launch {
+                delay(minOf(budgets.generationWarnMs, limit))
+                if (budgets.generationWarnMs <= limit) {
+                    _uiState.value = _uiState.value.copy(
+                        statusMessage = "아직 생성 중이에요 · ${budgets.generationWarnMs / 1000}초 경과 " +
+                            "(최대 ${budgets.generationTimeoutMs / 1000}초)",
+                    )
+                    Timber.w("llm/generate/warn turn=%s +%dms", shortId(ctx), elapsedMs(ctx))
+                }
+            }
+            var timedOut = false
+            var failed = false
+            val response = try {
+                withTimeoutOrNull(limit) { llmEngine.generate(request) }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (timeout: LlmTimeoutException) {
+                timedOut = true
+                Timber.w(timeout, "llm/generate/client-timeout turn=%s", shortId(ctx))
+                null
+            } catch (error: Exception) {
+                failed = true
+                Timber.w(error, "llm/generate/failed turn=%s", shortId(ctx))
+                null
+            } finally {
+                warnJob.cancel()
+            }
+            when {
+                response != null -> GenerationOutcome.Ok(response)
+                timedOut -> GenerationOutcome.TimedOut
+                failed -> GenerationOutcome.Failed
+                else -> GenerationOutcome.TimedOut
+            }
+        }
+
+    private fun recordGeneration(ctx: TurnContext, response: LlmResponse) {
+        val previous = ctx.metrics ?: TurnMetrics()
+        ctx.metrics = previous.copy(
+            generationCalls = previous.generationCalls + 1,
+            ttftMs = response.ttftMs,
+            totalMs = response.totalMs,
+            outputTokens = response.outputTokens,
+            backend = response.backendUsed,
+        )
+    }
+
+    private fun enterStage(
+        ctx: TurnContext,
+        state: TurnState,
+        message: String,
+        keepPending: Boolean = true,
+    ) {
+        _uiState.value = _uiState.value.copy(
+            turnState = state,
+            statusMessage = message,
+            pendingConfirmation = if (keepPending) _uiState.value.pendingConfirmation else null,
+        )
+        Timber.i("turn/stage %s turn=%s +%dms", state.name, shortId(ctx), elapsedMs(ctx))
+    }
+
+    private fun elapsedMs(ctx: TurnContext): Long = (clock.nowMillis() - ctx.startedAtEpochMs).coerceAtLeast(0L)
+
+    private fun remainingTurnMs(ctx: TurnContext): Long =
+        (budgets.turnTimeoutMs - elapsedMs(ctx)).coerceAtLeast(1L)
+
+    private fun shortId(ctx: TurnContext): String = ctx.turnId.take(8)
+
+    private sealed interface GenerationOutcome {
+        data class Ok(val response: LlmResponse) : GenerationOutcome
+
+        data object TimedOut : GenerationOutcome
+
+        data object Failed : GenerationOutcome
+    }
+
+    private companion object {
+        const val CANCELED_MESSAGE = "요청을 그만뒀어요."
+        const val GENERATION_MAX_OUTPUT_TOKENS = 256
     }
 }

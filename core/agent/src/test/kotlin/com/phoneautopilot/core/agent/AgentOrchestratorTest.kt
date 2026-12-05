@@ -40,9 +40,15 @@ import com.phoneautopilot.core.testing.FakeDeviceStateProvider
 import com.phoneautopilot.core.testing.FakeLlmEngine
 import com.phoneautopilot.core.testing.FakeSettingsRepository
 import com.phoneautopilot.core.testing.RecordingFakeTool
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.JsonObject
 import org.junit.jupiter.api.Test
 
@@ -127,6 +133,7 @@ class AgentOrchestratorTest {
         kakaoOrigin: DataOrigin = DataOrigin.USER_UTTERANCE,
         useRealMemoryTools: Boolean = false,
         customTools: Map<String, Tool> = emptyMap(),
+        budgets: TurnBudgets = TurnBudgets(),
     ): Harness {
         val clock = FakeClock()
         val settings = FakeSettingsRepository(
@@ -189,6 +196,7 @@ class AgentOrchestratorTest {
             conversationTurnDao = turnDao,
             toolSelector = ToolSelector(),
             clock = clock,
+            budgets = budgets,
         )
         return Harness(orchestrator, settings, llm, deviceState, clock, auditDao, turnDao, memoryDao, tools)
     }
@@ -537,6 +545,87 @@ class AgentOrchestratorTest {
         assertThat(revised.turnState).isEqualTo(TurnState.AWAITING_CONFIRMATION)
         val pendingRecipient = revised.pendingConfirmation!!.proposals.single().resolvedArgs.values["recipient"]
         assertThat(pendingRecipient).isEqualTo("아빠")
+    }
+
+    @Test fun `generation exceeding the generation budget is cancelled and reported as timeout`() = runBlocking {
+        val h = createHarness(
+            budgets = TurnBudgets(generationWarnMs = 30L, generationTimeoutMs = 150L, turnTimeoutMs = 5_000L),
+        )
+        h.llm.neverCompletes = true
+        val state = h.orchestrator.submitUtterance("카톡에서 문자를 보내줘")
+        assertThat(state.turnState).isEqualTo(TurnState.IDLE)
+        assertThat(state.lastAssistantText).contains("시간이 초과")
+        assertThat(h.llm.cancelledRequests).hasSize(1)
+        assertThat(h.turnDao.turns.single().status).isEqualTo("GENERATION_TIMEOUT")
+        assertThat(h.turnDao.turns.single().responseText).contains("시간이 초과")
+    }
+
+    @Test fun `status line warns that generation is still running after the warning budget`() = runBlocking {
+        val h = createHarness(
+            budgets = TurnBudgets(generationWarnMs = 40L, generationTimeoutMs = 3_000L, turnTimeoutMs = 10_000L),
+        )
+        h.llm.delayMs = 700L
+        val turn = launch(Dispatchers.Default) { h.orchestrator.submitUtterance("카톡에서 문자를 보내줘") }
+        var warned = false
+        withTimeout(2_000L) {
+            while (!warned) {
+                warned = h.orchestrator.uiState.value.statusMessage.contains("생성 중")
+                if (!warned) delay(5L)
+            }
+        }
+        turn.join()
+        assertThat(warned).isTrue()
+        assertThat(h.orchestrator.uiState.value.turnState).isEqualTo(TurnState.IDLE)
+    }
+
+    @Test fun `tool execution exceeding the tool budget fails safely without hanging the turn`() = runBlocking {
+        val schema = ToolCatalogSchemas.schemaFor("task.create")!!
+        val hangingTool = object : Tool {
+            override val name: String = schema.toolName
+            override val description: String = schema.description
+            override val argsSchema: ToolArgsSchema = schema
+            override val baseRisk: RiskLevel = RiskLevel.R1_LOCAL_CREATE
+
+            override suspend fun resolve(args: JsonObject, ctx: TurnContext): ResolveOutcome =
+                ResolveOutcome.Ready(
+                    ActionProposal(
+                        call = ToolCall("c1", name, args),
+                        resolvedArgs = ResolvedArgs(values = emptyMap()),
+                        risk = baseRisk,
+                        humanSummary = name,
+                    ),
+                )
+
+            override suspend fun execute(proposal: ActionProposal, ctx: TurnContext): ToolResult = awaitCancellation()
+        }
+        val h = createHarness(
+            budgets = TurnBudgets(toolTimeoutMs = 120L),
+            customTools = mapOf("task.create" to hangingTool),
+        )
+        h.llm.responder = {
+            """{"type":"calls","calls":[{"id":"c1","tool":"task.create","args":{"title":"장보기"}}]}"""
+        }
+        val state = h.orchestrator.submitUtterance("장보기 할 일로 등록해")
+        assertThat(state.turnState).isEqualTo(TurnState.IDLE)
+        assertThat(state.lastAssistantText).contains("안전하게 중단")
+        assertThat(h.turnDao.turns.single().status).isEqualTo("EXEC_FAIL")
+    }
+
+    @Test fun `cancelling an in-flight turn records CANCELLED and returns to idle`() = runBlocking {
+        val h = createHarness(
+            budgets = TurnBudgets(generationWarnMs = 1_000L, generationTimeoutMs = 20_000L, turnTimeoutMs = 60_000L),
+        )
+        h.llm.neverCompletes = true
+        val turn = launch(Dispatchers.Default) { h.orchestrator.submitUtterance("카톡에서 문자를 보내줘") }
+        withTimeout(2_000L) {
+            while (h.orchestrator.uiState.value.turnState != TurnState.LLM_PLANNING) {
+                delay(5L)
+            }
+        }
+        turn.cancelAndJoin()
+        assertThat(h.orchestrator.uiState.value.turnState).isEqualTo(TurnState.IDLE)
+        assertThat(h.orchestrator.uiState.value.lastAssistantText).contains("그만뒀")
+        assertThat(h.turnDao.turns.single().status).isEqualTo("CANCELLED")
     }
 
     private fun stubTool(

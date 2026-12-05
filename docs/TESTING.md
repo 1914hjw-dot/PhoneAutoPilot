@@ -52,3 +52,12 @@
 - 모델 가중치가 없으면 테스트는 `Assume`으로 **스킵**된다(실패 아님). 스킵 후에는 반드시 원인을 기록한다.
 - 지표: 의도 정확도, 인자 정확도(기대 인자가 있는 83건), 무도구 케이스(35건) 불필요 도구 호출률, 파싱 실패율, 수리 복구 수, 평균 프롬프트 토큰/후보 도구 수.
 - 골든셋을 수정할 때: `LlmDecisionGoldenSetTest`가 데이터 정합성(중복 ID, 카탈로그에 없는 도구, 선언되지 않은 인자/enum 값, 완벽 결정 100% 채점)을 검증하므로 먼저 이 테스트를 통과시킨다.
+
+## 6. 턴 상한·취소·계측 (Phase 1, P12)
+- 호스트: `AgentOrchestratorTest`의 `FakeLlmEngine` 지연/무한대기 케이스가 (a) 생성 예산 초과 시 취소·`GENERATION_TIMEOUT` (b) 20초 경고 상태 문구 (c) 도구 예산 초과 시 안전 실패 (d) 사용자 취소 시 `CANCELLED` 복귀를 검증한다. `ChatViewModelTest`가 중복 제출 무시와 취소 후 IDLE 복귀를 검증한다.
+- 실기기: `AutoPilotDeviceSmokeTest.isolatedLlmAidlCancellationKeepsServiceHealthy` — AIDL 취소 후에도 `:llm`이 다음 요청을 정상 처리하는지 확인한다.
+- 수집 명령(실기기 1회 재현):
+  ```powershell
+  adb logcat -c; adb logcat -v time | Select-String "turn/|llm/generate|engine/state|kakao/"
+  ```
+- 판별: `llm/generate/start`만 있고 `end`가 45초간 없으면 생성 지연, `turn/stage LLM_PLANNING`에서 멈추면 `:llm` 대기, `engine/state Ready(…, CPU)`면 조용한 CPU 폴백, `kakao/step find:* hit=miss`가 반복되면 셀렉터 불일치다.

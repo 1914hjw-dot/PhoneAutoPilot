@@ -16,6 +16,12 @@ interface LlmEngine {
 
     suspend fun load(config: ModelConfig)
 
+    /**
+     * Generates one response. Cancelling the calling coroutine stops the remote inference (ADR-009).
+     *
+     * @throws LlmTimeoutException when the remote generation exceeded the client safety deadline.
+     * @throws LlmGenerationException when `:llm` reported a generation error.
+     */
     suspend fun generate(request: LlmRequest): LlmResponse
 
     fun stream(request: LlmRequest): Flow<String>
@@ -24,3 +30,14 @@ interface LlmEngine {
 
     suspend fun benchmark(config: ModelConfig): ModelBenchmarkResult
 }
+
+/** Raised when the `:llm` process reports that generation could not be completed. */
+class LlmGenerationException(
+    message: String,
+    cause: Throwable? = null,
+) : Exception(message, cause)
+
+/** Raised when the client-side safety deadline for a single remote generation expired. */
+class LlmTimeoutException(
+    message: String,
+) : Exception(message)
