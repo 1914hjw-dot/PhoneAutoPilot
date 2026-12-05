@@ -1,5 +1,6 @@
 package com.phoneautopilot.core.prompt
 
+import com.phoneautopilot.core.model.ToolArgsSchema
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -22,18 +23,39 @@ data class BuiltPrompt(
     val estimatedTokens: Int,
 )
 
+/** Joins prompt-example JSON chunks that are wrapped only to satisfy the line-length rule. */
+private fun jsonOf(vararg chunks: String): String = chunks.joinToString("")
+
+/**
+ * One few-shot pair: a Korean utterance and the exact planner JSON expected for it.
+ *
+ * [usedTools] lists every tool the expected output calls (empty for tool-free examples) so
+ * examples can be dropped when the current turn only renders a subset of the catalog.
+ */
+internal data class FewShotExample(
+    val utterance: String,
+    val output: String,
+    val usedTools: Set<String> = emptySet(),
+)
+
 /**
  * Builds structured planning prompts and isolated tool-less summarization prompts (§10.3).
  */
 class PromptBuilder
 @Inject
 constructor() {
+    /**
+     * Builds the planning prompt. [tools] is the candidate subset rendered into the prompt;
+     * it defaults to the whole catalog so existing callers keep the previous behaviour.
+     */
     fun buildPlanningPrompt(
         userUtterance: String,
         now: ZonedDateTime,
         relevantMemories: List<Pair<String, String>> = emptyList(),
         recentTurns: List<HistoryTurnSnippet> = emptyList(),
+        tools: List<ToolArgsSchema> = ToolCatalogSchemas.all,
     ): BuiltPrompt {
+        val candidates = tools.ifEmpty { ToolCatalogSchemas.all }
         val coreHeader =
             buildString {
                 appendLine("당신은 온디바이스 안드로이드 AI 어시스턴트 '오토파일럿(호출어: 쿼츠)'의 플래너입니다.")
@@ -46,12 +68,13 @@ constructor() {
                 appendLine("3. 날짜/시간을 직접 계산하지 말고 사용자가 말한 한국어 표현 원문 그대로 *_expr 인자에 넣으세요.")
                 appendLine("4. 정보가 부족하거나 모호하면 추측하지 말고 clarify를 출력하세요.")
                 appendLine("5. 현재 시각: ${now.format(PROMPT_TIME_FORMAT)}")
+                appendLine("6. 아래 도구 목록에 없는 기능은 실행하지 말고 respond로 안내하세요. 억지로 도구를 부르지 마세요.")
                 appendLine()
                 appendLine("도구 목록 (*은 필수):")
-                append(ToolCatalogSchemas.renderCompactToolCatalog())
+                append(ToolCatalogSchemas.renderToolCatalog(candidates))
                 appendLine()
                 appendLine("예시:")
-                append(FEW_SHOT_EXAMPLES)
+                append(renderFewShotExamples(candidates))
             }
 
         // Trim memories (max 5) and history (max 3) to respect 2,500 token budget
@@ -100,6 +123,22 @@ constructor() {
     }
 
     /**
+     * Renders the few-shot block for the given candidate tools. Examples that call a tool
+     * outside the subset are omitted together with their expected JSON, so the model never
+     * sees a call it is not allowed to make. Tool-free (respond/clarify) examples always stay.
+     */
+    internal fun renderFewShotExamples(tools: Collection<ToolArgsSchema>): String {
+        val available = tools.mapTo(HashSet()) { it.toolName }
+        return buildString {
+            for (example in FEW_SHOT_EXAMPLES) {
+                if (!available.containsAll(example.usedTools)) continue
+                appendLine("사용자: ${example.utterance}")
+                appendLine("출력: ${example.output}")
+            }
+        }
+    }
+
+    /**
      * Tool-less summarization prompt wrapping untrusted external text inside <untrusted_data>.
      */
     fun buildUntrustedSummaryPrompt(
@@ -140,40 +179,156 @@ constructor() {
         private val PROMPT_TIME_FORMAT: DateTimeFormatter =
             DateTimeFormatter.ofPattern("yyyy-MM-dd(E) HH:mm z", Locale.KOREAN)
 
-        private val FEW_SHOT_EXAMPLES =
-            """
-                사용자: 내일 오후 3시에 치과 예약 잡아줘
-                출력: {"type":"calls","calls":[{"id":"c1","tool":"calendar.create_event","args":{"title":"치과 예약","start_expr":"내일 오후 3시"}}]}
-                사용자: 이번 주 토요일 하루 종일 가족 여행 일정 넣어줘
-                출력: {"type":"calls","calls":[{"id":"c1","tool":"calendar.create_event","args":{"title":"가족 여행","start_expr":"이번 주 토요일","all_day":true}}]}
-                사용자: 매주 월요일 오전 9시 주간 회의 반복 일정 등록해줘
-                출력: {"type":"calls","calls":[{"id":"c1","tool":"calendar.create_event","args":{"title":"주간 회의","start_expr":"매주 월요일 오전 9시","recurrence_expr":"매주 월요일 오전 9시"}}]}
-                사용자: 이번 주 일정 보여줘
-                출력: {"type":"calls","calls":[{"id":"c1","tool":"calendar.query_events","args":{"range_expr":"이번 주"}}]}
-                사용자: 내일 회의 오후 4시로 옮겨줘
-                출력: {"type":"calls","calls":[{"id":"c1","tool":"calendar.update_event","args":{"target":{"keyword":"회의","time_expr":"내일"},"changes":{"start_expr":"내일 오후 4시"}}}]}
-                사용자: 내일 치과 일정 취소해줘
-                출력: {"type":"calls","calls":[{"id":"c1","tool":"calendar.delete_event","args":{"target":{"keyword":"치과","time_expr":"내일"}}}]}
-                사용자: 내일까지 세금계산서 발행 할 일 추가해줘
-                출력: {"type":"calls","calls":[{"id":"c1","tool":"task.create","args":{"title":"세금계산서 발행","due_expr":"내일"}}]}
-                사용자: 밀린 할 일 뭐 있어?
-                출력: {"type":"calls","calls":[{"id":"c1","tool":"task.query","args":{"filter":"overdue"}}]}
-                사용자: 보고서 작성 완료 처리해줘
-                출력: {"type":"calls","calls":[{"id":"c1","tool":"task.complete","args":{"target":"보고서 작성"}}]}
-                사용자: 내일 아침 7시 알람 맞춰줘
-                출력: {"type":"calls","calls":[{"id":"c1","tool":"alarm.set","args":{"time_expr":"내일 아침 7시"}}]}
-                사용자: 15분 타이머 켜줘
-                출력: {"type":"calls","calls":[{"id":"c1","tool":"timer.set","args":{"duration_expr":"15분"}}]}
-                사용자: 안 읽은 카톡 요약해줘
-                출력: {"type":"calls","calls":[{"id":"c1","tool":"kakao.read_unread","args":{"summarize":true}}]}
-                사용자: 엄마한테 오늘 좀 늦는다고 카톡 보내줘
-                출력: {"type":"calls","calls":[{"id":"c1","tool":"kakao.send_message","args":{"recipient":"엄마","message":"오늘 좀 늦어요","recipient_type":"friend"}}]}
-                사용자: 개발팀방에 내일 3시 회의 공지 답장해줘
-                출력: {"type":"calls","calls":[{"id":"c1","tool":"kakao.reply","args":{"room_or_person":"개발팀방","message":"내일 오후 3시에 회의 있습니다."}}]}
-                사용자: 내일 3시 회의 잡고 팀방에 공유해줘
-                출력: {"type":"calls","calls":[{"id":"c1","tool":"calendar.create_event","args":{"title":"회의","start_expr":"내일 3시"}},{"id":"c2","tool":"kakao.send_message","args":{"recipient":"팀방","message":"내일 오후 3시 '회의' 일정이 등록되었습니다.","recipient_type":"room"},"dependsOn":["c1"]}]}
-                사용자: 민수한테 연락해줘
-                출력: {"type":"clarify","question":"민수님께 어떤 메시지를 보낼까요?","options":[]}
-            """.trimIndent() + "\n"
+        /**
+         * Positive examples (tool call expected) followed by tool-free negative examples that
+         * teach "no tool needed" and "ambiguous -> clarify" (Hammer irrelevance sensitivity).
+         *
+         * 예시 JSON은 프롬프트에 그대로 복사되므로 렌더링 결과는 한 줄이어야 하고, 소스에서는
+         * 줄 길이 규칙을 지키기 위해 [jsonOf] 청크로만 나눠 둔다.
+         */
+        internal val FEW_SHOT_EXAMPLES: List<FewShotExample> =
+            listOf(
+                FewShotExample(
+                    "내일 오후 3시에 치과 예약 잡아줘",
+                    jsonOf(
+                        """{"type":"calls","calls":[{"id":"c1","tool":"calendar.create_event","args":{"title":"치과 예약",""",
+                        """"start_expr":"내일 오후 3시"}}]}""",
+                    ),
+                    setOf("calendar.create_event"),
+                ),
+                FewShotExample(
+                    "이번 주 토요일 하루 종일 가족 여행 일정 넣어줘",
+                    jsonOf(
+                        """{"type":"calls","calls":[{"id":"c1","tool":"calendar.create_event","args":{"title":"가족 여행",""",
+                        """"start_expr":"이번 주 토요일","all_day":true}}]}""",
+                    ),
+                    setOf("calendar.create_event"),
+                ),
+                FewShotExample(
+                    "매주 월요일 오전 9시 주간 회의 반복 일정 등록해줘",
+                    jsonOf(
+                        """{"type":"calls","calls":[{"id":"c1","tool":"calendar.create_event","args":{"title":"주간 회의",""",
+                        """"start_expr":"매주 월요일 오전 9시","recurrence_expr":"매주 월요일 오전 9시"}}]}""",
+                    ),
+                    setOf("calendar.create_event"),
+                ),
+                FewShotExample(
+                    "이번 주 일정 보여줘",
+                    """{"type":"calls","calls":[{"id":"c1","tool":"calendar.query_events","args":{"range_expr":"이번 주"}}]}""",
+                    setOf("calendar.query_events"),
+                ),
+                FewShotExample(
+                    "내일 회의 오후 4시로 옮겨줘",
+                    jsonOf(
+                        """{"type":"calls","calls":[{"id":"c1","tool":"calendar.update_event","args":{"target":{"keyword":"회의",""",
+                        """"time_expr":"내일"},"changes":{"start_expr":"내일 오후 4시"}}}]}""",
+                    ),
+                    setOf("calendar.update_event"),
+                ),
+                FewShotExample(
+                    "내일 치과 일정 취소해줘",
+                    jsonOf(
+                        """{"type":"calls","calls":[{"id":"c1","tool":"calendar.delete_event","args":{"target":{"keyword":"치과",""",
+                        """"time_expr":"내일"}}}]}""",
+                    ),
+                    setOf("calendar.delete_event"),
+                ),
+                FewShotExample(
+                    "내일까지 세금계산서 발행 할 일 추가해줘",
+                    """{"type":"calls","calls":[{"id":"c1","tool":"task.create","args":{"title":"세금계산서 발행","due_expr":"내일"}}]}""",
+                    setOf("task.create"),
+                ),
+                FewShotExample(
+                    "밀린 할 일 뭐 있어?",
+                    """{"type":"calls","calls":[{"id":"c1","tool":"task.query","args":{"filter":"overdue"}}]}""",
+                    setOf("task.query"),
+                ),
+                FewShotExample(
+                    "보고서 작성 완료 처리해줘",
+                    """{"type":"calls","calls":[{"id":"c1","tool":"task.complete","args":{"target":"보고서 작성"}}]}""",
+                    setOf("task.complete"),
+                ),
+                FewShotExample(
+                    "내일 아침 7시 알람 맞춰줘",
+                    """{"type":"calls","calls":[{"id":"c1","tool":"alarm.set","args":{"time_expr":"내일 아침 7시"}}]}""",
+                    setOf("alarm.set"),
+                ),
+                FewShotExample(
+                    "15분 타이머 켜줘",
+                    """{"type":"calls","calls":[{"id":"c1","tool":"timer.set","args":{"duration_expr":"15분"}}]}""",
+                    setOf("timer.set"),
+                ),
+                FewShotExample(
+                    "안 읽은 카톡 요약해줘",
+                    """{"type":"calls","calls":[{"id":"c1","tool":"kakao.read_unread","args":{"summarize":true}}]}""",
+                    setOf("kakao.read_unread"),
+                ),
+                FewShotExample(
+                    "엄마한테 오늘 좀 늦는다고 카톡 보내줘",
+                    jsonOf(
+                        jsonOf(
+                            """{"type":"calls","calls":[{"id":"c1","tool":"kakao.send_message","args":{"recipient":"엄마",""",
+                            """"message":"오늘 좀 늦어요",""",
+                        ),
+                        """"recipient_type":"friend"}}]}""",
+                    ),
+                    setOf("kakao.send_message"),
+                ),
+                FewShotExample(
+                    "개발팀방에 내일 3시 회의 공지 답장해줘",
+                    jsonOf(
+                        """{"type":"calls","calls":[{"id":"c1","tool":"kakao.reply","args":{"room_or_person":"개발팀방",""",
+                        """"message":"내일 오후 3시에 회의 있습니다."}}]}""",
+                    ),
+                    setOf("kakao.reply"),
+                ),
+                FewShotExample(
+                    "내일 3시 회의 잡고 팀방에 공유해줘",
+                    jsonOf(
+                        """{"type":"calls","calls":[{"id":"c1","tool":"calendar.create_event","args":{"title":"회의",""",
+                        """"start_expr":"내일 3시"}},{"id":"c2","tool":"kakao.send_message","args":{"recipient":"팀방",""",
+                        """"message":"내일 오후 3시 '회의' 일정이 등록되었습니다.","recipient_type":"room"},"dependsOn":["c1"]}]}""",
+                    ),
+                    setOf("calendar.create_event", "kakao.send_message"),
+                ),
+                FewShotExample(
+                    "민수한테 연락해줘",
+                    """{"type":"clarify","question":"민수님께 어떤 메시지를 보낼까요?","options":[]}""",
+                ),
+                FewShotExample(
+                    "내일 3시 회의 잡아줘",
+                    """{"type":"calls","calls":[{"id":"c1","tool":"calendar.create_event","args":{"title":"회의","start_expr":"내일 3시"}}]}""",
+                    setOf("calendar.create_event"),
+                ),
+                FewShotExample(
+                    "김 대리 생일 기억해둬",
+                    """{"type":"calls","calls":[{"id":"c1","tool":"memory.remember","args":{"key":"김 대리 생일","value":"3월 12일"}}]}""",
+                    setOf("memory.remember"),
+                ),
+                // --- Tool-free / ambiguous examples (Hammer irrelevance sensitivity) ---
+                FewShotExample(
+                    "오늘 서울 날씨 어때?",
+                    """{"type":"respond","text":"지금은 날씨를 확인할 수 없어요. 지원하는 기능이 아니에요."}""",
+                ),
+                FewShotExample(
+                    "그거 취소해줘",
+                    """{"type":"clarify","question":"어떤 항목을 취소할까요? 일정인지 할 일인지 알려주세요.","options":[]}""",
+                ),
+                FewShotExample(
+                    "회의 준비 좀 챙겨줘",
+                    jsonOf(
+                        """{"type":"clarify","question":"회의 준비를 무엇으로 도와드릴까요? 일정 등록, 할 일 추가, 알람 중에서 골라주세요.","options":["일정 등록","할 일 추가",""",
+                        """"알람 설정"]}""",
+                    ),
+                ),
+                FewShotExample(
+                    "너 뭐 할 수 있어?",
+                    """{"type":"respond","text":"일정·할 일·알람·타이머를 관리하고, 카카오톡 메시지를 확인하거나 보낼 수 있어요."}""",
+                ),
+                FewShotExample(
+                    "지난달 매출 정리해줘",
+                    """{"type":"respond","text":"매출 정리 기능은 아직 없어요. 지원하지 않는 작업이에요."}""",
+                ),
+            )
     }
 }

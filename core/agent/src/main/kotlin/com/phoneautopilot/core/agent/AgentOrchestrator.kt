@@ -40,6 +40,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
+import timber.log.Timber
 import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -105,6 +106,7 @@ class AgentOrchestrator @Inject constructor(
     private val settingsRepository: SettingsRepository,
     private val deviceStateProvider: DeviceStateProvider,
     private val conversationTurnDao: ConversationTurnDao,
+    private val toolSelector: ToolSelector,
     private val clock: AppClock,
 ) {
     private val json = Json { ignoreUnknownKeys = true }
@@ -261,7 +263,17 @@ class AgentOrchestrator @Inject constructor(
         val history = conversationTurnDao.getRecent(3).reversed().map {
             HistoryTurnSnippet(userText = it.inputText, assistantText = it.responseText)
         }
-        val built = promptBuilder.buildPlanningPrompt(text, clock.nowZoned(), memories, history)
+        // 결정적 카테고리 선택으로 프롬프트에 넣을 도구 부분집합을 정한다(불확실하면 전체 카탈로그).
+        val selection = toolSelector.select(text)
+        Timber.d(
+            "tool selection: categories=%s tools=%d/%d uncertain=%s padded=%s",
+            selection.categories.joinToString(",") { it.name },
+            selection.tools.size,
+            ToolCatalogSchemas.all.size,
+            selection.uncertain,
+            selection.padded,
+        )
+        val built = promptBuilder.buildPlanningPrompt(text, clock.nowZoned(), memories, history, selection.tools)
         val rawResponse = llmEngine.generate(
             LlmRequest(
                 requestId = ctx.turnId,
@@ -273,12 +285,18 @@ class AgentOrchestrator @Inject constructor(
 
         var parsed = llmDecisionParser.parseAndValidate(rawResponse.text)
         if (parsed is LlmParseResult.Invalid) {
+            // 모델이 이번 턴에 렌더링되지 않은 도구를 골랐다면 전체 카탈로그로 한 번 더 기회를 준다.
+            val retryBase = if (parsed.errors.any { it.contains(LlmDecisionParser.UNKNOWN_TOOL_PREFIX) }) {
+                promptBuilder.buildPlanningPrompt(text, clock.nowZoned(), memories, history)
+            } else {
+                built
+            }
             val repairPrompt = llmDecisionParser.buildRepairPrompt(parsed.cleanedInput, parsed.errors)
             val retryResponse = llmEngine.generate(
                 LlmRequest(
                     requestId = "${ctx.turnId}-repair",
-                    systemPrompt = built.systemPrompt,
-                    userPrompt = "${built.userPrompt}\n\n$repairPrompt",
+                    systemPrompt = retryBase.systemPrompt,
+                    userPrompt = "${retryBase.userPrompt}\n\n$repairPrompt",
                     allowTools = true,
                 ),
             )

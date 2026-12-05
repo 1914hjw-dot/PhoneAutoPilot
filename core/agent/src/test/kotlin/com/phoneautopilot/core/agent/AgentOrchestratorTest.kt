@@ -31,6 +31,7 @@ import com.phoneautopilot.core.nlu.FastPathRouter
 import com.phoneautopilot.core.nlu.KoreanNameMatcher
 import com.phoneautopilot.core.policy.BlocklistRegistry
 import com.phoneautopilot.core.policy.DefaultPolicyEngine
+import com.phoneautopilot.core.prompt.KoreanEnumNormalizer
 import com.phoneautopilot.core.prompt.LlmDecisionParser
 import com.phoneautopilot.core.prompt.PromptBuilder
 import com.phoneautopilot.core.prompt.ToolCatalogSchemas
@@ -176,7 +177,7 @@ class AgentOrchestratorTest {
             fastPathRouter = FastPathRouter(),
             promptBuilder = PromptBuilder(),
             llmEngine = llm,
-            llmDecisionParser = LlmDecisionParser(),
+            llmDecisionParser = LlmDecisionParser(KoreanEnumNormalizer()),
             confirmReplyClassifier = ConfirmReplyClassifier(),
             toolRegistry = registry,
             policyEngine = DefaultPolicyEngine(BlocklistRegistry()),
@@ -186,6 +187,7 @@ class AgentOrchestratorTest {
             settingsRepository = settings,
             deviceStateProvider = deviceState,
             conversationTurnDao = turnDao,
+            toolSelector = ToolSelector(),
             clock = clock,
         )
         return Harness(orchestrator, settings, llm, deviceState, clock, auditDao, turnDao, memoryDao, tools)

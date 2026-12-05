@@ -14,12 +14,15 @@ sealed interface LlmParseResult {
 }
 
 /**
- * Strips fences/noise from raw model output, deserializes [LlmDecision], validates schemas,
- * and constructs repair feedback for 1-shot retry.
+ * Strips fences/noise from raw model output, deserializes [LlmDecision], normalizes Korean enum
+ * surface forms onto canonical schema values, validates schemas, and constructs repair feedback
+ * for 1-shot retry.
  */
 class LlmDecisionParser
 @Inject
-constructor() {
+constructor(
+    private val enumNormalizer: KoreanEnumNormalizer,
+) {
     private val json =
         Json {
             ignoreUnknownKeys = true
@@ -36,7 +39,7 @@ constructor() {
             )
         }
 
-        val decision =
+        val decoded =
             try {
                 json.decodeFromString(LlmDecision.serializer(), cleaned)
             } catch (e: Exception) {
@@ -45,6 +48,8 @@ constructor() {
                     cleanedInput = cleaned,
                 )
             }
+        // Enum 정규화기는 스키마 검증 앞단에서 동작해 한국어 enum 값을 복구 재요청 없이 통과시킨다.
+        val decision = enumNormalizer.normalize(decoded)
 
         val errors = validateDecision(decision)
         return if (errors.isEmpty()) {
@@ -81,7 +86,7 @@ constructor() {
                     seenIds += call.id
                     val schema = ToolCatalogSchemas.schemaFor(call.tool)
                     if (schema == null) {
-                        errors += "알 수 없는 도구 '${call.tool}'"
+                        errors += "$UNKNOWN_TOOL_PREFIX '${call.tool}'"
                     } else {
                         errors += schema.validate(call.args).map { "${call.tool}: $it" }
                     }
@@ -104,6 +109,14 @@ constructor() {
             }
         }
         return errors
+    }
+
+    companion object {
+        /**
+         * Prefix of the validation error raised when the model names a tool that is not in
+         * [ToolCatalogSchemas]. Callers use it to retry with the full tool catalog.
+         */
+        const val UNKNOWN_TOOL_PREFIX = "알 수 없는 도구"
     }
 
     internal fun extractJsonObject(raw: String): String? {

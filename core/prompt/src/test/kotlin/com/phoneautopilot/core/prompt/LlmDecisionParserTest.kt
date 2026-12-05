@@ -10,7 +10,7 @@ import java.time.ZonedDateTime
 
 class LlmDecisionParserTest {
 
-    private val parser = LlmDecisionParser()
+    private val parser = LlmDecisionParser(KoreanEnumNormalizer())
     private val promptBuilder = PromptBuilder()
 
     @Test fun `parses valid calls clarify and respond including markdown fences`() {

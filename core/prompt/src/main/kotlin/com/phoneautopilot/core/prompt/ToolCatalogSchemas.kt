@@ -223,9 +223,27 @@ object ToolCatalogSchemas {
 
     fun schemaFor(toolName: String): ToolArgsSchema? = byName[toolName]
 
-    fun renderCompactToolCatalog(): String =
+    /**
+     * Renders the full catalog. Kept for callers that intentionally need every tool
+     * (repair prompts, diagnostics) and for backward compatibility.
+     */
+    fun renderCompactToolCatalog(): String = renderToolCatalog(all)
+
+    /**
+     * Renders only the given tool subset so the planning prompt grows with the tools a
+     * turn actually needs instead of the whole catalog (TinyAgent/ToolRAG idea, no training).
+     * Order follows [all] so the output stays deterministic regardless of input order.
+     */
+    fun renderToolCatalog(tools: Collection<ToolArgsSchema>): String {
+        val wanted = tools.mapTo(HashSet()) { it.toolName }
+        return renderToolCatalogByName(wanted)
+    }
+
+    /** Renders the tools whose names are in [names], in catalog order. */
+    fun renderToolCatalogByName(names: Collection<String>): String =
         buildString {
             for (schema in all) {
+                if (schema.toolName !in names) continue
                 append("- ${schema.toolName}: ${schema.description} 인자: ")
                 append(
                     schema.args.joinToString(", ") { arg ->
@@ -237,4 +255,7 @@ object ToolCatalogSchemas {
                 append('\n')
             }
         }
+
+    /** Every tool name the catalog knows, in render order. */
+    fun toolNames(): List<String> = all.map { it.toolName }
 }
