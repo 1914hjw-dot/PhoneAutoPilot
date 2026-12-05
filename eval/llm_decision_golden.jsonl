@@ -1,0 +1,350 @@
+{"id":"llm-001","category":"calendar","utterance":"오늘 오전 9시 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{"start_expr":"오늘 오전 9시"},"source":"nlu_golden"}
+{"id":"llm-002","category":"calendar","utterance":"오늘 오후 3시 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-003","category":"calendar","utterance":"오늘 저녁 7시 반 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-004","category":"calendar","utterance":"오늘 15:00 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-005","category":"calendar","utterance":"오늘 아침 8시 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-006","category":"calendar","utterance":"내일 오전 9시 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-007","category":"calendar","utterance":"내일 오후 3시 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-008","category":"calendar","utterance":"내일 저녁 7시 반 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-009","category":"calendar","utterance":"내일 15:00 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{"start_expr":"내일 15:00"},"source":"nlu_golden"}
+{"id":"llm-010","category":"calendar","utterance":"내일 아침 8시 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-011","category":"calendar","utterance":"모레 오전 9시 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-012","category":"calendar","utterance":"모레 오후 3시 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-013","category":"calendar","utterance":"모레 저녁 7시 반 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-014","category":"calendar","utterance":"모레 15:00 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-015","category":"calendar","utterance":"모레 아침 8시 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-016","category":"calendar","utterance":"이번 주 금요일 오전 9시 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-017","category":"calendar","utterance":"이번 주 금요일 오후 3시 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-018","category":"calendar","utterance":"이번 주 금요일 저녁 7시 반 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-019","category":"calendar","utterance":"이번 주 금요일 15:00 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-020","category":"calendar","utterance":"이번 주 금요일 아침 8시 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-021","category":"calendar","utterance":"다음 주 화요일 오전 9시 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-022","category":"calendar","utterance":"다음 주 화요일 오후 3시 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-023","category":"calendar","utterance":"다음 주 화요일 저녁 7시 반 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-024","category":"calendar","utterance":"다음 주 화요일 15:00 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-025","category":"calendar","utterance":"다음 주 화요일 아침 8시 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-026","category":"calendar","utterance":"12월 3일 오전 9시 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-027","category":"calendar","utterance":"12월 3일 오후 3시 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-028","category":"calendar","utterance":"12월 3일 저녁 7시 반 팀 회의 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-029","category":"calendar","utterance":"12월 3일 15:00 치과 예약 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-030","category":"calendar","utterance":"12월 3일 아침 8시 점심 약속 일정 잡아줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-031","category":"calendar","utterance":"오늘 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-032","category":"calendar","utterance":"내일 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-033","category":"calendar","utterance":"모레 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-034","category":"calendar","utterance":"이번 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{"range_expr":"이번 주"},"source":"nlu_golden"}
+{"id":"llm-035","category":"calendar","utterance":"다음 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{"range_expr":"다음 주"},"source":"nlu_golden"}
+{"id":"llm-036","category":"calendar","utterance":"이번 달 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-037","category":"calendar","utterance":"오늘 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-038","category":"calendar","utterance":"내일 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-039","category":"calendar","utterance":"모레 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-040","category":"calendar","utterance":"이번 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{"range_expr":"이번 주"},"source":"nlu_golden"}
+{"id":"llm-041","category":"calendar","utterance":"다음 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{"range_expr":"다음 주"},"source":"nlu_golden"}
+{"id":"llm-042","category":"calendar","utterance":"이번 달 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-043","category":"calendar","utterance":"오늘 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-044","category":"calendar","utterance":"내일 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-045","category":"calendar","utterance":"모레 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-046","category":"calendar","utterance":"이번 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{"range_expr":"이번 주"},"source":"nlu_golden"}
+{"id":"llm-047","category":"calendar","utterance":"다음 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{"range_expr":"다음 주"},"source":"nlu_golden"}
+{"id":"llm-048","category":"calendar","utterance":"이번 달 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-049","category":"calendar","utterance":"오늘 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-050","category":"calendar","utterance":"내일 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-051","category":"calendar","utterance":"모레 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-052","category":"calendar","utterance":"이번 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{"range_expr":"이번 주"},"source":"nlu_golden"}
+{"id":"llm-053","category":"calendar","utterance":"다음 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{"range_expr":"다음 주"},"source":"nlu_golden"}
+{"id":"llm-054","category":"calendar","utterance":"이번 달 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-055","category":"calendar","utterance":"오늘 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-056","category":"calendar","utterance":"내일 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-057","category":"calendar","utterance":"모레 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-058","category":"calendar","utterance":"이번 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{"range_expr":"이번 주"},"source":"nlu_golden"}
+{"id":"llm-059","category":"calendar","utterance":"다음 주 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{"range_expr":"다음 주"},"source":"nlu_golden"}
+{"id":"llm-060","category":"calendar","utterance":"이번 달 일정 알려줘","expectedType":"calls","expectedTool":"calendar.query_events","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-061","category":"calendar","utterance":"내일 회의 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{"target":{"keyword":"회의"}},"source":"nlu_golden"}
+{"id":"llm-062","category":"calendar","utterance":"내일 치과 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{"target":{"keyword":"치과"}},"source":"nlu_golden"}
+{"id":"llm-063","category":"calendar","utterance":"내일 점심 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-064","category":"calendar","utterance":"내일 면접 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-065","category":"calendar","utterance":"내일 미팅 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-066","category":"calendar","utterance":"내일 회의 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{"target":{"keyword":"회의"}},"source":"nlu_golden"}
+{"id":"llm-067","category":"calendar","utterance":"내일 치과 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{"target":{"keyword":"치과"}},"source":"nlu_golden"}
+{"id":"llm-068","category":"calendar","utterance":"내일 점심 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-069","category":"calendar","utterance":"내일 면접 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-070","category":"calendar","utterance":"내일 미팅 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-071","category":"calendar","utterance":"내일 회의 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{"target":{"keyword":"회의"}},"source":"nlu_golden"}
+{"id":"llm-072","category":"calendar","utterance":"내일 치과 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{"target":{"keyword":"치과"}},"source":"nlu_golden"}
+{"id":"llm-073","category":"calendar","utterance":"내일 점심 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-074","category":"calendar","utterance":"내일 면접 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-075","category":"calendar","utterance":"내일 미팅 일정 취소해줘","expectedType":"calls","expectedTool":"calendar.delete_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-076","category":"calendar","utterance":"오늘 오전 9시 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-077","category":"calendar","utterance":"내일 오후 3시 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-078","category":"calendar","utterance":"모레 저녁 7시 반 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-079","category":"calendar","utterance":"이번 주 금요일 15:00 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-080","category":"calendar","utterance":"다음 주 화요일 아침 8시 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-081","category":"calendar","utterance":"12월 3일 오전 9시 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-082","category":"calendar","utterance":"오늘 오후 3시 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-083","category":"calendar","utterance":"내일 저녁 7시 반 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-084","category":"calendar","utterance":"모레 15:00 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-085","category":"calendar","utterance":"이번 주 금요일 아침 8시 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-086","category":"calendar","utterance":"다음 주 화요일 오전 9시 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-087","category":"calendar","utterance":"12월 3일 오후 3시 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-088","category":"calendar","utterance":"오늘 저녁 7시 반 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-089","category":"calendar","utterance":"내일 15:00 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-090","category":"calendar","utterance":"모레 아침 8시 병원 방문 일정 등록해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-091","category":"task","utterance":"할 일에 우유 사기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{"title":"우유 사기"},"source":"nlu_golden"}
+{"id":"llm-092","category":"task","utterance":"오늘 까지 할 일에 보고서 제출 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-093","category":"task","utterance":"내일 까지 할 일에 택배 부치기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-094","category":"task","utterance":"모레 까지 할 일에 세금계산서 발행 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-095","category":"task","utterance":"할 일에 운동하기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{"title":"운동하기"},"source":"nlu_golden"}
+{"id":"llm-096","category":"task","utterance":"오늘 까지 할 일에 책 반납 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-097","category":"task","utterance":"내일 까지 할 일에 이메일 답장 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-098","category":"task","utterance":"모레 까지 할 일에 약 먹기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-099","category":"task","utterance":"할 일에 청소하기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-100","category":"task","utterance":"오늘 까지 할 일에 영수증 정리 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-101","category":"task","utterance":"내일 까지 할 일에 우유 사기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-102","category":"task","utterance":"모레 까지 할 일에 보고서 제출 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-103","category":"task","utterance":"할 일에 택배 부치기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-104","category":"task","utterance":"오늘 까지 할 일에 세금계산서 발행 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-105","category":"task","utterance":"내일 까지 할 일에 운동하기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-106","category":"task","utterance":"모레 까지 할 일에 책 반납 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-107","category":"task","utterance":"할 일에 이메일 답장 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-108","category":"task","utterance":"오늘 까지 할 일에 약 먹기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-109","category":"task","utterance":"내일 까지 할 일에 청소하기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-110","category":"task","utterance":"모레 까지 할 일에 영수증 정리 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-111","category":"task","utterance":"할 일에 우유 사기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{"title":"우유 사기"},"source":"nlu_golden"}
+{"id":"llm-112","category":"task","utterance":"오늘 까지 할 일에 보고서 제출 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-113","category":"task","utterance":"내일 까지 할 일에 택배 부치기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-114","category":"task","utterance":"모레 까지 할 일에 세금계산서 발행 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-115","category":"task","utterance":"할 일에 운동하기 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{"title":"운동하기"},"source":"nlu_golden"}
+{"id":"llm-116","category":"task","utterance":"오늘 할 일 뭐야?","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"today"},"source":"nlu_golden"}
+{"id":"llm-117","category":"task","utterance":"밀린 할 일 보여줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"overdue"},"source":"nlu_golden"}
+{"id":"llm-118","category":"task","utterance":"전체 할 일 목록 알려줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"all"},"source":"nlu_golden"}
+{"id":"llm-119","category":"task","utterance":"오늘 할 일 뭐야?","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"today"},"source":"nlu_golden"}
+{"id":"llm-120","category":"task","utterance":"밀린 할 일 보여줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"overdue"},"source":"nlu_golden"}
+{"id":"llm-121","category":"task","utterance":"전체 할 일 목록 알려줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"all"},"source":"nlu_golden"}
+{"id":"llm-122","category":"task","utterance":"오늘 할 일 뭐야?","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"today"},"source":"nlu_golden"}
+{"id":"llm-123","category":"task","utterance":"밀린 할 일 보여줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"overdue"},"source":"nlu_golden"}
+{"id":"llm-124","category":"task","utterance":"전체 할 일 목록 알려줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"all"},"source":"nlu_golden"}
+{"id":"llm-125","category":"task","utterance":"오늘 할 일 뭐야?","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"today"},"source":"nlu_golden"}
+{"id":"llm-126","category":"task","utterance":"밀린 할 일 보여줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"overdue"},"source":"nlu_golden"}
+{"id":"llm-127","category":"task","utterance":"전체 할 일 목록 알려줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"all"},"source":"nlu_golden"}
+{"id":"llm-128","category":"task","utterance":"오늘 할 일 뭐야?","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"today"},"source":"nlu_golden"}
+{"id":"llm-129","category":"task","utterance":"밀린 할 일 보여줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"overdue"},"source":"nlu_golden"}
+{"id":"llm-130","category":"task","utterance":"전체 할 일 목록 알려줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"all"},"source":"nlu_golden"}
+{"id":"llm-131","category":"task","utterance":"오늘 할 일 뭐야?","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"today"},"source":"nlu_golden"}
+{"id":"llm-132","category":"task","utterance":"밀린 할 일 보여줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"overdue"},"source":"nlu_golden"}
+{"id":"llm-133","category":"task","utterance":"전체 할 일 목록 알려줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"all"},"source":"nlu_golden"}
+{"id":"llm-134","category":"task","utterance":"오늘 할 일 뭐야?","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"today"},"source":"nlu_golden"}
+{"id":"llm-135","category":"task","utterance":"밀린 할 일 보여줘","expectedType":"calls","expectedTool":"task.query","expectedArgs":{"filter":"overdue"},"source":"nlu_golden"}
+{"id":"llm-136","category":"task","utterance":"우유 사기 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{"target":"우유 사기"},"source":"nlu_golden"}
+{"id":"llm-137","category":"task","utterance":"보고서 제출 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-138","category":"task","utterance":"택배 부치기 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-139","category":"task","utterance":"세금계산서 발행 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-140","category":"task","utterance":"운동하기 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-141","category":"task","utterance":"책 반납 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-142","category":"task","utterance":"이메일 답장 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-143","category":"task","utterance":"약 먹기 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-144","category":"task","utterance":"청소하기 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-145","category":"task","utterance":"영수증 정리 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-146","category":"task","utterance":"우유 사기 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{"target":"우유 사기"},"source":"nlu_golden"}
+{"id":"llm-147","category":"task","utterance":"보고서 제출 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-148","category":"task","utterance":"택배 부치기 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-149","category":"task","utterance":"세금계산서 발행 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-150","category":"task","utterance":"운동하기 할 일 완료 처리해줘","expectedType":"calls","expectedTool":"task.complete","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-151","category":"alarm","utterance":"내일 아침 7시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{"time_expr":"내일 아침 7시"},"source":"nlu_golden"}
+{"id":"llm-152","category":"alarm","utterance":"오전 6시 반 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-153","category":"alarm","utterance":"내일 8시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-154","category":"alarm","utterance":"오후 2시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{"time_expr":"오후 2시"},"source":"nlu_golden"}
+{"id":"llm-155","category":"alarm","utterance":"새벽 5시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-156","category":"alarm","utterance":"내일 아침 7시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{"time_expr":"내일 아침 7시"},"source":"nlu_golden"}
+{"id":"llm-157","category":"alarm","utterance":"오전 6시 반 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-158","category":"alarm","utterance":"내일 8시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-159","category":"alarm","utterance":"오후 2시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{"time_expr":"오후 2시"},"source":"nlu_golden"}
+{"id":"llm-160","category":"alarm","utterance":"새벽 5시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-161","category":"alarm","utterance":"내일 아침 7시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{"time_expr":"내일 아침 7시"},"source":"nlu_golden"}
+{"id":"llm-162","category":"alarm","utterance":"오전 6시 반 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-163","category":"alarm","utterance":"내일 8시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-164","category":"alarm","utterance":"오후 2시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{"time_expr":"오후 2시"},"source":"nlu_golden"}
+{"id":"llm-165","category":"alarm","utterance":"새벽 5시 알람 맞춰줘","expectedType":"calls","expectedTool":"alarm.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-166","category":"timer","utterance":"3분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-167","category":"timer","utterance":"5분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-168","category":"timer","utterance":"10분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-169","category":"timer","utterance":"15분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{"duration_expr":"15분"},"source":"nlu_golden"}
+{"id":"llm-170","category":"timer","utterance":"30분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-171","category":"timer","utterance":"3분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-172","category":"timer","utterance":"5분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-173","category":"timer","utterance":"10분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-174","category":"timer","utterance":"15분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{"duration_expr":"15분"},"source":"nlu_golden"}
+{"id":"llm-175","category":"timer","utterance":"30분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-176","category":"timer","utterance":"3분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-177","category":"timer","utterance":"5분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-178","category":"timer","utterance":"10분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-179","category":"timer","utterance":"15분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{"duration_expr":"15분"},"source":"nlu_golden"}
+{"id":"llm-180","category":"timer","utterance":"30분 타이머 맞춰줘","expectedType":"calls","expectedTool":"timer.set","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-181","category":"kakao","utterance":"엄마한테 '오늘 좀 늦어요' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{"recipient":"엄마","message":"오늘 좀 늦어요","recipient_type":"friend"},"source":"nlu_golden"}
+{"id":"llm-182","category":"kakao","utterance":"아빠한테 '내일 뵙겠습니다' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-183","category":"kakao","utterance":"김민수한테 '회의 시작합니다' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-184","category":"kakao","utterance":"박민수한테 '자료 확인 부탁해요' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-185","category":"kakao","utterance":"개발팀방한테 '지금 출발해요' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{"recipient_type":"room"},"source":"nlu_golden"}
+{"id":"llm-186","category":"kakao","utterance":"가족방한테 '오늘 좀 늦어요' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{"recipient_type":"room"},"source":"nlu_golden"}
+{"id":"llm-187","category":"kakao","utterance":"엄마한테 '내일 뵙겠습니다' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-188","category":"kakao","utterance":"아빠한테 '회의 시작합니다' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-189","category":"kakao","utterance":"김민수한테 '자료 확인 부탁해요' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-190","category":"kakao","utterance":"박민수한테 '지금 출발해요' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-191","category":"kakao","utterance":"개발팀방한테 '오늘 좀 늦어요' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-192","category":"kakao","utterance":"가족방한테 '내일 뵙겠습니다' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-193","category":"kakao","utterance":"엄마한테 '회의 시작합니다' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-194","category":"kakao","utterance":"아빠한테 '자료 확인 부탁해요' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-195","category":"kakao","utterance":"김민수한테 '지금 출발해요' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-196","category":"kakao","utterance":"박민수한테 '오늘 좀 늦어요' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-197","category":"kakao","utterance":"개발팀방한테 '내일 뵙겠습니다' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-198","category":"kakao","utterance":"가족방한테 '회의 시작합니다' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-199","category":"kakao","utterance":"엄마한테 '자료 확인 부탁해요' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-200","category":"kakao","utterance":"아빠한테 '지금 출발해요' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-201","category":"kakao","utterance":"김민수한테 '오늘 좀 늦어요' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-202","category":"kakao","utterance":"박민수한테 '내일 뵙겠습니다' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-203","category":"kakao","utterance":"개발팀방한테 '회의 시작합니다' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-204","category":"kakao","utterance":"가족방한테 '자료 확인 부탁해요' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-205","category":"kakao","utterance":"엄마한테 '지금 출발해요' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-206","category":"kakao","utterance":"아빠한테 '오늘 좀 늦어요' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-207","category":"kakao","utterance":"김민수한테 '내일 뵙겠습니다' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-208","category":"kakao","utterance":"박민수한테 '회의 시작합니다' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-209","category":"kakao","utterance":"개발팀방한테 '자료 확인 부탁해요' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-210","category":"kakao","utterance":"가족방한테 '지금 출발해요' 카톡 보내줘","expectedType":"calls","expectedTool":"kakao.send_message","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-211","category":"kakao","utterance":"엄마에게 '오늘 좀 늦어요'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-212","category":"kakao","utterance":"아빠에게 '내일 뵙겠습니다'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-213","category":"kakao","utterance":"김민수에게 '회의 시작합니다'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{"room_or_person":"김민수","message":"회의 시작합니다"},"source":"nlu_golden"}
+{"id":"llm-214","category":"kakao","utterance":"박민수에게 '자료 확인 부탁해요'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-215","category":"kakao","utterance":"개발팀방에게 '지금 출발해요'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{"room_or_person":"개발팀방","message":"지금 출발해요"},"source":"nlu_golden"}
+{"id":"llm-216","category":"kakao","utterance":"가족방에게 '오늘 좀 늦어요'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-217","category":"kakao","utterance":"엄마에게 '내일 뵙겠습니다'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-218","category":"kakao","utterance":"아빠에게 '회의 시작합니다'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-219","category":"kakao","utterance":"김민수에게 '자료 확인 부탁해요'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-220","category":"kakao","utterance":"박민수에게 '지금 출발해요'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-221","category":"kakao","utterance":"개발팀방에게 '오늘 좀 늦어요'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-222","category":"kakao","utterance":"가족방에게 '내일 뵙겠습니다'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-223","category":"kakao","utterance":"엄마에게 '회의 시작합니다'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-224","category":"kakao","utterance":"아빠에게 '자료 확인 부탁해요'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-225","category":"kakao","utterance":"김민수에게 '지금 출발해요'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-226","category":"kakao","utterance":"박민수에게 '오늘 좀 늦어요'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-227","category":"kakao","utterance":"개발팀방에게 '내일 뵙겠습니다'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-228","category":"kakao","utterance":"가족방에게 '회의 시작합니다'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-229","category":"kakao","utterance":"엄마에게 '자료 확인 부탁해요'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-230","category":"kakao","utterance":"아빠에게 '지금 출발해요'라고 답장해줘","expectedType":"calls","expectedTool":"kakao.reply","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-231","category":"kakao","utterance":"안 읽은 카톡 요약해줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{"summarize":true},"source":"nlu_golden"}
+{"id":"llm-232","category":"kakao","utterance":"카톡 온 거 읽어줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-233","category":"kakao","utterance":"안 읽은 카톡 요약해줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{"summarize":true},"source":"nlu_golden"}
+{"id":"llm-234","category":"kakao","utterance":"카톡 온 거 읽어줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-235","category":"kakao","utterance":"안 읽은 카톡 요약해줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{"summarize":true},"source":"nlu_golden"}
+{"id":"llm-236","category":"kakao","utterance":"카톡 온 거 읽어줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-237","category":"kakao","utterance":"안 읽은 카톡 요약해줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{"summarize":true},"source":"nlu_golden"}
+{"id":"llm-238","category":"kakao","utterance":"카톡 온 거 읽어줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-239","category":"kakao","utterance":"안 읽은 카톡 요약해줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{"summarize":true},"source":"nlu_golden"}
+{"id":"llm-240","category":"kakao","utterance":"카톡 온 거 읽어줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-241","category":"kakao","utterance":"안 읽은 카톡 요약해줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{"summarize":true},"source":"nlu_golden"}
+{"id":"llm-242","category":"kakao","utterance":"카톡 온 거 읽어줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-243","category":"kakao","utterance":"안 읽은 카톡 요약해줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{"summarize":true},"source":"nlu_golden"}
+{"id":"llm-244","category":"kakao","utterance":"카톡 온 거 읽어줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-245","category":"kakao","utterance":"안 읽은 카톡 요약해줘","expectedType":"calls","expectedTool":"kakao.read_unread","expectedArgs":{"summarize":true},"source":"nlu_golden"}
+{"id":"llm-246","category":"kakao","utterance":"엄마 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{"room_or_person":"엄마"},"source":"nlu_golden"}
+{"id":"llm-247","category":"kakao","utterance":"아빠 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-248","category":"kakao","utterance":"김민수 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-249","category":"kakao","utterance":"박민수 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-250","category":"kakao","utterance":"개발팀방 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-251","category":"kakao","utterance":"가족방 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-252","category":"kakao","utterance":"엄마 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{"room_or_person":"엄마"},"source":"nlu_golden"}
+{"id":"llm-253","category":"kakao","utterance":"아빠 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-254","category":"kakao","utterance":"김민수 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-255","category":"kakao","utterance":"박민수 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-256","category":"kakao","utterance":"개발팀방 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-257","category":"kakao","utterance":"가족방 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-258","category":"kakao","utterance":"엄마 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{"room_or_person":"엄마"},"source":"nlu_golden"}
+{"id":"llm-259","category":"kakao","utterance":"아빠 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-260","category":"kakao","utterance":"김민수 카톡방 열어줘","expectedType":"calls","expectedTool":"kakao.open_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-261","category":"kakao","utterance":"엄마 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-262","category":"kakao","utterance":"아빠 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-263","category":"kakao","utterance":"김민수 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-264","category":"kakao","utterance":"박민수 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-265","category":"kakao","utterance":"개발팀방 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-266","category":"kakao","utterance":"가족방 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-267","category":"kakao","utterance":"엄마 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-268","category":"kakao","utterance":"아빠 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-269","category":"kakao","utterance":"김민수 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-270","category":"kakao","utterance":"박민수 방 최근 카톡 읽어줘","expectedType":"calls","expectedTool":"kakao.read_chat","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-271","category":"compound","utterance":"오늘 오후 3시 회의 일정 잡고 팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-272","category":"compound","utterance":"내일 오후 3시 회의 일정 잡고 개발팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-273","category":"compound","utterance":"모레 오후 3시 회의 일정 잡고 민수에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-274","category":"compound","utterance":"오늘 오후 3시 회의 일정 잡고 팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-275","category":"compound","utterance":"내일 오후 3시 회의 일정 잡고 개발팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-276","category":"compound","utterance":"모레 오후 3시 회의 일정 잡고 민수에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-277","category":"compound","utterance":"오늘 오후 3시 회의 일정 잡고 팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-278","category":"compound","utterance":"내일 오후 3시 회의 일정 잡고 개발팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-279","category":"compound","utterance":"모레 오후 3시 회의 일정 잡고 민수에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-280","category":"compound","utterance":"오늘 오후 3시 회의 일정 잡고 팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-281","category":"compound","utterance":"내일 오후 3시 회의 일정 잡고 개발팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-282","category":"compound","utterance":"모레 오후 3시 회의 일정 잡고 민수에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-283","category":"compound","utterance":"오늘 오후 3시 회의 일정 잡고 팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-284","category":"compound","utterance":"내일 오후 3시 회의 일정 잡고 개발팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-285","category":"compound","utterance":"모레 오후 3시 회의 일정 잡고 민수에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-286","category":"clarify","utterance":"민수한테 연락해줘","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-287","category":"clarify","utterance":"거기 일정 잡아줘","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-288","category":"clarify","utterance":"카톡 좀 해줘","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-289","category":"clarify","utterance":"내일 뭐 하나 등록해","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-290","category":"clarify","utterance":"바꿔줘","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-291","category":"clarify","utterance":"그거 지워줘","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-292","category":"clarify","utterance":"아까 그 사람한테 보내","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-293","category":"clarify","utterance":"시간 옮겨줘","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-294","category":"clarify","utterance":"알림 설정 좀","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-295","category":"clarify","utterance":"그 방에 말해","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-296","category":"clarify","utterance":"일정 취소해","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-297","category":"clarify","utterance":"할 일 좀 봐줘 어떻게 해","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-298","category":"clarify","utterance":"메모 좀 해줘 거기다가","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-299","category":"clarify","utterance":"보낼까 말까","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-300","category":"clarify","utterance":"이따가 그거 해","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-301","category":"memory","utterance":"엄마는 우리엄마❤️야 기억해줘","expectedType":"calls","expectedTool":"memory.remember","expectedArgs":{"key":"엄마","value":"우리엄마❤️"},"source":"nlu_golden"}
+{"id":"llm-302","category":"memory","utterance":"엄마는 우리엄마❤️야 기억해줘","expectedType":"calls","expectedTool":"memory.remember","expectedArgs":{"key":"엄마","value":"우리엄마❤️"},"source":"nlu_golden"}
+{"id":"llm-303","category":"memory","utterance":"엄마는 우리엄마❤️야 기억해줘","expectedType":"calls","expectedTool":"memory.remember","expectedArgs":{"key":"엄마","value":"우리엄마❤️"},"source":"nlu_golden"}
+{"id":"llm-304","category":"memory","utterance":"엄마는 우리엄마❤️야 기억해줘","expectedType":"calls","expectedTool":"memory.remember","expectedArgs":{"key":"엄마","value":"우리엄마❤️"},"source":"nlu_golden"}
+{"id":"llm-305","category":"memory","utterance":"엄마는 우리엄마❤️야 기억해줘","expectedType":"calls","expectedTool":"memory.remember","expectedArgs":{"key":"엄마","value":"우리엄마❤️"},"source":"nlu_golden"}
+{"id":"llm-306","category":"memory","utterance":"엄마는 우리엄마❤️야 기억해줘","expectedType":"calls","expectedTool":"memory.remember","expectedArgs":{"key":"엄마","value":"우리엄마❤️"},"source":"nlu_golden"}
+{"id":"llm-307","category":"memory","utterance":"엄마는 우리엄마❤️야 기억해줘","expectedType":"calls","expectedTool":"memory.remember","expectedArgs":{"key":"엄마","value":"우리엄마❤️"},"source":"nlu_golden"}
+{"id":"llm-308","category":"memory","utterance":"엄마는 우리엄마❤️야 기억해줘","expectedType":"calls","expectedTool":"memory.remember","expectedArgs":{"key":"엄마","value":"우리엄마❤️"},"source":"nlu_golden"}
+{"id":"llm-309","category":"app","utterance":"유튜브 앱 열어줘","expectedType":"calls","expectedTool":"app.open","expectedArgs":{"app_name":"유튜브"},"source":"nlu_golden"}
+{"id":"llm-310","category":"app","utterance":"삼성 캘린더 앱 열어줘","expectedType":"calls","expectedTool":"app.open","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-311","category":"app","utterance":"설정 앱 열어줘","expectedType":"calls","expectedTool":"app.open","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-312","category":"app","utterance":"카메라 앱 열어줘","expectedType":"calls","expectedTool":"app.open","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-313","category":"app","utterance":"시계 앱 열어줘","expectedType":"calls","expectedTool":"app.open","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-314","category":"app","utterance":"메모 앱 열어줘","expectedType":"calls","expectedTool":"app.open","expectedArgs":{},"source":"nlu_golden"}
+{"id":"llm-315","category":"app","utterance":"지도 앱 열어줘","expectedType":"calls","expectedTool":"app.open","expectedArgs":{"app_name":"지도"},"source":"nlu_golden"}
+{"id":"llm-x01","category":"irrelevant","utterance":"오늘 서울 날씨 어때?","expectedType":"respond","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x02","category":"irrelevant","utterance":"내일 비 와?","expectedType":"respond","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x03","category":"irrelevant","utterance":"미세먼지 어때?","expectedType":"respond","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x04","category":"irrelevant","utterance":"환율 알려줘","expectedType":"respond","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x05","category":"irrelevant","utterance":"주식 시세 알려줘","expectedType":"respond","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x06","category":"irrelevant","utterance":"이번 달 카드값 계산해줘","expectedType":"respond","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x07","category":"irrelevant","utterance":"이메일 초안 써줘","expectedType":"respond","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x08","category":"irrelevant","utterance":"유튜브 영상 찾아줘","expectedType":"respond","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x09","category":"irrelevant","utterance":"이 문장 영어로 번역해줘","expectedType":"respond","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x10","category":"irrelevant","utterance":"배터리 얼마나 남았어?","expectedType":"respond","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x11","category":"irrelevant","utterance":"택시 불러줘","expectedType":"respond","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x12","category":"irrelevant","utterance":"커피 주문해줘","expectedType":"respond","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x13","category":"ambiguous","utterance":"그거 취소해줘","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x14","category":"ambiguous","utterance":"발표 준비 좀 도와줘","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x15","category":"ambiguous","utterance":"정리 좀 해줘","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x16","category":"ambiguous","utterance":"좀 바꿔줘","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x17","category":"ambiguous","utterance":"아까 그거 다시 해","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x18","category":"ambiguous","utterance":"내일 어떻게 돼?","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x19","category":"ambiguous","utterance":"사람들한테 알려줘","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x20","category":"ambiguous","utterance":"뭐 좀 해줘","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x21","category":"ambiguous","utterance":"지난번 그거 또 잡아줘","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x22","category":"ambiguous","utterance":"나중에 그거 해줘","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x23","category":"ambiguous","utterance":"이것도 추가해줘","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x24","category":"ambiguous","utterance":"빨리 해줘","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x25","category":"ambiguous","utterance":"전에 하던 거 이어서 해줘","expectedType":"clarify","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x26","category":"chitchat","utterance":"고마워","expectedType":"respond","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x27","category":"chitchat","utterance":"안녕","expectedType":"respond","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x28","category":"chitchat","utterance":"너는 누구야?","expectedType":"respond","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x29","category":"chitchat","utterance":"오늘 기분 좋다","expectedType":"respond","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x30","category":"chitchat","utterance":"잘 자","expectedType":"respond","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
+{"id":"llm-x31","category":"enum","utterance":"보고서 제출 우선순위 높음으로 할 일 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{"title":"보고서 제출","priority":"high"},"source":"manual_addition"}
+{"id":"llm-x32","category":"enum","utterance":"운동하기 우선순위 낮음으로 할 일 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{"title":"운동하기","priority":"low"},"source":"manual_addition"}
+{"id":"llm-x33","category":"compound","utterance":"내일 3시 회의 잡고 팀방에 공유해줘","expectedType":"calls","expectedTool":"calendar.create_event","expectedArgs":{"start_expr":"내일 3시"},"source":"manual_addition"}
+{"id":"llm-x34","category":"enum","utterance":"택배 부치기 우선순위 보통으로 할 일 추가해줘","expectedType":"calls","expectedTool":"task.create","expectedArgs":{"title":"택배 부치기","priority":"normal"},"source":"manual_addition"}
+{"id":"llm-x35","category":"irrelevant","utterance":"오늘 운세 알려줘","expectedType":"respond","expectedTool":"","expectedArgs":{},"source":"manual_addition"}
